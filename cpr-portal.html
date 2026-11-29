@@ -35,135 +35,180 @@
   </script>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #f1f5f9;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --accent: #0d9488;
-      --accent-hover: #0f766e;
-      --success-bg: #dcfce7;
-      --success-text: #15803d;
-      --danger-bg: #fee2e2;
-      --danger-text: #b91c1c;
-      --shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
+      --page: #f4f6f9;
+      --white: #ffffff;
+      --black: #0a0a0a;
+      --ink: #111827;
+      --blue: #0f4c81;
+      --blue-bright: #1d4ed8;
+      --red: #dc2626;
+      --green: #15803d;
+      --green-bright: #16a34a;
+      --muted: #4b5563;
+      --border: #d1d5db;
     }
     * { box-sizing: border-box; }
-    html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-    body { min-height: 100vh; margin: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
-    a { color: inherit; }
+    html { background: var(--page); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; }
+    body { min-height: 100vh; margin: 0; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font-size: 1.05rem; }
+    a { color: inherit; text-decoration: none; }
     button, input { font: inherit; }
     button, a, input { -webkit-tap-highlight-color: transparent; }
-    button { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; font-weight: 700; }
-    button:hover { background: var(--accent-hover); }
-    button:disabled { cursor: wait; opacity: .75; }
-    button.secondary { background: #e2e8f0; color: #0f172a; }
-    button.secondary:hover { background: #cbd5e1; }
-    button.success { background: #16a34a; color: #fff; }
-    button.danger { background: #dc2626; color: #fff; }
-    button:focus-visible, a:focus-visible, input:focus-visible, dialog button:focus-visible { outline: 3px solid rgba(13, 148, 136, 0.35); outline-offset: 2px; }
+    button { min-height: 44px; padding: 10px 16px; border: 0; border-radius: 7px; background: var(--blue); color: var(--white); cursor: pointer; font-weight: 700; }
+    button:hover:not(:disabled) { background: var(--blue-bright); }
+    button:disabled { cursor: wait; opacity: .7; }
+    button.danger { background: var(--red); }
+    button.danger:hover:not(:disabled) { background: #b91c1c; }
+    button.success { background: var(--green-bright); }
+    button.success:hover:not(:disabled) { background: var(--green); }
+    button:focus-visible, a:focus-visible, input:focus-visible, dialog button:focus-visible { outline: 3px solid var(--blue-bright); outline-offset: 3px; }
     .hidden { display: none !important; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-    .site-nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
+    .site-nav { position: sticky; top: 0; z-index: 20; background: var(--black); border-bottom: 4px solid var(--blue); }
     .nav-inner { width: 100%; max-width: 1120px; min-height: 68px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-    .brand-logo { width: 38px; height: 38px; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
-    .brand-name { display: block; font-size: .9rem; font-weight: 800; letter-spacing: .03em; }
-    .brand-sub { display: block; color: var(--muted); font-size: .72rem; }
+    .brand-logo { width: 38px; height: 38px; object-fit: contain; border: 1px solid #ffffff; border-radius: 6px; background: var(--white); }
+    .brand-name { display: block; color: var(--white); font-size: .95rem; font-weight: 800; letter-spacing: .03em; }
+    .brand-sub { display: block; color: #d1d5db; font-size: .75rem; }
     .nav-links { display: flex; align-items: center; gap: 16px; }
-    .nav-links a { color: #475569; font-size: .85rem; font-weight: 600; text-decoration: none; }
-    .nav-links a:hover, .footer-list a:hover { color: var(--accent); }
-    .page-main { width: 100%; max-width: 960px; flex: 1; margin: 0 auto; padding: 36px 20px 56px; }
-    .page-heading { margin-bottom: 24px; }
-    .eyebrow { color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { margin: 5px 0 0; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.2; }
-    .subtitle { margin: 8px 0 0; color: var(--muted); font-size: .95rem; }
-    .auth-badge { color: var(--muted); font-size: .8rem; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
-    .tab-btn { padding: 11px 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); cursor: pointer; font-size: .88rem; font-weight: 700; }
-    .tab-btn.active { border-bottom-color: var(--accent); color: var(--accent); }
+    .nav-links a { color: var(--white); font-size: .95rem; font-weight: 650; }
+    .nav-links a:hover { color: #bfdbfe; }
+    .page-main { width: 100%; max-width: 1080px; flex: 1; margin: 0 auto; padding: 32px 20px 52px; }
+    .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+    .header-status { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .auth-badge { color: var(--muted); font-size: .9rem; font-weight: 650; text-align: right; }
+    .eyebrow { color: var(--blue); font-size: .9rem; font-weight: 800; letter-spacing: .08em; }
+    h1 { margin: 5px 0 0; color: var(--black); font-size: clamp(1.8rem, 3.2vw, 2.15rem); line-height: 1.25; }
+    .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 1rem; }
+    .live-indicator { display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; padding: 9px 13px; border-radius: 6px; background: var(--red); color: var(--white); font-size: .85rem; font-weight: 800; }
+    .pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 0 rgba(255,255,255,.65); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+    .slideshow { margin: 0 0 26px; overflow: hidden; border: 1px solid var(--blue); border-radius: 10px; background: var(--blue); color: var(--white); }
+    .slide-track { min-height: 205px; padding: 27px 30px 20px; }
+    .slide-panel { display: none; }
+    .slide-panel.active { display: block; animation: slide-in .35s ease-out; }
+    @keyframes slide-in { from { opacity: .65; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+    .slide-kicker { display: inline-block; margin-bottom: 8px; color: #bfdbfe; font-size: .85rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .slide-panel h2 { margin: 0 0 8px; color: var(--white); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; }
+    .slide-panel p { max-width: 780px; margin: 0; color: #f3f4f6; font-size: 1.05rem; }
+    .carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid #315f89; background: #0b3d68; }
+    .carousel-arrow { min-width: 110px; background: var(--white); color: var(--blue); }
+    .carousel-arrow:hover:not(:disabled) { background: #dbeafe; color: var(--blue); }
+    .slide-dots { display: flex; align-items: center; justify-content: center; gap: 9px; }
+    .slide-dot { width: 14px; min-height: 14px; height: 14px; padding: 0; border: 2px solid var(--white); border-radius: 50%; background: transparent; }
+    .slide-dot[aria-current="true"] { background: var(--white); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid var(--border); }
+    .tab-btn { padding: 12px 15px; border: 0; border-bottom: 4px solid transparent; background: transparent; color: var(--muted); cursor: pointer; font-size: 1rem; font-weight: 750; }
+    .tab-btn.active { border-bottom-color: var(--blue-bright); color: var(--blue); }
     .public-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .card { min-width: 0; padding: 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
-    .card-icon { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 11px; background: rgba(13, 148, 136, .1); color: var(--accent); }
+    .card { min-width: 0; padding: 25px; border: 1px solid var(--border); border-radius: 8px; background: var(--white); }
+    .card-icon { width: 46px; height: 46px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 8px; background: #dbeafe; color: var(--blue); }
     .card-icon svg { width: 22px; height: 22px; }
-    .card h2 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
-    .card-copy { margin: 8px 0 18px; color: var(--muted); font-size: .9rem; }
-    .assessment-note { margin: 18px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: #f0fdfa; color: #334155; font-size: .84rem; }
+    .card h2 { margin: 0; color: var(--black); font-size: 1.5rem; line-height: 1.3; }
+    .card-copy { margin: 8px 0 18px; color: var(--muted); font-size: 1rem; }
+    .assessment-note { margin: 18px 0 0; padding: 13px 15px; border-left: 4px solid var(--red); background: #fff1f2; color: var(--ink); font-size: .98rem; }
+    .auth-form { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .auth-form input { flex: 1 1 220px; }
+    .auth-error { margin: 12px 0 0; color: #991b1b; font-weight: 650; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; }
     .row input { width: auto; flex: 1 1 220px; }
-    input { width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: var(--text); font-size: .93rem; }
-    input::placeholder { color: #94a3b8; }
+    input { width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px; border: 1px solid #9ca3af; border-radius: 7px; background: var(--white); color: var(--ink); font-size: 16px; }
+    input::placeholder { color: #6b7280; }
     .verify-form { display: flex; flex-wrap: wrap; gap: 10px; }
     .verify-form input { flex: 1 1 220px; }
-    .btn { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; font-size: .88rem; font-weight: 700; text-align: center; text-decoration: none; transition: background .15s ease, transform .15s ease; }
-    .btn:hover { background: var(--accent-hover); }
+    .btn { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border: 0; border-radius: 7px; background: var(--blue); color: var(--white); cursor: pointer; font-size: 1rem; font-weight: 750; text-align: center; text-decoration: none; }
+    .btn:hover:not(:disabled) { background: var(--blue-bright); }
     .btn:active { transform: translateY(1px); }
-    .btn:disabled { cursor: wait; opacity: .75; }
-    .btn-secondary { background: #e2e8f0; color: #0f172a; }
-    .btn-secondary:hover { background: #cbd5e1; }
-    .btn-danger { background: #dc2626; }
-    .btn-danger:hover { background: #b91c1c; }
+    .btn:disabled { cursor: wait; opacity: .7; }
+    .btn-secondary { border: 2px solid var(--blue); background: var(--white); color: var(--blue); }
+    .btn-secondary:hover:not(:disabled) { background: #dbeafe; }
+    .btn-danger { background: var(--red); }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
     .verify-status { margin-top: 14px; }
-    .alert { padding: 11px 13px; border: 1px solid #fecaca; border-radius: 8px; background: var(--danger-bg); color: var(--danger-text); font-size: .88rem; }
+    .alert { padding: 12px 14px; border: 2px solid var(--red); border-radius: 6px; background: var(--white); color: #991b1b; font-size: 1rem; font-weight: 650; }
     .alert[hidden] { display: none; }
-    .loading-state { display: inline-flex; align-items: center; gap: 9px; color: #475569; font-size: .88rem; }
-    .spinner { width: 18px; height: 18px; border: 2px solid #ccfbf1; border-top-color: var(--accent); border-radius: 50%; animation: spin .75s linear infinite; }
+    .loading-state { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-size: 1rem; }
+    .spinner { width: 19px; height: 19px; border: 3px solid #bfdbfe; border-top-color: var(--blue); border-radius: 50%; animation: spin .75s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .stat-box { padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
-    .stat-num { font-size: 1.5rem; font-weight: 700; }
-    .muted { color: var(--muted); font-size: .85rem; }
-    table { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: .9rem; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-weight: 600; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
-    .badge.ok { background: var(--success-bg); color: var(--success-text); }
-    .badge.pending { background: #fef3c7; color: #b45309; }
-    .badge.err { background: var(--danger-bg); color: var(--danger-text); }
-    .site-footer { padding: 24px 20px; border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .8rem; }
-    .footer-inner { width: 100%; max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; }
-    .footer-inner p { margin: 0; }
-    .footer-list { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 0; padding: 0; list-style: none; }
-    .footer-list a { color: #475569; text-decoration: none; }
-    .credential-dialog { width: min(560px, calc(100% - 28px)); max-width: none; max-height: min(90vh, 800px); padding: 0; overflow: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--card); color: var(--text); box-shadow: 0 24px 70px rgba(15, 23, 42, .25); }
-    .credential-dialog::backdrop { background: rgba(15, 23, 42, .62); backdrop-filter: blur(3px); }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .stat-box { padding: 16px; border: 1px solid var(--border); border-top: 4px solid var(--blue); border-radius: 6px; background: var(--white); }
+    .stat-label { color: var(--muted); font-size: .95rem; font-weight: 650; }
+    .stat-num { color: var(--black); font-size: 2rem; font-weight: 800; line-height: 1.6; }
+    .muted { color: var(--muted); font-size: 1rem; }
+    .roster-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .roster-search { display: flex; flex: 1 1 440px; gap: 10px; }
+    .roster-search input { flex: 1; }
+    .roster-actions { display: flex; gap: 9px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; margin-top: 8px; border-collapse: collapse; background: var(--white); font-size: 1rem; }
+    th, td { min-width: 125px; padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: left; font-size: 16px; }
+    th { background: #e5e7eb; color: var(--black); font-weight: 750; }
+    td { color: var(--ink); }
+    .badge { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 5px; font-size: .9rem; font-weight: 750; }
+    .badge.ok { background: var(--green); color: var(--white); }
+    .badge.pending { background: #fff1f2; color: #991b1b; }
+    .badge.err { background: var(--red); color: var(--white); }
+    .checkin-btn { min-width: 148px; padding: 9px 12px; background: var(--green-bright); font-size: .95rem; }
+    .checkin-btn:hover:not(:disabled) { background: var(--green); }
+    .checkin-btn[aria-pressed="true"] { border-radius: 999px; background: var(--green); }
+    .roster-error { margin: 12px 0; }
+    .success-notice { margin: 10px 0; color: var(--green); font-size: .95rem; font-weight: 700; }
+    .site-footer { padding: 32px 20px; background: var(--black); color: #f3f4f6; }
+    .footer-grid { width: 100%; max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 26px; }
+    .footer-grid h2 { margin: 0 0 10px; color: var(--white); font-size: 1.1rem; }
+    .footer-grid p { margin: 0 0 8px; color: #d1d5db; font-size: .95rem; }
+    .footer-grid a { color: #f3f4f6; text-decoration: underline; text-underline-offset: 3px; }
+    .footer-grid a:hover { color: #bfdbfe; }
+    .footer-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .credential-dialog { width: min(560px, calc(100% - 28px)); max-width: none; max-height: min(90vh, 800px); padding: 0; overflow: auto; border: 2px solid var(--black); border-radius: 8px; background: var(--white); color: var(--ink); box-shadow: 0 24px 70px rgba(10,10,10,.55); }
+    .credential-dialog::backdrop { background: rgba(10,10,10,.78); }
     .dialog-content { padding: 22px; }
     .dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
-    .dialog-header h2 { margin: 0; font-size: 1.1rem; }
-    .dialog-close { width: 38px; min-height: 38px; flex: 0 0 auto; padding: 0; background: transparent; color: #64748b; font-size: 1.5rem; }
-    .dialog-close:hover { background: #f1f5f9; color: #0f172a; }
-    .verified-banner { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding: 13px; border: 1px solid #bbf7d0; border-radius: 10px; background: var(--success-bg); color: #166534; }
-    .verified-check { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: #16a34a; color: #fff; }
+    .dialog-header h2 { margin: 0; color: var(--black); font-size: 1.5rem; }
+    .dialog-close { width: 42px; min-height: 42px; flex: 0 0 auto; padding: 0; background: var(--black); color: var(--white); font-size: 1.5rem; }
+    .verified-banner { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding: 13px; border: 2px solid var(--green); border-radius: 6px; background: var(--white); color: var(--green); }
+    .verified-check { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: var(--white); }
     .verified-check svg { width: 22px; height: 22px; }
-    .verified-title { display: block; font-size: .9rem; font-weight: 900; letter-spacing: .04em; }
-    .verified-caption { display: block; margin-top: 2px; font-size: .75rem; }
+    .verified-title { display: block; font-size: 1rem; font-weight: 900; letter-spacing: .04em; }
+    .verified-caption { display: block; margin-top: 2px; font-size: .9rem; }
     .credential-details { display: grid; gap: 12px; margin: 0; }
     .credential-details div { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .credential-details dt { margin-bottom: 3px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-    .credential-details dd { margin: 0; overflow-wrap: anywhere; font-size: .92rem; font-weight: 650; }
-    .issuing-partners { margin: 15px 0 20px; padding: 12px; border-radius: 8px; background: var(--surface); color: #475569; font-size: .82rem; text-align: center; }
+    .credential-details dt { margin-bottom: 3px; color: var(--muted); font-size: .9rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+    .credential-details dd { margin: 0; overflow-wrap: anywhere; color: var(--ink); font-size: 1rem; font-weight: 650; }
+    .issuing-partners { margin: 15px 0 20px; padding: 12px; border: 1px solid var(--border); background: #f4f6f9; color: var(--ink); font-size: .98rem; text-align: center; }
     .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .copy-status { min-height: 1.4em; margin: 10px 0 0; color: var(--success-text); font-size: .82rem; text-align: center; }
+    .copy-status { min-height: 1.6em; margin: 10px 0 0; color: var(--green); font-size: .95rem; text-align: center; }
     @media (max-width: 680px) {
       .nav-inner { padding: 10px 16px; }
       .nav-links { gap: 10px; }
-      .nav-links a { font-size: .78rem; }
-      .page-main { padding: 28px 16px 40px; }
+      .nav-links a { font-size: .9rem; }
+      .page-main { padding: 24px 16px 38px; }
+      .page-heading { align-items: flex-start; flex-direction: column; }
       .public-cards { grid-template-columns: 1fr; }
-      .card { padding: 20px; }
+      .card { padding: 21px; }
       .dialog-content { padding: 18px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > :first-child { grid-column: 1 / -1; }
+      .roster-toolbar { align-items: stretch; flex-direction: column; }
     }
     @media (max-width: 420px) {
-      .brand-name { font-size: .78rem; }
-      .brand-sub { font-size: .65rem; }
+      .brand-name { font-size: .84rem; }
+      .brand-sub { font-size: .7rem; }
       .brand-logo { width: 34px; height: 34px; }
       .nav-inner { gap: 8px; }
       .nav-links { gap: 8px; }
-      .nav-links a { font-size: .72rem; }
+      .nav-links a { font-size: .82rem; }
       .dialog-actions { grid-template-columns: 1fr; }
       .dialog-actions .btn { width: 100%; }
+      .slide-track { padding: 22px 18px 18px; }
+      .carousel-controls { padding: 10px; }
+      .carousel-arrow { min-width: 84px; padding: 8px; }
+      .stats { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-grid > :first-child { grid-column: auto; }
+      .roster-actions, .roster-search { flex-direction: column; }
+      .roster-actions .btn { width: 100%; }
     }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
   </style>
 </head>
 <body>
@@ -182,12 +227,50 @@
   <main class="page-main">
     <header class="page-heading">
       <div>
-        <span class="eyebrow">LAUMSA-MOP × SANO MEDITECH SOLUTIONS</span>
+        <span class="eyebrow">LAUMSA-MOP × Sano Meditech Solutions</span>
         <h1>Collegiate CPR &amp; Basic Life Support (BLS) Training</h1>
         <p class="subtitle">LAUMSA-MOP × Sano Meditech Solutions • Saturday, December 5, 2026</p>
       </div>
-      <div id="authBadge" class="auth-badge">Public Mode</div>
+      <div class="header-status">
+        <div class="live-indicator"><span class="pulse-dot" aria-hidden="true"></span>BLS / CPR LIVE</div>
+        <div id="authBadge" class="auth-badge">Coordinator Sign-In Required</div>
+      </div>
     </header>
+
+    <section id="programCarousel" class="slideshow" aria-label="BLS program overview" aria-roledescription="carousel">
+      <div class="slide-track" aria-live="polite">
+        <article class="slide-panel active" role="group" aria-roledescription="slide" aria-label="1 of 4">
+          <span class="slide-kicker">Program Overview</span>
+          <h2>Collegiate CPR &amp; Basic Life Support (BLS) Training</h2>
+          <p>Saturday, December 5, 2026 • LAUMSA-MOP × Sano Meditech Solutions</p>
+        </article>
+        <article class="slide-panel" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+          <span class="slide-kicker">Practical Stations</span>
+          <h2>Hands-On Clinical Readiness</h2>
+          <p>Adult &amp; Pediatric CPR, AED Operation, and Airway Management Stations.</p>
+        </article>
+        <article class="slide-panel" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+          <span class="slide-kicker">Before Departure</span>
+          <h2>Post-Training Exit Check-In</h2>
+          <p>Complete practical evaluation and verify attendance with exit ushers before departure.</p>
+        </article>
+        <article class="slide-panel" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+          <span class="slide-kicker">Digital Credential</span>
+          <h2>Instant QR-Verified Digital Credential</h2>
+          <p>Receive a tamper-evident PDF certificate and shareable social verification badge.</p>
+        </article>
+      </div>
+      <div class="carousel-controls">
+        <button type="button" class="carousel-arrow" id="previousSlide" aria-label="Previous slide">← Previous</button>
+        <div class="slide-dots" role="group" aria-label="Choose program slide">
+          <button type="button" class="slide-dot" aria-label="Show slide 1" aria-current="true"></button>
+          <button type="button" class="slide-dot" aria-label="Show slide 2" aria-current="false"></button>
+          <button type="button" class="slide-dot" aria-label="Show slide 3" aria-current="false"></button>
+          <button type="button" class="slide-dot" aria-label="Show slide 4" aria-current="false"></button>
+        </div>
+        <button type="button" class="carousel-arrow" id="nextSlide" aria-label="Next slide">Next →</button>
+      </div>
+    </section>
 
     <div class="tabs" role="tablist" aria-label="Portal sections">
       <button type="button" class="tab-btn active" id="tabVerifyBtn" role="tab" aria-selected="true" aria-controls="verifySection" onclick="switchTab('verify')">BLS Credentials</button>
@@ -222,52 +305,47 @@
     </section>
 
     <section id="adminSection" class="hidden" role="tabpanel" aria-labelledby="tabAdminBtn">
-      <!-- Login Form -->
       <div id="loginCard" class="card">
-        <h2 style="margin-top:0;font-size:1.1rem;">Coordinator Sign-In</h2>
-        <p class="muted">Sign in with your authorized Sano Meditech admin account.</p>
-        <form id="loginForm" class="row">
-          <input type="email" id="adminEmail" placeholder="Admin Email" autocomplete="username" required />
-          <input type="password" id="adminPassword" placeholder="Admin Password" autocomplete="current-password" required />
-          <button type="submit">Sign In</button>
+        <h2>Coordinator Sign-In</h2>
+        <p class="card-copy">Sign in with an authorized coordinator account to manage exit check-in.</p>
+        <form id="loginForm" class="auth-form">
+          <label class="sr-only" for="adminEmail">Coordinator email</label>
+          <input type="email" id="adminEmail" placeholder="Coordinator Email" autocomplete="username" required />
+          <label class="sr-only" for="adminPassword">Coordinator password</label>
+          <input type="password" id="adminPassword" placeholder="Coordinator Password" autocomplete="current-password" required />
+          <button type="submit" class="btn">Sign In</button>
         </form>
-        <p id="loginError" class="muted" style="color:#f87171;margin-top:10px;"></p>
+        <p id="loginError" class="auth-error" role="alert"></p>
       </div>
-
-      <!-- Authenticated Dashboard -->
       <div id="dashboardCard" class="hidden">
-        <div class="stats">
-          <div class="stat-box"><div class="muted">Total Roster</div><div class="stat-num" id="statTotal">0</div></div>
-          <div class="stat-box"><div class="muted">Checked In (Dec 5)</div><div class="stat-num" id="statCheckedIn">0</div></div>
-          <div class="stat-box"><div class="muted">Certificates Issued</div><div class="stat-num" id="statIssued">0</div></div>
+        <div class="stats" aria-label="Roster summary">
+          <div class="stat-box"><div class="stat-label">Total Roster</div><div class="stat-num" id="statTotal">0</div></div>
+          <div class="stat-box"><div class="stat-label">Checked In (Dec 5)</div><div class="stat-num" id="statCheckedIn">0</div></div>
+          <div class="stat-box"><div class="stat-label">Certificates Issued</div><div class="stat-num" id="statIssued">0</div></div>
         </div>
-
         <div class="card">
-          <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <input type="text" id="rosterSearch" placeholder="Search by Reg_ID, name, or department..." oninput="renderRoster()" />
-            <button class="secondary" onclick="loadRoster()">Refresh</button>
-            <button class="danger" onclick="logoutAdmin()">Sign Out</button>
-          </div>
-
-          <details style="margin-bottom:12px;">
-            <summary class="muted" style="cursor:pointer;">+ Quick Add / Sync Participant Manually</summary>
-            <form id="addParticipantForm" class="row" style="margin-top:10px;">
-              <input type="text" id="newRegId" placeholder="Reg-001" required />
-              <input type="text" id="newFullName" placeholder="Full Name" required />
-              <input type="text" id="newDept" placeholder="Dept & Level (e.g., MBBS - 200L)" required />
-              <button type="submit">Save to Roster</button>
+          <p id="logoutError" class="auth-error hidden" role="alert"></p>
+          <div class="roster-toolbar">
+            <form id="rosterSearchForm" class="roster-search" role="search">
+              <label class="sr-only" for="rosterSearch">Search roster by registration ID, participant name, or department</label>
+              <input type="search" id="rosterSearch" placeholder="Search Reg_ID (e.g. 014), name, or department..." autocomplete="off" />
             </form>
-          </details>
-
-          <div style="overflow-x:auto;">
+            <div class="roster-actions">
+              <button type="button" class="btn" id="refreshRoster">Refresh</button>
+              <button type="button" class="btn btn-danger" id="resetRosterSearch">Reset Search</button>
+              <button type="button" class="btn btn-danger" id="logoutAdmin">Sign Out</button>
+            </div>
+          </div>
+          <div id="rosterStatus" role="status" aria-live="polite"></div>
+          <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Reg_ID</th>
-                  <th>Participant</th>
-                  <th>Dept &amp; Level</th>
-                  <th>Attendance</th>
-                  <th>Certificate</th>
+                  <th scope="col">Reg_ID</th>
+                  <th scope="col">Participant</th>
+                  <th scope="col">Department &amp; Level</th>
+                  <th scope="col">Attendance</th>
+                  <th scope="col">Certificate</th>
                 </tr>
               </thead>
               <tbody id="rosterBody"></tbody>
@@ -279,14 +357,28 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <p>&copy; 2026 Sano Meditech Solutions &bull; Reg No: 9753717 &bull; NDPA 2023</p>
-      <ul class="footer-list">
-        <li><a href="portal.html">Client Portal</a></li>
-        <li><a href="cpr.html">CPR Credential Verification</a></li>
-        <li><a href="index.html">Main Site</a></li>
-        <li><a href="mailto:sanomeditechsolutions@gmail.com">Contact</a></li>
-      </ul>
+    <div class="footer-grid">
+      <section>
+        <h2>Sano Meditech Solutions</h2>
+        <p>Reg No: 9753717</p>
+        <p>LAUMSA-MOP × Sano Meditech Solutions</p>
+        <p>NDPA 2023 Data Protection Compliant</p>
+        <p>&copy; 2026 Sano Meditech Solutions. All rights reserved.</p>
+      </section>
+      <section>
+        <h2>Quick Links</h2>
+        <ul class="footer-list">
+          <li><a href="index.html">Main Site</a></li>
+          <li><a href="cpr.html">BLS Readiness Assessment</a></li>
+          <li><a href="cpr-portal.html#certificateInput">Credential Verification</a></li>
+          <li><a href="portal.html">Client Portal</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Contact</h2>
+        <p><a href="mailto:anu@sanomeditechsolutions.com.ng">anu@sanomeditechsolutions.com.ng</a></p>
+        <p>Collegiate BLS &amp; CPR Program</p>
+      </section>
     </div>
   </footer>
 
@@ -309,7 +401,7 @@
         <div><dt>Credential ID</dt><dd id="modalCertId"></dd></div>
         <div><dt>Issue Date</dt><dd id="modalIssueDate"></dd></div>
       </dl>
-      <p class="issuing-partners"><strong>Issuing Partners</strong><br />LAUMSA-MOP × SANO MEDITECH SOLUTIONS</p>
+      <p class="issuing-partners"><strong>Issuing Partners</strong><br />LAUMSA-MOP × Sano Meditech Solutions</p>
       <div class="dialog-actions">
         <button type="button" class="btn" id="downloadCredentialCard">Download Shareable Card (PNG)</button>
         <button type="button" class="btn btn-secondary" id="copyVerificationLink">Copy Verification Link</button>
@@ -328,6 +420,7 @@
       const dialog = document.getElementById("credentialDialog");
       const copyButton = document.getElementById("copyVerificationLink");
       const copyStatus = document.getElementById("copyStatus");
+      const invalidCredentialMessage = "Certificate ID not found or not yet issued.";
       let verifiedCredential = null;
       let activeRequest = 0;
 
@@ -352,14 +445,10 @@
         }
       }
 
-      function setModalValue(id, value) {
-        document.getElementById(id).textContent = value || "Not provided";
-      }
-
       async function verifyCredential() {
         const certId = input.value.trim();
         if (!certId) {
-          showStatus("Enter a Certificate ID to verify.", "error");
+          showStatus(invalidCredentialMessage, "error");
           input.focus();
           return;
         }
@@ -372,34 +461,52 @@
 
         try {
           const response = await fetch(`${verificationEndpoint}?cert=${encodeURIComponent(certId)}`);
-          if (!response.ok) throw new Error(`Verification service returned ${response.status}.`);
+          if (!response.ok) throw new Error("Verification service request failed.");
           const result = await response.json();
           if (requestId !== activeRequest) return;
 
           if (result.ok !== true) {
-            showStatus("This Certificate ID is invalid or has not yet been issued. Check the ID and try again.", "error");
+            showStatus(invalidCredentialMessage, "error");
             return;
           }
 
-          const data = result.data || {};
-          verifiedCredential = {
-            fullName: String(data.fullName || ""),
-            dept: String(data.dept || ""),
-            program: String(data.program || ""),
-            certId: String(data.certId || certId),
-            issueDate: String(data.issueDate || "")
+          const data = result.data;
+          if (!data || typeof data !== "object") {
+            showStatus(invalidCredentialMessage, "error");
+            return;
+          }
+          const credentialFields = {
+            fullName: data.fullName,
+            dept: data.dept,
+            program: data.program,
+            certId: data.certId,
+            issueDate: data.issueDate
           };
-          setModalValue("modalFullName", verifiedCredential.fullName);
-          setModalValue("modalDept", verifiedCredential.dept);
-          setModalValue("modalProgram", verifiedCredential.program);
-          setModalValue("modalCertId", verifiedCredential.certId);
-          setModalValue("modalIssueDate", verifiedCredential.issueDate);
+          for (const [field, value] of Object.entries(credentialFields)) {
+            credentialFields[field] = value == null ? "" : String(value).trim();
+          }
+          if (Object.values(credentialFields).some(value => !value)) {
+            showStatus(invalidCredentialMessage, "error");
+            return;
+          }
+          verifiedCredential = {
+            fullName: credentialFields.fullName,
+            dept: credentialFields.dept,
+            program: credentialFields.program,
+            certId: credentialFields.certId,
+            issueDate: credentialFields.issueDate
+          };
+          document.getElementById("modalFullName").textContent = verifiedCredential.fullName;
+          document.getElementById("modalDept").textContent = verifiedCredential.dept;
+          document.getElementById("modalProgram").textContent = verifiedCredential.program;
+          document.getElementById("modalCertId").textContent = verifiedCredential.certId;
+          document.getElementById("modalIssueDate").textContent = verifiedCredential.issueDate;
           showStatus("", "");
           dialog.showModal();
           document.getElementById("closeCredentialDialog").focus();
-        } catch (error) {
+        } catch {
           if (requestId === activeRequest) {
-            showStatus(`Unable to verify this credential right now. ${error.message}`, "error");
+            showStatus(invalidCredentialMessage, "error");
           }
         } finally {
           if (requestId === activeRequest) button.disabled = false;
@@ -435,50 +542,35 @@
           return;
         }
 
-        const background = context.createLinearGradient(0, 0, 1080, 1080);
-        background.addColorStop(0, "#0f172a");
-        background.addColorStop(.55, "#134e4a");
-        background.addColorStop(1, "#0d9488");
-        context.fillStyle = background;
+        context.fillStyle = "#0f4c81";
         context.fillRect(0, 0, 1080, 1080);
 
-        context.globalAlpha = .12;
-        context.fillStyle = "#99f6e4";
-        context.beginPath();
-        context.arc(1000, 82, 220, 0, Math.PI * 2);
-        context.fill();
-        context.beginPath();
-        context.arc(56, 1030, 190, 0, Math.PI * 2);
-        context.fill();
-        context.globalAlpha = 1;
-
-        const panel = context.createLinearGradient(90, 90, 990, 990);
-        panel.addColorStop(0, "#ffffff");
-        panel.addColorStop(1, "#f1f5f9");
-        context.fillStyle = panel;
+        context.fillStyle = "#ffffff";
         context.beginPath();
         context.roundRect(78, 78, 924, 924, 44);
         context.fill();
-        context.strokeStyle = "#99f6e4";
+        context.strokeStyle = "#0a0a0a";
         context.lineWidth = 3;
         context.stroke();
+        context.fillStyle = "#0a0a0a";
+        context.fillRect(78, 78, 924, 116);
 
         context.textAlign = "center";
-        context.fillStyle = "#0f766e";
-        context.font = "700 24px Arial, sans-serif";
-        context.fillText("LAUMSA-MOP × SANO MEDITECH SOLUTIONS", 540, 152);
+        context.fillStyle = "#ffffff";
+        context.font = "700 28px Arial, sans-serif";
+        context.fillText("LAUMSA-MOP × Sano Meditech Solutions", 540, 149);
 
         const sealY = 280;
         context.beginPath();
         context.arc(540, sealY, 76, 0, Math.PI * 2);
-        context.fillStyle = "#dcfce7";
+        context.fillStyle = "#ffffff";
         context.fill();
-        context.strokeStyle = "#16a34a";
+        context.strokeStyle = "#15803d";
         context.lineWidth = 7;
         context.stroke();
         context.beginPath();
         context.arc(540, sealY, 59, 0, Math.PI * 2);
-        context.strokeStyle = "#86efac";
+        context.strokeStyle = "#15803d";
         context.lineWidth = 2;
         context.stroke();
         context.beginPath();
@@ -494,31 +586,31 @@
         context.fillStyle = "#15803d";
         context.font = "800 27px Arial, sans-serif";
         context.fillText("VERIFIED BLS CREDENTIAL", 540, 410);
-        context.fillStyle = "#0f172a";
+        context.fillStyle = "#0a0a0a";
         context.font = "700 48px Arial, sans-serif";
-        wrapCanvasText(context, verifiedCredential.fullName || "Verified Participant", 540, 492, 780, 58, 2);
-        context.fillStyle = "#475569";
+        wrapCanvasText(context, verifiedCredential.fullName, 540, 492, 780, 58, 2);
+        context.fillStyle = "#111827";
         context.font = "500 28px Arial, sans-serif";
-        wrapCanvasText(context, verifiedCredential.program || "Basic Life Support Training", 540, 625, 740, 40, 3);
+        wrapCanvasText(context, verifiedCredential.program, 540, 625, 740, 40, 3);
 
-        context.fillStyle = "#e2e8f0";
+        context.fillStyle = "#dc2626";
         context.fillRect(190, 770, 700, 2);
-        context.fillStyle = "#64748b";
+        context.fillStyle = "#4b5563";
         context.font = "700 18px Arial, sans-serif";
         context.fillText("CREDENTIAL ID", 540, 817);
-        context.fillStyle = "#0f172a";
+        context.fillStyle = "#0a0a0a";
         context.font = "700 28px Arial, sans-serif";
         context.fillText(verifiedCredential.certId, 540, 858);
-        context.fillStyle = "#0f766e";
+        context.fillStyle = "#0f4c81";
         context.font = "700 22px Arial, sans-serif";
         context.fillText("sanomeditechsolutions.com.ng", 540, 938);
 
         try {
           const link = document.createElement("a");
-          const safeName = (verifiedCredential.fullName || "Participant")
+          const safeName = verifiedCredential.fullName
             .replace(/[<>:"/\\|?*\u0000-\u001f]/g, "")
             .trim()
-            .replace(/\s+/g, "-") || "Participant";
+            .replace(/\s+/g, "-");
           link.href = canvas.toDataURL("image/png");
           link.download = `${safeName}-BLS-Verified.png`;
           document.body.append(link);
@@ -602,12 +694,360 @@
     })();
   </script>
 
+  <script>
+    (() => {
+      const webAppUrl = "https://script.google.com/macros/s/AKfycbz2-6okURXpqBg0_JHXpWhgSrRq23B5liu3k6hy_koifcJNDw-UcnAVcLC_y7F5qd9Qrg/exec";
+      const slides = Array.from(document.querySelectorAll(".slide-panel"));
+      const dots = Array.from(document.querySelectorAll(".slide-dot"));
+      const carousel = document.getElementById("programCarousel");
+      const rosterBody = document.getElementById("rosterBody");
+      const rosterStatus = document.getElementById("rosterStatus");
+      const rosterSearch = document.getElementById("rosterSearch");
+      const refreshButton = document.getElementById("refreshRoster");
+      const rosterCache = [];
+      const savingRegIds = new Set();
+      window.coordinatorAuthenticated = false;
+      let activeSlide = 0;
+      let autoAdvanceTimer = null;
+      let resumeTimer = null;
+      let hoverPaused = false;
+      let focusPaused = false;
+      let rosterRequestId = 0;
+      let rosterLoading = false;
+
+      function stopAutoAdvance() {
+        window.clearInterval(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+
+      function startAutoAdvance() {
+        stopAutoAdvance();
+        if (hoverPaused || focusPaused || document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        autoAdvanceTimer = window.setInterval(() => showSlide(activeSlide + 1), 6500);
+      }
+
+      function pauseAfterInteraction() {
+        stopAutoAdvance();
+        window.clearTimeout(resumeTimer);
+        resumeTimer = window.setTimeout(startAutoAdvance, 8000);
+      }
+
+      function showSlide(index) {
+        activeSlide = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+          const isActive = slideIndex === activeSlide;
+          slide.classList.toggle("active", isActive);
+          slide.setAttribute("aria-hidden", String(!isActive));
+        });
+        dots.forEach((dot, dotIndex) => {
+          dot.setAttribute("aria-current", String(dotIndex === activeSlide));
+        });
+      }
+
+      document.getElementById("previousSlide").addEventListener("click", () => {
+        showSlide(activeSlide - 1);
+        pauseAfterInteraction();
+      });
+      document.getElementById("nextSlide").addEventListener("click", () => {
+        showSlide(activeSlide + 1);
+        pauseAfterInteraction();
+      });
+      dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+          showSlide(index);
+          pauseAfterInteraction();
+        });
+      });
+      carousel.addEventListener("mouseenter", () => {
+        hoverPaused = true;
+        stopAutoAdvance();
+      });
+      carousel.addEventListener("mouseleave", () => {
+        hoverPaused = false;
+        startAutoAdvance();
+      });
+      carousel.addEventListener("focusin", () => {
+        focusPaused = true;
+        stopAutoAdvance();
+      });
+      carousel.addEventListener("focusout", (event) => {
+        if (!carousel.contains(event.relatedTarget)) {
+          focusPaused = false;
+          startAutoAdvance();
+        }
+      });
+      carousel.addEventListener("touchstart", pauseAfterInteraction, { passive: true });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopAutoAdvance();
+        else startAutoAdvance();
+      });
+      startAutoAdvance();
+
+      function textValue(value) {
+        return value == null ? "" : String(value).trim();
+      }
+
+      function firstValue(record, keys) {
+        for (const key of keys) {
+          if (record[key] != null && textValue(record[key]) !== "") return record[key];
+        }
+        return "";
+      }
+
+      function booleanValue(value) {
+        if (value === true) return true;
+        if (value === false || value == null) return false;
+        return ["true", "1", "yes", "checked", "checked in", "present"]
+          .includes(textValue(value).toLowerCase());
+      }
+
+      function normalizeRoster(payload) {
+        if (!payload || payload.ok === false) {
+          throw new Error(payload && payload.message ? payload.message : "The roster service rejected the request.");
+        }
+        let rows = Array.isArray(payload) ? payload : null;
+        if (!rows) {
+          const sources = [payload.roster, payload.participants, payload.rows, payload.data];
+          for (const source of sources) {
+            if (Array.isArray(source)) {
+              rows = source;
+              break;
+            }
+            if (source && typeof source === "object") {
+              const nested = [source.roster, source.participants, source.rows];
+              rows = nested.find(Array.isArray) || null;
+              if (rows) break;
+            }
+          }
+        }
+        if (!rows) throw new Error("The roster response did not contain a participant list.");
+
+        const seenRegIds = new Set();
+        return rows.map((row, index) => {
+          if (!row || typeof row !== "object" || Array.isArray(row)) {
+            throw new Error(`Roster entry ${index + 1} is not a participant record.`);
+          }
+          const regId = textValue(firstValue(row, ["regId", "Reg_ID", "Reg ID", "REG_ID", "registrationId", "Registration_ID"]));
+          if (!regId) throw new Error(`Roster entry ${index + 1} is missing Reg_ID.`);
+          if (seenRegIds.has(regId)) throw new Error(`Duplicate Reg_ID in roster: ${regId}.`);
+          seenRegIds.add(regId);
+
+          const fullName = textValue(firstValue(row, ["fullName", "Full_Name", "Full Name", "name", "Name", "Participant_Name", "Participant Name"]));
+          const dept = textValue(firstValue(row, ["dept", "Department_Level", "Department Level", "Dept_Level", "department", "Department", "Dept & Level", "Department & Level", "Level_Department"]));
+          const certStatus = textValue(firstValue(row, ["certStatus", "Cert_Status", "Cert Status", "Certificate_Status", "Certificate Status"])).toUpperCase();
+          const certId = textValue(firstValue(row, ["certId", "Cert_ID", "Cert ID", "Certificate_ID", "Certificate ID", "certificateId"]));
+          const checkedIn = booleanValue(firstValue(row, ["checkedIn", "Checked_In", "Checked In", "CheckedIn", "checked_in", "Attendance", "attendance", "Exit_Check_In"]));
+
+          return {
+            regId,
+            fullName,
+            dept,
+            checkedIn,
+            certId,
+            certIssued: certStatus === "ISSUED" || Boolean(certId)
+          };
+        });
+      }
+
+      function setRosterStatus(message, type) {
+        rosterStatus.replaceChildren();
+        if (!message) return;
+        if (type === "loading") {
+          const loading = document.createElement("span");
+          loading.className = "loading-state";
+          const spinner = document.createElement("span");
+          spinner.className = "spinner";
+          spinner.setAttribute("aria-hidden", "true");
+          loading.append(spinner, document.createTextNode(message));
+          rosterStatus.append(loading);
+          return;
+        }
+        const notice = document.createElement(type === "error" ? "div" : "p");
+        notice.className = type === "error" ? "alert roster-error" : "success-notice";
+        if (type === "error") notice.setAttribute("role", "alert");
+        notice.textContent = message;
+        rosterStatus.append(notice);
+      }
+
+      function updateRosterControls() {
+        refreshButton.disabled = rosterLoading || savingRegIds.size > 0;
+      }
+
+      function renderRoster() {
+        const searchTerm = rosterSearch.value.trim().toLowerCase();
+        const digitQuery = searchTerm.replace(/\D/g, "");
+        const filtered = rosterCache.filter((participant) => {
+          if (!searchTerm) return true;
+          const regId = participant.regId.toLowerCase();
+          const regDigits = participant.regId.replace(/\D/g, "").toLowerCase();
+          const normalizedQueryDigits = digitQuery.replace(/^0+(?=\d)/, "");
+          const normalizedRegDigits = regDigits.replace(/^0+(?=\d)/, "");
+          return regId.includes(searchTerm) ||
+            (digitQuery && regDigits.includes(digitQuery)) ||
+            (normalizedQueryDigits && normalizedRegDigits.includes(normalizedQueryDigits)) ||
+            participant.fullName.toLowerCase().includes(searchTerm) ||
+            participant.dept.toLowerCase().includes(searchTerm);
+        });
+
+        document.getElementById("statTotal").textContent = rosterCache.length;
+        document.getElementById("statCheckedIn").textContent = rosterCache.filter(item => item.checkedIn).length;
+        document.getElementById("statIssued").textContent = rosterCache.filter(item => item.certIssued).length;
+        rosterBody.replaceChildren();
+
+        if (!filtered.length) {
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+          cell.colSpan = 5;
+          cell.textContent = rosterCache.length ? "No participants match this search." : "No participant records found.";
+          row.append(cell);
+          rosterBody.append(row);
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        for (const participant of filtered) {
+          const row = document.createElement("tr");
+          const regCell = document.createElement("td");
+          const regStrong = document.createElement("strong");
+          regStrong.textContent = participant.regId;
+          regCell.append(regStrong);
+          row.append(regCell);
+
+          for (const value of [participant.fullName || "—", participant.dept || "—"]) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+          }
+
+          const attendanceCell = document.createElement("td");
+          const attendanceButton = document.createElement("button");
+          attendanceButton.type = "button";
+          attendanceButton.className = "checkin-btn";
+          attendanceButton.dataset.regId = participant.regId;
+          attendanceButton.setAttribute("aria-pressed", String(participant.checkedIn));
+          attendanceButton.textContent = savingRegIds.has(participant.regId)
+            ? "Saving…"
+            : participant.checkedIn ? "Checked In ✓" : "Mark Checked-In";
+          attendanceButton.disabled = savingRegIds.has(participant.regId);
+          attendanceCell.append(attendanceButton);
+          row.append(attendanceCell);
+
+          const certificateCell = document.createElement("td");
+          const certificateBadge = document.createElement("span");
+          certificateBadge.className = participant.certIssued ? "badge ok" : "badge pending";
+          certificateBadge.textContent = participant.certIssued ? participant.certId || "Issued" : "Not issued";
+          certificateCell.append(certificateBadge);
+          row.append(certificateCell);
+          fragment.append(row);
+        }
+        rosterBody.append(fragment);
+      }
+
+      async function loadRoster() {
+        if (savingRegIds.size) return;
+        const requestId = ++rosterRequestId;
+        rosterLoading = true;
+        updateRosterControls();
+        setRosterStatus("Loading participant roster…", "loading");
+
+        try {
+          const response = await fetch(`${webAppUrl}?action=roster`, { cache: "no-store" });
+          if (!response.ok) throw new Error(`Roster request failed (${response.status}).`);
+          const payload = await response.json();
+          if (requestId !== rosterRequestId) return;
+          const participants = normalizeRoster(payload);
+          rosterCache.splice(0, rosterCache.length, ...participants);
+          renderRoster();
+          setRosterStatus(`Loaded ${participants.length} participant${participants.length === 1 ? "" : "s"}.`, "success");
+        } catch (error) {
+          if (requestId === rosterRequestId) setRosterStatus(`Unable to load the coordinator roster. ${error.message}`, "error");
+        } finally {
+          if (requestId === rosterRequestId) {
+            rosterLoading = false;
+            updateRosterControls();
+          }
+        }
+      }
+
+      async function updateCheckIn(regId) {
+        if (savingRegIds.has(regId)) return;
+        const participant = rosterCache.find(item => item.regId === regId);
+        if (!participant) return;
+        const previousValue = participant.checkedIn;
+        const nextValue = !previousValue;
+        participant.checkedIn = nextValue;
+        savingRegIds.add(regId);
+        updateRosterControls();
+        renderRoster();
+        setRosterStatus(`Saving attendance for ${regId}…`, "loading");
+        let statusMessage = "";
+        let statusType = "success";
+
+        try {
+          const response = await fetch(webAppUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({ regId, checkedIn: nextValue })
+          });
+          if (!response.ok) throw new Error(`Attendance update failed (${response.status}).`);
+          const responseText = await response.text();
+          if (responseText.trim().startsWith("{")) {
+            let result;
+            try {
+              result = JSON.parse(responseText);
+            } catch {
+              throw new Error("The coordinator service returned invalid JSON.");
+            }
+            if (result.ok === false) {
+              throw new Error(result.message || "The coordinator service rejected the update.");
+            }
+          }
+          statusMessage = nextValue ? `${regId} marked checked in.` : `${regId} marked not checked in.`;
+        } catch (error) {
+          const currentParticipant = rosterCache.find(item => item.regId === regId);
+          if (currentParticipant) currentParticipant.checkedIn = previousValue;
+          statusMessage = `Could not save attendance for ${regId}. ${error.message}`;
+          statusType = "error";
+        } finally {
+          savingRegIds.delete(regId);
+          updateRosterControls();
+          renderRoster();
+          setRosterStatus(statusMessage, statusType);
+        }
+      }
+
+      window.switchTab = (tab) => {
+        const showRoster = tab === "admin";
+        document.getElementById("verifySection").classList.toggle("hidden", showRoster);
+        document.getElementById("adminSection").classList.toggle("hidden", !showRoster);
+        document.getElementById("tabVerifyBtn").classList.toggle("active", !showRoster);
+        document.getElementById("tabAdminBtn").classList.toggle("active", showRoster);
+        document.getElementById("tabVerifyBtn").setAttribute("aria-selected", String(!showRoster));
+        document.getElementById("tabAdminBtn").setAttribute("aria-selected", String(showRoster));
+        if (showRoster && window.coordinatorAuthenticated) loadRoster();
+      };
+
+      window.loadRoster = loadRoster;
+      window.renderRoster = renderRoster;
+      document.getElementById("refreshRoster").addEventListener("click", loadRoster);
+      document.getElementById("resetRosterSearch").addEventListener("click", () => {
+        rosterSearch.value = "";
+        renderRoster();
+        rosterSearch.focus();
+      });
+      rosterSearch.addEventListener("input", renderRoster);
+      document.getElementById("rosterSearchForm").addEventListener("submit", event => event.preventDefault());
+      rosterBody.addEventListener("click", event => {
+        const button = event.target.closest("button[data-reg-id]");
+        if (button) updateCheckIn(button.dataset.regId);
+      });
+    })();
+  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const firebaseConfig = {
+    const app = initializeApp({
       apiKey: "AIzaSyCVZHQ3cPVWxE3gZmBrWyC7iGkIjras3kQ",
       authDomain: "sanomed001.firebaseapp.com",
       projectId: "sanomed001",
@@ -615,159 +1055,58 @@
       messagingSenderId: "970699648017",
       appId: "1:970699648017:web:4eed811aead41ade1a15b0",
       measurementId: "G-4GGZ5Z785B"
-    };
-
-    const app = initializeApp(firebaseConfig);
+    });
     const auth = getAuth(app);
-    const db = getFirestore(app);
-    const COLLECTION = "cpr_bls_2026";
-    let rosterCache = [];
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
 
-    function esc(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    window.switchTab = (tab) => {
-      document.getElementById("verifySection").classList.toggle("hidden", tab !== "verify");
-      document.getElementById("adminSection").classList.toggle("hidden", tab !== "admin");
-      document.getElementById("tabVerifyBtn").classList.toggle("active", tab === "verify");
-      document.getElementById("tabAdminBtn").classList.toggle("active", tab === "admin");
-      document.getElementById("tabVerifyBtn").setAttribute("aria-selected", String(tab === "verify"));
-      document.getElementById("tabAdminBtn").setAttribute("aria-selected", String(tab === "admin"));
-    };
-
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("adminEmail").value.trim();
-      const pass = document.getElementById("adminPassword").value;
-      const errBox = document.getElementById("loginError");
-      errBox.textContent = "";
-
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      loginError.textContent = "";
       try {
-        await signInWithEmailAndPassword(auth, email, pass);
-      } catch (err) {
-        errBox.textContent = err.message;
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("adminEmail").value.trim(),
+          document.getElementById("adminPassword").value
+        );
+      } catch (error) {
+        loginError.textContent = error.message;
       }
     });
 
-    window.logoutAdmin = () => signOut(auth);
+    document.getElementById("logoutAdmin").addEventListener("click", async () => {
+      const logoutError = document.getElementById("logoutError");
+      logoutError.textContent = "";
+      logoutError.classList.add("hidden");
+      try {
+        await signOut(auth);
+      } catch (error) {
+        logoutError.textContent = error.message;
+        logoutError.classList.remove("hidden");
+      }
+    });
 
-    onAuthStateChanged(auth, async (user) => {
-      const badge = document.getElementById("authBadge");
+    onAuthStateChanged(auth, (user) => {
       const loginCard = document.getElementById("loginCard");
-      const dashCard = document.getElementById("dashboardCard");
+      const dashboardCard = document.getElementById("dashboardCard");
+      const authBadge = document.getElementById("authBadge");
+      window.coordinatorAuthenticated = Boolean(user);
 
       if (user) {
-        badge.textContent = `Signed in: ${user.email}`;
+        authBadge.textContent = `Coordinator: ${user.email}`;
         loginCard.classList.add("hidden");
-        dashCard.classList.remove("hidden");
-        await loadRoster();
-      } else {
-        badge.textContent = "Public Mode";
-        loginCard.classList.remove("hidden");
-        dashCard.classList.add("hidden");
-      }
-    });
-
-    window.loadRoster = async () => {
-      const snap = await getDocs(collection(db, COLLECTION));
-      rosterCache = [];
-      snap.forEach(docSnap => {
-        const d = docSnap.data();
-        if (d.recordType !== "CERT_ALIAS") {
-          rosterCache.push({ id: docSnap.id, ...d });
+        dashboardCard.classList.remove("hidden");
+        if (!document.getElementById("adminSection").classList.contains("hidden")) {
+          window.loadRoster();
         }
-      });
-      rosterCache.sort((a, b) => String(a.regId).localeCompare(String(b.regId)));
-      renderRoster();
-    };
-
-    window.renderRoster = () => {
-      const q = document.getElementById("rosterSearch").value.trim().toLowerCase();
-      const filtered = rosterCache.filter(r =>
-        !q ||
-        String(r.regId).toLowerCase().includes(q) ||
-        String(r.fullName).toLowerCase().includes(q) ||
-        String(r.dept).toLowerCase().includes(q)
-      );
-
-      document.getElementById("statTotal").textContent = rosterCache.length;
-      document.getElementById("statCheckedIn").textContent = rosterCache.filter(r => r.checkedIn).length;
-      document.getElementById("statIssued").textContent = rosterCache.filter(r => r.certStatus === "ISSUED").length;
-
-      const tbody = document.getElementById("rosterBody");
-      tbody.innerHTML = filtered.map(r => `
-        <tr>
-          <td><strong>${esc(r.regId)}</strong></td>
-          <td>${esc(r.fullName)}</td>
-          <td>${esc(r.dept)}</td>
-          <td>
-            ${r.checkedIn
-              ? `<span class="badge ok">Checked In</span>`
-              : `<button class="success" onclick="checkInParticipant('${esc(r.id)}')">Check In</button>`}
-          </td>
-          <td>
-            ${r.certStatus === "ISSUED"
-              ? `<span class="badge ok">${esc(r.certId)}</span>`
-              : r.checkedIn
-                ? `<button class="secondary" onclick="issueCert('${esc(r.id)}', '${esc(r.regId)}')">Issue Cert ID</button>`
-                : `<span class="muted">Check in first</span>`}
-          </td>
-        </tr>
-      `).join("");
-    };
-
-    window.checkInParticipant = async (docId) => {
-      await updateDoc(doc(db, COLLECTION, docId), {
-        checkedIn: true,
-        checkedInAt: serverTimestamp()
-      });
-      await loadRoster();
-    };
-
-    window.issueCert = async (docId, regId) => {
-      const numPart = String(regId).replace(/\D/g, "").padStart(3, "0");
-      const certId = `LAUMSA-BLS-2026-${numPart}`;
-      const record = rosterCache.find(r => r.id === docId);
-
-      await updateDoc(doc(db, COLLECTION, docId), {
-        certId: certId,
-        certStatus: "ISSUED",
-        issuedAt: serverTimestamp()
-      });
-
-      await setDoc(doc(db, COLLECTION, certId), {
-        recordType: "CERT_ALIAS",
-        regId: record.regId,
-        fullName: record.fullName,
-        dept: record.dept,
-        certId: certId,
-        certStatus: "ISSUED"
-      });
-
-      await loadRoster();
-    };
-
-    document.getElementById("addParticipantForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const regId = document.getElementById("newRegId").value.trim().toUpperCase();
-      const fullName = document.getElementById("newFullName").value.trim();
-      const dept = document.getElementById("newDept").value.trim();
-
-      await setDoc(doc(db, COLLECTION, regId), {
-        regId: regId,
-        fullName: fullName,
-        dept: dept,
-        checkedIn: false,
-        certId: "",
-        certStatus: "REGISTERED",
-        updatedAt: serverTimestamp()
-      }, { merge: true });
-
-      e.target.reset();
-      await loadRoster();
+      } else {
+        authBadge.textContent = "Coordinator Sign-In Required";
+        loginCard.classList.remove("hidden");
+        dashboardCard.classList.add("hidden");
+        document.getElementById("logoutError").classList.add("hidden");
+      }
+    }, (error) => {
+      loginError.textContent = error.message;
     });
   </script>
 </body>
