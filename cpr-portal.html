@@ -208,6 +208,10 @@
       .roster-actions, .roster-search { flex-direction: column; }
       .roster-actions .btn { width: 100%; }
     }
+    @media (max-width: 760px) {
+      .nav-inner { flex-wrap: wrap; justify-content: center; padding-top: 10px; padding-bottom: 10px; }
+      .nav-links { width: 100%; justify-content: center; gap: 8px 14px; }
+    }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
   </style>
 </head>
@@ -219,8 +223,10 @@
         <span><span class="brand-name">SANO MEDITECH</span><span class="brand-sub">Solutions</span></span>
       </a>
       <div class="nav-links">
-        <a href="cpr.html">BLS Assessment</a>
         <a href="index.html">Main Site</a>
+        <a href="cpr.html">BLS Readiness Assessment</a>
+        <a href="cpr-portal.html" aria-current="page">CPR Credential Portal</a>
+        <a href="portal.html">Client Portal</a>
       </div>
     </div>
   </nav>

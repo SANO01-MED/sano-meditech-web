@@ -13,8 +13,8 @@
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Segoe UI', 'Arial', 'sans-serif'] },
-                    colors: { brand: '#0d9488', brandLight: '#2dd4bf', navy: '#0f172a' }
+                    fontFamily: { sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'] },
+                    colors: { brand: '#0f4c81', brandLight: '#1d4ed8', navy: '#0a0a0a' }
                 }
             }
         }
@@ -23,24 +23,24 @@
         }
     </script>
     <style>
-        body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
-        .portal-accent { color: #0d9488; }
-        .dark .portal-accent { color: #2dd4bf; }
-        .portal-button { background: #0d9488; color: white; }
-        .portal-button:hover { background: #0f766e; }
-        .dark .portal-button { background: #2dd4bf; color: #0f172a; }
-        .dark .portal-button:hover { background: #5eead4; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        .portal-accent { color: #0f4c81; }
+        .dark .portal-accent { color: #1d4ed8; }
+        .portal-button { background: #0f4c81; color: white; }
+        .portal-button:hover { background: #1d4ed8; }
+        .dark .portal-button { background: #0f4c81; color: white; }
+        .dark .portal-button:hover { background: #1d4ed8; }
         .risk-badge { display: inline-flex; align-items: center; border-radius: 9999px; padding: 0.2rem 0.55rem; font-size: 0.68rem; font-weight: 700; }
         .risk-normal { background: #dcfce7; color: #166534; }
-        .risk-elevated { background: #fef3c7; color: #92400e; }
-        .risk-stage1 { background: #ffedd5; color: #9a3412; }
+        .risk-elevated { background: #dbeafe; color: #0f4c81; }
+        .risk-stage1 { background: #fee2e2; color: #b91c1c; }
         .risk-stage2 { background: #fee2e2; color: #b91c1c; }
-        .risk-crisis { background: #991b1b; color: #fff; }
+        .risk-crisis { background: #dc2626; color: #fff; }
         .dark .risk-normal { background: #14532d; color: #bbf7d0; }
-        .dark .risk-elevated { background: #713f12; color: #fef08a; }
-        .dark .risk-stage1 { background: #7c2d12; color: #fed7aa; }
-        .dark .risk-stage2 { background: #7f1d1d; color: #fecaca; }
-        .dark .risk-crisis { background: #ef4444; color: #fff; }
+        .dark .risk-elevated { background: #dbeafe; color: #0f4c81; }
+        .dark .risk-stage1 { background: #fee2e2; color: #b91c1c; }
+        .dark .risk-stage2 { background: #fee2e2; color: #b91c1c; }
+        .dark .risk-crisis { background: #dc2626; color: #fff; }
         @media print {
             body { background: #fff !important; color: #0f172a !important; display: block !important; }
             nav, #auth-container, #dash-banner, #dashboard-header, #dashboard-actions, #dashboard-tabs, #sec-journal, #sec-profile, #vitals-form, .no-print, footer { display: none !important; }
@@ -61,15 +61,16 @@
         }
         .print-report-header { display: none; }
     </style>
+    <link rel="stylesheet" href="styles.css">
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased min-h-screen flex flex-col justify-between">
+<body class="clinical-theme bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased min-h-screen flex flex-col justify-between">
 
     <!-- Navbar -->
-    <nav class="bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <nav class="clinical-nav">
+        <div class="clinical-nav-inner">
             <a href="index.html" class="flex items-center gap-3">
                 <img src="logo.png" alt="Sano Meditech" onerror="this.style.display='none'" class="h-9 w-auto">
                 <div>
@@ -77,13 +78,15 @@
                     <span class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Client Workspace</span>
                 </div>
             </a>
-            <div class="flex items-center gap-3">
-                <a href="cpr.html" class="hidden sm:inline text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-brand">CPR Assessment</a>
-                <button id="theme-toggle" aria-label="Toggle theme" class="p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+            <div class="clinical-page-links" aria-label="Main navigation">
+                <a href="index.html">Main Site</a>
+                <a href="cpr.html">BLS Readiness Assessment</a>
+                <a href="cpr-portal.html">CPR Credential Portal</a>
+                <a href="portal.html" aria-current="page">Client Portal</a>
+                <button id="theme-toggle" aria-label="Toggle theme" class="clinical-theme-toggle">
                     <svg class="w-4 h-4 dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
                     <svg class="w-4 h-4 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                 </button>
-                <a href="index.html" class="px-3.5 py-2 text-xs font-semibold border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-100 dark:hover:bg-slate-900 transition">&larr; Main Site</a>
             </div>
         </div>
     </nav>
@@ -331,8 +334,31 @@
         </div>
     </main>
 
-    <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500">
-        &copy; 2026 Sano Meditech Solutions • Reg No: 9753717 • NDPA 2023
+    <footer class="clinical-footer">
+        <div class="clinical-footer-grid">
+            <section>
+                <h2>Sano Meditech Solutions</h2>
+                <p>Reg No: 9753717</p>
+                <p>LAUMSA-MOP × Sano Meditech Solutions</p>
+                <p>NDPA 2023 Data Protection Compliant</p>
+                <p>&copy; 2026 Sano Meditech Solutions. All rights reserved.</p>
+            </section>
+            <section>
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="index.html">Main Site</a></li>
+                    <li><a href="cpr.html">BLS Readiness Assessment</a></li>
+                    <li><a href="cpr-portal.html">CPR Credential Verification</a></li>
+                    <li><a href="portal.html">Client Portal</a></li>
+                </ul>
+            </section>
+            <section>
+                <h2>Contact</h2>
+                <ul>
+                    <li><a href="mailto:anu@sanomeditechsolutions.com.ng">anu@sanomeditechsolutions.com.ng</a></li>
+                </ul>
+            </section>
+        </div>
     </footer>
 
     <script>
