@@ -29,7 +29,7 @@
       "@context": "https://schema.org",
       "@type": "MedicalBusiness",
       "name": "Sano Meditech Solutions",
-      "legalName": "Sano Meditech Ventures",
+      "legalName": "Sano Meditech Solutions",
       "identifier": "Reg No: 9753717",
       "url": "https://sanomeditechsolutions.com.ng",
       "logo": "https://sanomeditechsolutions.com.ng/logo.png",
@@ -80,7 +80,8 @@
         html.dark {
             --bg-page: #0a0a0a;
             --bg-surface: #111827;
-            --bg-card: #ffffff;
+            --bg-card: #111827;
+            --bg-input: #1e293b;
             --bg-nav: #0a0a0a;
             --text-primary: #ffffff;
             --text-secondary: #e5e7eb;
@@ -88,16 +89,16 @@
             --border-color: #4b5563;
             --accent: #1d4ed8;
             --accent-hover: #0f4c81;
-            --accent-soft: #dbeafe;
+            --accent-soft: #1e3a5f;
             --primary: #0f4c81;
             --primary-text: #ffffff;
             --primary-hover: #1d4ed8;
-            --success-bg: #dcfce7;
-            --success-text: #15803d;
-            --warn-bg: #fee2e2;
-            --warn-text: #b91c1c;
-            --danger-bg: rgba(220, 38, 38, 0.24);
-            --danger-text: #f87171;
+            --success-bg: #14532d;
+            --success-text: #bbf7d0;
+            --warn-bg: #7f1d1d;
+            --warn-text: #fecaca;
+            --danger-bg: #7f1d1d;
+            --danger-text: #fecaca;
             --whatsapp: #22c55e;
             --whatsapp-hover: #16a34a;
             --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
@@ -1440,8 +1441,8 @@
                     </svg>
                 </span>
                 <div>
-                    <span class="trust-title">CAC Registered Entity</span>
-                    <span class="trust-meta">Sano Meditech Ventures (Reg No: 9753717)</span>
+                    <span class="trust-title">Registered Clinical Entity</span>
+                    <span class="trust-meta">Reg No: 9753717</span>
                 </div>
             </div>
             <div class="trust-item">
@@ -1883,39 +1884,27 @@
 
     <!-- Institutional Footer -->
     <footer class="site-footer clinical-footer">
-        <div class="container footer-grid clinical-footer-grid">
-            <div>
-                <div class="footer-brand">
-                    <img src="logo.png" alt="Sano Meditech Solutions Logo" class="footer-logo" onerror="this.style.display='none';">
-                    <p style="font-weight: 700; color: #ffffff; font-size: 16px; margin: 0;">Sano Meditech Solutions</p>
-                </div>
-                <p style="margin: 0 0 0.35rem;">Reg No: 9753717 &bull; Serving clients nationwide across Nigeria</p>
-                <p style="margin: 0 0 0.35rem;">LAUMSA-MOP × Sano Meditech Solutions</p>
-                <p style="margin: 0 0 0.35rem;">NDPA 2023 Data Protection Compliant</p>
-                <p style="margin: 0;">&copy; 2026 Sano Meditech Solutions. All rights reserved.</p>
-            </div>
-            <div>
-                <p class="footer-heading">Quick Links &amp; Compliance</p>
-                <ul class="footer-list">
+        <div class="clinical-footer-grid">
+            <section>
+                <p class="footer-summary"><strong>Sano Meditech Solutions</strong> &bull; Reg No: 9753717 &bull; NDPA 2023 Compliant &bull; &copy; 2026 Sano Meditech Solutions</p>
+            </section>
+            <nav aria-label="Footer links">
+                <h2>Explore &amp; Policies</h2>
+                <ul>
                     <li><a href="index.html">Main Site</a></li>
-                    <li><a href="cpr.html">BLS Readiness Assessment</a></li>
-                    <li><a href="cpr-portal.html">CPR Credential Verification</a></li>
+                    <li><a href="cpr.html">BLS Assessment</a></li>
+                    <li><a href="cpr-portal.html#certificateInput">Credential Verification</a></li>
                     <li><a href="portal.html">Client Portal</a></li>
-                    <li><button type="button" onclick="openLegalModal('terms')" class="footer-link-btn">Terms of Service</button></li>
-                    <li><button type="button" onclick="openLegalModal('privacy')" class="footer-link-btn">Data Privacy Policy</button></li>
-                    <li><button type="button" onclick="openLegalModal('ndpa')" class="footer-link-btn">Clinical Disclaimer</button></li>
+                    <li><a href="index.html#terms" onclick="openLegalModal('terms'); return false;">Terms</a></li>
+                    <li><a href="index.html#privacy" onclick="openLegalModal('privacy'); return false;">Privacy</a></li>
+                    <li><a href="index.html#clinical-disclaimer" onclick="openLegalModal('ndpa'); return false;">Clinical Disclaimer</a></li>
                 </ul>
-            </div>
-            <div class="footer-right">
-                <p class="footer-heading">Contact Desk</p>
-                <ul class="footer-list">
-                    <li><a href="mailto:anu@sanomeditechsolutions.com.ng">anu@sanomeditechsolutions.com.ng</a></li>
-                    <li><a href="mailto:sanomeditechsolutions@gmail.com">sanomeditechsolutions@gmail.com</a></li>
-                    <li><a href="tel:+2349157713591">+234 915 771 3591</a></li>
-                    <li><a href="https://wa.me/2349157713591" target="_blank" rel="noopener noreferrer">WhatsApp Clinical Desk</a></li>
-                    <li><a href="https://x.com/AnuMeditech" target="_blank" rel="noopener noreferrer">X: @AnuMeditech</a></li>
-                </ul>
-            </div>
+            </nav>
+            <section>
+                <h2>Contact</h2>
+                <p><a href="mailto:anu@sanomeditechsolutions.com.ng">anu@sanomeditechsolutions.com.ng</a></p>
+                <p><a href="tel:+2349157713591">+234 915 771 3591</a></p>
+            </section>
         </div>
     </footer>
 
@@ -2083,7 +2072,7 @@
 
         // Compliance Modal with Focus & Scroll Management
         const legalTexts = {
-            terms: "Sano Meditech Solutions (Sano Meditech Ventures, Reg No: 9753717) provides preventative wellness education, vitals stratification tools, outreach data management, and basic life support training verification. Automated platform summaries support preventative awareness and do not replace formal medical diagnosis or emergency clinical care.",
+            terms: "Sano Meditech Solutions (Reg No: 9753717) provides preventative wellness education, vitals stratification tools, outreach data management, and basic life support training verification. Automated platform summaries support preventative awareness and do not replace formal medical diagnosis or emergency clinical care.",
             privacy: "Submitted vitals and contact details are transmitted over encrypted HTTPS channels solely for clinical risk stratification, participant reporting, and authorized follow-up communication.",
             ndpa: "In alignment with the Nigeria Data Protection Act (NDPA) 2023, personal records are minimized, safeguarded in transit, and never sold or shared with third-party advertisers."
         };
@@ -2112,6 +2101,18 @@
                 lastModalTrigger.focus();
             }
         }
+
+        function openLegalModalFromHash() {
+            const legalKey = {
+                '#terms': 'terms',
+                '#privacy': 'privacy',
+                '#clinical-disclaimer': 'ndpa'
+            }[window.location.hash];
+            if (legalKey) openLegalModal(legalKey);
+        }
+
+        window.addEventListener('hashchange', openLegalModalFromHash);
+        openLegalModalFromHash();
 
         document.getElementById('legal-modal')?.addEventListener('click', (e) => {
             if (e.target.id === 'legal-modal') closeLegalModal();

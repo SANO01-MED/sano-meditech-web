@@ -38,8 +38,8 @@
 html.dark {
   --bg-page: #0a0a0a;
   --bg-surface: #111827;
-  --bg-card: #ffffff;
-  --bg-input: #ffffff;
+  --bg-card: #111827;
+  --bg-input: #1e293b;
   --text-primary: #ffffff;
   --text-secondary: #e5e7eb;
   --text-muted: #d1d5db;
@@ -47,19 +47,19 @@ html.dark {
   --border-strong: #6b7280;
   --accent: #1d4ed8;
   --accent-hover: #0f4c81;
-  --accent-soft: #dbeafe;
-  --accent-border: #93c5fd;
+  --accent-soft: #1e3a5f;
+  --accent-border: #1d4ed8;
   --btn-primary-bg: #1d4ed8;
   --btn-primary-hover: #0f4c81;
   --btn-primary-text: #ffffff;
-  --success-bg: #dcfce7;
-  --success-text: #15803d;
-  --success-border: #86efac;
-  --warning-bg: #fee2e2;
-  --warning-text: #b91c1c;
-  --warning-border: #fca5a5;
-  --danger-bg: #fee2e2;
-  --danger-text: #b91c1c;
+  --success-bg: #14532d;
+  --success-text: #bbf7d0;
+  --success-border: #166534;
+  --warning-bg: #7f1d1d;
+  --warning-text: #fecaca;
+  --warning-border: #b91c1c;
+  --danger-bg: #7f1d1d;
+  --danger-text: #fecaca;
   --danger-border: #dc2626;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 10px 28px -4px rgba(0, 0, 0, 0.45);
@@ -83,7 +83,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
 }
 
 a {
@@ -317,6 +317,18 @@ img {
 
 .btn-secondary:hover:not(:disabled) {
   background-color: var(--bg-surface);
+}
+
+html.dark .btn-secondary {
+  background-color: #1e293b;
+  color: #ffffff;
+  border-color: #475569;
+}
+
+html.dark .btn-secondary:hover:not(:disabled) {
+  background-color: #334155;
+  color: #ffffff;
+  border-color: #64748b;
 }
 
 /* Typography & Section Primitives */
@@ -730,7 +742,7 @@ img {
 /* Footer */
 .site-footer {
   background-color: #0a0a0a;
-  padding: 3rem 0;
+  padding: 1.75rem 0;
   font-size: 16px;
   color: #f3f4f6;
 }
@@ -872,6 +884,21 @@ body.clinical-theme {
 html.dark body.clinical-theme {
   background: #0a0a0a;
   color: #f9fafb;
+  --bg-page: #0a0a0a;
+  --bg-surface: #111827;
+  --bg-card: #111827;
+  --bg-input: #1e293b;
+  --text-primary: #f9fafb;
+  --text-secondary: #e5e7eb;
+  --text-muted: #d1d5db;
+  --border-color: #374151;
+  --border-strong: #475569;
+  --accent: #60a5fa;
+  --accent-soft: #1e3a5f;
+  --success-bg: #14532d;
+  --success-text: #bbf7d0;
+  --danger-bg: #7f1d1d;
+  --danger-text: #fecaca;
 }
 
 .clinical-theme main p,
@@ -904,10 +931,31 @@ html.dark body.clinical-theme {
 
 .clinical-theme main [class~="bg-white"],
 .clinical-theme main [class~="dark:bg-slate-900"],
-.clinical-theme main [class~="dark:bg-slate-800"] {
+.clinical-theme main [class~="dark:bg-slate-800"],
+.clinical-theme main [class~="dark:bg-slate-800/60"] {
   background-color: #ffffff !important;
   border-color: #d1d5db !important;
   color: #111827;
+}
+
+.dark .clinical-theme main [class~="bg-white"],
+.dark .clinical-theme main [class~="dark:bg-slate-900"],
+.dark .clinical-theme main [class~="dark:bg-slate-800"],
+.dark .clinical-theme main [class~="dark:bg-slate-800/60"] {
+  background-color: #111827 !important;
+  border-color: #374151 !important;
+  color: #f9fafb !important;
+}
+
+.dark .clinical-theme main input[class~="bg-white"],
+.dark .clinical-theme main select[class~="bg-white"],
+.dark .clinical-theme main textarea[class~="bg-white"],
+.dark .clinical-theme main input[class~="dark:bg-slate-800"],
+.dark .clinical-theme main select[class~="dark:bg-slate-800"],
+.dark .clinical-theme main textarea[class~="dark:bg-slate-800"] {
+  background-color: #1e293b !important;
+  border-color: #64748b !important;
+  color: #f9fafb !important;
 }
 
 .clinical-theme main [class~="dark:text-white"] {
@@ -933,6 +981,30 @@ html.dark body.clinical-theme {
 
 .clinical-theme main [class~="text-brand"] {
   color: #0f4c81 !important;
+}
+
+.dark .clinical-theme main [class~="dark:text-white"],
+.dark .clinical-theme main [class~="text-slate-900"] {
+  color: #f9fafb !important;
+}
+
+.dark .clinical-theme main [class~="dark:text-slate-200"],
+.dark .clinical-theme main [class~="text-slate-800"],
+.dark .clinical-theme main [class~="text-slate-700"],
+.dark .clinical-theme main [class~="text-slate-600"] {
+  color: #e5e7eb !important;
+}
+
+.dark .clinical-theme main [class~="dark:text-slate-300"],
+.dark .clinical-theme main [class~="dark:text-slate-400"],
+.dark .clinical-theme main [class~="dark:text-slate-500"],
+.dark .clinical-theme main [class~="text-slate-500"] {
+  color: #cbd5e1 !important;
+}
+
+.dark .clinical-theme main [class~="text-brand"],
+.dark .clinical-theme main .portal-accent {
+  color: #60a5fa !important;
 }
 
 .clinical-theme main .portal-accent {
@@ -967,6 +1039,34 @@ html.dark body.clinical-theme {
 .clinical-theme main .risk-crisis {
   background: #dc2626 !important;
   color: #ffffff !important;
+}
+
+.dark .clinical-theme main .risk-normal {
+  background: #14532d !important;
+  color: #bbf7d0 !important;
+}
+
+.dark .clinical-theme main .risk-elevated {
+  background: #1e3a5f !important;
+  color: #bfdbfe !important;
+}
+
+.dark .clinical-theme main .risk-stage1,
+.dark .clinical-theme main .risk-stage2 {
+  background: #7f1d1d !important;
+  color: #fecaca !important;
+}
+
+.dark .clinical-theme #dash-banner[class~="bg-red-50"] {
+  background: #7f1d1d !important;
+  border-color: #b91c1c !important;
+  color: #fecaca !important;
+}
+
+.dark .clinical-theme #dash-banner[class~="bg-green-50"] {
+  background: #14532d !important;
+  border-color: #166534 !important;
+  color: #bbf7d0 !important;
 }
 
 .clinical-theme .clinical-nav {
@@ -1060,16 +1160,17 @@ html.dark body.clinical-theme {
 .clinical-theme .clinical-footer {
   background: #0a0a0a;
   color: #f3f4f6;
-  padding: 36px 20px;
+  padding: 1.75rem 0;
   margin-top: auto;
 }
 
 .clinical-theme .clinical-footer-grid {
   display: grid;
   grid-template-columns: 1.15fr 1fr 1fr;
-  gap: 30px;
+  gap: 18px;
   max-width: 1120px;
   margin: 0 auto;
+  padding: 0 20px;
 }
 
 .clinical-theme .clinical-footer h2 {
@@ -1084,7 +1185,7 @@ html.dark body.clinical-theme {
 .clinical-theme .clinical-footer button {
   color: #f3f4f6;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.4;
 }
 
 .clinical-theme .clinical-footer a:hover,
@@ -1093,11 +1194,59 @@ html.dark body.clinical-theme {
 }
 
 .clinical-theme .clinical-footer ul {
-  display: grid;
-  gap: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.clinical-theme .clinical-footer section > p {
+  margin: 0;
+}
+
+.clinical-theme .clinical-footer h2 {
+  margin-bottom: 6px;
+}
+
+html.dark .clinical-theme .clinical-footer {
+  background: #0a0a0a;
+  color: #f3f4f6;
+}
+
+html.dark .clinical-theme .clinical-footer a,
+html.dark .clinical-theme .clinical-footer p,
+html.dark .clinical-theme .clinical-footer h2 {
+  color: #f3f4f6;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+.icon-btn,
+.form-control,
+.hero,
+.slideshow-shell,
+.slide-panel,
+.slide-dot,
+.graphic-frame,
+.trust-item,
+.trust-strip,
+.section,
+.card,
+.cap-card,
+.pub-link,
+.tab-btn,
+.modal-panel,
+.mobile-menu,
+.footer-link-btn,
+.site-nav,
+.clinical-nav,
+.clinical-footer {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
 }
 
 .clinical-theme .clinical-footer button {

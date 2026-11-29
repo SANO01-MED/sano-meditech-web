@@ -20,7 +20,7 @@
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
     "name": "Sano Meditech Solutions",
-    "legalName": "Sano Meditech Ventures",
+    "legalName": "Sano Meditech Solutions",
     "identifier": "RC 9753717",
     "url": "https://sanomeditechsolutions.com.ng",
     "logo": "https://sanomeditechsolutions.com.ng/logo.png",
@@ -32,6 +32,12 @@
     },
     "sameAs": ["https://x.com/AnuMeditech"]
   }
+  </script>
+  <script>
+    const savedTheme = localStorage.getItem("color-theme");
+    if (savedTheme === "dark" || (savedTheme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.classList.add("dark");
+    }
   </script>
   <style>
     :root {
@@ -53,6 +59,9 @@
     a { color: inherit; text-decoration: none; }
     button, input { font: inherit; }
     button, a, input { -webkit-tap-highlight-color: transparent; }
+    button, a, input, select, textarea, .hero, .slideshow, .slide-panel, .card, .tab-btn, .stat-box, .credential-dialog, .site-nav, .site-footer {
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
     button { min-height: 44px; padding: 10px 16px; border: 0; border-radius: 7px; background: var(--blue); color: var(--white); cursor: pointer; font-weight: 700; }
     button:hover:not(:disabled) { background: var(--blue-bright); }
     button:disabled { cursor: wait; opacity: .7; }
@@ -152,13 +161,14 @@
     .checkin-btn[aria-pressed="true"] { border-radius: 999px; background: var(--green); }
     .roster-error { margin: 12px 0; }
     .success-notice { margin: 10px 0; color: var(--green); font-size: .95rem; font-weight: 700; }
-    .site-footer { padding: 32px 20px; background: var(--black); color: #f3f4f6; }
-    .footer-grid { width: 100%; max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 26px; }
-    .footer-grid h2 { margin: 0 0 10px; color: var(--white); font-size: 1.1rem; }
-    .footer-grid p { margin: 0 0 8px; color: #d1d5db; font-size: .95rem; }
+    .site-footer { padding: 1.75rem 0; background: var(--black); color: #f3f4f6; }
+    .footer-grid { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 18px; }
+    .footer-grid h2 { margin: 0 0 6px; color: var(--white); font-size: 1rem; }
+    .footer-grid p { margin: 0; color: #d1d5db; font-size: .95rem; line-height: 1.4; }
     .footer-grid a { color: #f3f4f6; text-decoration: underline; text-underline-offset: 3px; }
     .footer-grid a:hover { color: #bfdbfe; }
-    .footer-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .footer-list { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; }
+    .footer-summary { font-weight: 600; }
     .credential-dialog { width: min(560px, calc(100% - 28px)); max-width: none; max-height: min(90vh, 800px); padding: 0; overflow: auto; border: 2px solid var(--black); border-radius: 8px; background: var(--white); color: var(--ink); box-shadow: 0 24px 70px rgba(10,10,10,.55); }
     .credential-dialog::backdrop { background: rgba(10,10,10,.78); }
     .dialog-content { padding: 22px; }
@@ -213,6 +223,32 @@
       .nav-links { width: 100%; justify-content: center; gap: 8px 14px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+    html.dark { --page: #0a0a0a; --ink: #f9fafb; --muted: #d1d5db; --border: #4b5563; }
+    html.dark, html.dark body { background: var(--page); color: var(--ink); }
+    html.dark h1, html.dark .card h2, html.dark .dialog-header h2, html.dark .stat-num, html.dark .credential-details dd { color: #f9fafb; }
+    html.dark .eyebrow, html.dark .tab-btn.active { color: #93c5fd; }
+    html.dark .page-heading .subtitle, html.dark .card-copy, html.dark .stat-label, html.dark .muted, html.dark .credential-details dt, html.dark .auth-badge { color: #d1d5db; }
+    html.dark .card, html.dark .stat-box, html.dark .credential-dialog, html.dark table { background: #111827; color: #f9fafb; border-color: #374151; }
+    html.dark .credential-dialog { border-color: #475569; }
+    html.dark .card-icon { background: #1e3a5f; color: #bfdbfe; }
+    html.dark .assessment-note, html.dark .badge.pending { background: #450a0a; color: #fecaca; }
+    html.dark .auth-error { color: #fecaca; }
+    html.dark input { background: #1e293b; color: #f9fafb; border-color: #64748b; }
+    html.dark input::placeholder { color: #9ca3af; }
+    html.dark .alert { background: #450a0a; color: #fecaca; border-color: #dc2626; }
+    html.dark .loading-state { color: #f9fafb; }
+    html.dark .btn-secondary { background: #1e293b; color: #ffffff; border-color: #475569; }
+    html.dark .btn-secondary:hover:not(:disabled) { background: #334155; color: #ffffff; border-color: #64748b; }
+    html.dark .tab-btn { color: #d1d5db; }
+    html.dark th { background: #1f2937; color: #f9fafb; }
+    html.dark td { color: #e5e7eb; }
+    html.dark .badge.pending { color: #fecaca; }
+    html.dark .carousel-arrow { background: #1e293b; color: #ffffff; border: 1px solid #475569; }
+    html.dark .carousel-arrow:hover:not(:disabled) { background: #334155; color: #ffffff; }
+    html.dark .verified-banner { background: #14532d; color: #bbf7d0; border-color: #16a34a; }
+    html.dark .credential-details div { border-color: #374151; }
+    html.dark .issuing-partners { background: #1e293b; color: #f9fafb; border-color: #475569; }
+    html.dark .success-notice, html.dark .copy-status { color: #4ade80; }
   </style>
 </head>
 <body>
@@ -365,25 +401,24 @@
   <footer class="site-footer">
     <div class="footer-grid">
       <section>
-        <h2>Sano Meditech Solutions</h2>
-        <p>Reg No: 9753717</p>
-        <p>LAUMSA-MOP × Sano Meditech Solutions</p>
-        <p>NDPA 2023 Data Protection Compliant</p>
-        <p>&copy; 2026 Sano Meditech Solutions. All rights reserved.</p>
+        <p class="footer-summary">Sano Meditech Solutions &bull; Reg No: 9753717 &bull; NDPA 2023 Compliant &bull; &copy; 2026 Sano Meditech Solutions</p>
       </section>
       <section>
-        <h2>Quick Links</h2>
+        <h2>Explore &amp; Policies</h2>
         <ul class="footer-list">
           <li><a href="index.html">Main Site</a></li>
-          <li><a href="cpr.html">BLS Readiness Assessment</a></li>
+          <li><a href="cpr.html">BLS Assessment</a></li>
           <li><a href="cpr-portal.html#certificateInput">Credential Verification</a></li>
           <li><a href="portal.html">Client Portal</a></li>
+          <li><a href="index.html#terms">Terms</a></li>
+          <li><a href="index.html#privacy">Privacy</a></li>
+          <li><a href="index.html#clinical-disclaimer">Clinical Disclaimer</a></li>
         </ul>
       </section>
       <section>
         <h2>Contact</h2>
         <p><a href="mailto:anu@sanomeditechsolutions.com.ng">anu@sanomeditechsolutions.com.ng</a></p>
-        <p>Collegiate BLS &amp; CPR Program</p>
+        <p><a href="tel:+2349157713591">+234 915 771 3591</a></p>
       </section>
     </div>
   </footer>
