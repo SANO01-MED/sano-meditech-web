@@ -3,81 +3,225 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Verify CPR and BLS training participants and certificates with Sano Meditech Solutions." />
+  <link rel="canonical" href="https://sanomeditechsolutions.com.ng/cpr-portal.html" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <title>CPR &amp; BLS Training Portal — LAUMSA-MOP × Sano Meditech Solutions</title>
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CPR &amp; BLS Training Portal | Sano Meditech Solutions" />
+  <meta property="og:description" content="Verify CPR and BLS training participants and certificates with Sano Meditech Solutions." />
+  <meta property="og:url" content="https://sanomeditechsolutions.com.ng/cpr-portal.html" />
+  <meta property="og:image" content="https://sanomeditechsolutions.com.ng/logo.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalBusiness",
+    "name": "Sano Meditech Solutions",
+    "legalName": "Sano Meditech Ventures",
+    "identifier": "RC 9753717",
+    "url": "https://sanomeditechsolutions.com.ng",
+    "logo": "https://sanomeditechsolutions.com.ng/logo.png",
+    "telephone": "+2349157713591",
+    "email": "sanomeditechsolutions@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "NG"
+    },
+    "sameAs": ["https://x.com/AnuMeditech"]
+  }
+  </script>
   <style>
     :root {
-      --bg: #0b1220;
-      --card: #121c2e;
-      --border: #22314d;
-      --text: #eef3fb;
-      --muted: #93a4c3;
-      --primary: #0ea5e9;
-      --primary-hover: #0284c7;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
+      --bg: #f8fafc;
+      --surface: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --success-bg: #dcfce7;
+      --success-text: #15803d;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+      --shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
-    .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; }
-    h1 { font-size: 1.35rem; margin: 0; }
-    .subtitle { color: var(--muted); font-size: 0.9rem; margin: 4px 0 0; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 20px; }
-    .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    * { box-sizing: border-box; }
+    html { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    body { min-height: 100vh; margin: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button, a, input { -webkit-tap-highlight-color: transparent; }
+    button { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; font-weight: 700; }
+    button:hover { background: var(--accent-hover); }
+    button:disabled { cursor: wait; opacity: .75; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    button.secondary:hover { background: #cbd5e1; }
+    button.success { background: #16a34a; color: #fff; }
+    button.danger { background: #dc2626; color: #fff; }
+    button:focus-visible, a:focus-visible, input:focus-visible, dialog button:focus-visible { outline: 3px solid rgba(13, 148, 136, 0.35); outline-offset: 2px; }
+    .hidden { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .site-nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
+    .nav-inner { width: 100%; max-width: 1120px; min-height: 68px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-logo { width: 38px; height: 38px; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    .brand-name { display: block; font-size: .9rem; font-weight: 800; letter-spacing: .03em; }
+    .brand-sub { display: block; color: var(--muted); font-size: .72rem; }
+    .nav-links { display: flex; align-items: center; gap: 16px; }
+    .nav-links a { color: #475569; font-size: .85rem; font-weight: 600; text-decoration: none; }
+    .nav-links a:hover, .footer-list a:hover { color: var(--accent); }
+    .page-main { width: 100%; max-width: 960px; flex: 1; margin: 0 auto; padding: 36px 20px 56px; }
+    .page-heading { margin-bottom: 24px; }
+    .eyebrow { color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 5px 0 0; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.2; }
+    .subtitle { margin: 8px 0 0; color: var(--muted); font-size: .95rem; }
+    .auth-badge { color: var(--muted); font-size: .8rem; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .tab-btn { padding: 11px 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); cursor: pointer; font-size: .88rem; font-weight: 700; }
+    .tab-btn.active { border-bottom-color: var(--accent); color: var(--accent); }
+    .public-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { min-width: 0; padding: 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
+    .card-icon { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 11px; background: rgba(13, 148, 136, .1); color: var(--accent); }
+    .card-icon svg { width: 22px; height: 22px; }
+    .card h2 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
+    .card-copy { margin: 8px 0 18px; color: var(--muted); font-size: .9rem; }
+    .assessment-note { margin: 18px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: #f0fdfa; color: #334155; font-size: .84rem; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; }
-    input { flex: 1; min-width: 200px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: #080e1a; color: var(--text); font-size: 0.95rem; }
-    button { padding: 10px 16px; border-radius: 8px; border: none; background: var(--primary); color: #fff; font-weight: 600; cursor: pointer; }
-    button:hover { background: var(--primary-hover); }
-    button.secondary { background: #1e2d4a; }
-    button.success { background: var(--success); color: #052e16; }
-    button.danger { background: var(--danger); }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .badge.ok { background: rgba(16, 185, 129, 0.18); color: #34d399; }
-    .badge.pending { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
-    .badge.err { background: rgba(239, 68, 68, 0.18); color: #f87171; }
-    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; }
-    .hidden { display: none; }
+    .row input { width: auto; flex: 1 1 220px; }
+    input { width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: var(--text); font-size: .93rem; }
+    input::placeholder { color: #94a3b8; }
+    .verify-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .verify-form input { flex: 1 1 220px; }
+    .btn { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; font-size: .88rem; font-weight: 700; text-align: center; text-decoration: none; transition: background .15s ease, transform .15s ease; }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { cursor: wait; opacity: .75; }
+    .btn-secondary { background: #e2e8f0; color: #0f172a; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger { background: #dc2626; }
+    .btn-danger:hover { background: #b91c1c; }
+    .verify-status { margin-top: 14px; }
+    .alert { padding: 11px 13px; border: 1px solid #fecaca; border-radius: 8px; background: var(--danger-bg); color: var(--danger-text); font-size: .88rem; }
+    .alert[hidden] { display: none; }
+    .loading-state { display: inline-flex; align-items: center; gap: 9px; color: #475569; font-size: .88rem; }
+    .spinner { width: 18px; height: 18px; border: 2px solid #ccfbf1; border-top-color: var(--accent); border-radius: 50%; animation: spin .75s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .stat-box { background: #080e1a; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .stat-box { padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
     .stat-num { font-size: 1.5rem; font-weight: 700; }
-    .muted { color: var(--muted); font-size: 0.85rem; }
+    .muted { color: var(--muted); font-size: .85rem; }
+    table { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: .9rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+    .badge.ok { background: var(--success-bg); color: var(--success-text); }
+    .badge.pending { background: #fef3c7; color: #b45309; }
+    .badge.err { background: var(--danger-bg); color: var(--danger-text); }
+    .site-footer { padding: 24px 20px; border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .8rem; }
+    .footer-inner { width: 100%; max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; }
+    .footer-inner p { margin: 0; }
+    .footer-list { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 0; padding: 0; list-style: none; }
+    .footer-list a { color: #475569; text-decoration: none; }
+    .credential-dialog { width: min(560px, calc(100% - 28px)); max-width: none; max-height: min(90vh, 800px); padding: 0; overflow: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--card); color: var(--text); box-shadow: 0 24px 70px rgba(15, 23, 42, .25); }
+    .credential-dialog::backdrop { background: rgba(15, 23, 42, .62); backdrop-filter: blur(3px); }
+    .dialog-content { padding: 22px; }
+    .dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .dialog-header h2 { margin: 0; font-size: 1.1rem; }
+    .dialog-close { width: 38px; min-height: 38px; flex: 0 0 auto; padding: 0; background: transparent; color: #64748b; font-size: 1.5rem; }
+    .dialog-close:hover { background: #f1f5f9; color: #0f172a; }
+    .verified-banner { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding: 13px; border: 1px solid #bbf7d0; border-radius: 10px; background: var(--success-bg); color: #166534; }
+    .verified-check { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: #16a34a; color: #fff; }
+    .verified-check svg { width: 22px; height: 22px; }
+    .verified-title { display: block; font-size: .9rem; font-weight: 900; letter-spacing: .04em; }
+    .verified-caption { display: block; margin-top: 2px; font-size: .75rem; }
+    .credential-details { display: grid; gap: 12px; margin: 0; }
+    .credential-details div { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .credential-details dt { margin-bottom: 3px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .credential-details dd { margin: 0; overflow-wrap: anywhere; font-size: .92rem; font-weight: 650; }
+    .issuing-partners { margin: 15px 0 20px; padding: 12px; border-radius: 8px; background: var(--surface); color: #475569; font-size: .82rem; text-align: center; }
+    .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .copy-status { min-height: 1.4em; margin: 10px 0 0; color: var(--success-text); font-size: .82rem; text-align: center; }
+    @media (max-width: 680px) {
+      .nav-inner { padding: 10px 16px; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: .78rem; }
+      .page-main { padding: 28px 16px 40px; }
+      .public-cards { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+      .dialog-content { padding: 18px; }
+    }
+    @media (max-width: 420px) {
+      .brand-name { font-size: .78rem; }
+      .brand-sub { font-size: .65rem; }
+      .brand-logo { width: 34px; height: 34px; }
+      .nav-inner { gap: 8px; }
+      .nav-links { gap: 8px; }
+      .nav-links a { font-size: .72rem; }
+      .dialog-actions { grid-template-columns: 1fr; }
+      .dialog-actions .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand-link" href="index.html">
+        <img src="logo.png" alt="Sano Meditech Solutions" class="brand-logo" onerror="this.style.display='none'" />
+        <span><span class="brand-name">SANO MEDITECH</span><span class="brand-sub">Solutions</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="cpr.html">BLS Assessment</a>
+        <a href="index.html">Main Site</a>
+      </div>
+    </div>
+  </nav>
+  <main class="page-main">
+    <header class="page-heading">
       <div>
+        <span class="eyebrow">LAUMSA-MOP × SPAN × Sano Meditech Solutions</span>
         <h1>Collegiate CPR &amp; Basic Life Support (BLS) Training</h1>
         <p class="subtitle">LAUMSA-MOP × Sano Meditech Solutions • Saturday, December 5, 2026</p>
       </div>
-      <div id="authBadge" class="muted">Public Mode</div>
+      <div id="authBadge" class="auth-badge">Public Mode</div>
     </header>
 
-    <div class="tabs">
-      <button class="tab-btn active" id="tabVerifyBtn" onclick="switchTab('verify')">Verify Registration / Certificate</button>
-      <button class="tab-btn" id="tabAdminBtn" onclick="switchTab('admin')">Coordinator Check-In</button>
+    <div class="tabs" role="tablist" aria-label="Portal sections">
+      <button type="button" class="tab-btn active" id="tabVerifyBtn" role="tab" aria-selected="true" aria-controls="verifySection" onclick="switchTab('verify')">BLS Credentials</button>
+      <button type="button" class="tab-btn" id="tabAdminBtn" role="tab" aria-selected="false" aria-controls="adminSection" onclick="switchTab('admin')">Coordinator Check-In</button>
     </div>
 
-    <!-- PUBLIC VERIFICATION SECTION -->
-    <section id="verifySection">
-      <div class="card">
-        <h2 style="margin-top:0;font-size:1.1rem;">Verify Participant or Certificate ID</h2>
-        <p class="muted">Enter a Registration ID (e.g., <strong>Reg-001</strong>) or Certificate ID (e.g., <strong>LAUMSA-BLS-2026-001</strong>).</p>
-        <div class="row">
-          <input type="text" id="verifyInput" placeholder="Reg-001 or LAUMSA-BLS-2026-001" onkeydown="if(event.key==='Enter') verifyRecord()" />
-          <button onclick="verifyRecord()">Verify</button>
-        </div>
-        <div id="verifyResult" style="margin-top:16px;"></div>
+    <section id="verifySection" role="tabpanel" aria-labelledby="tabVerifyBtn">
+      <div class="public-cards">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.5 6v5.5c0 4.4 3.2 7.6 7.5 9.5 4.3-1.9 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+          </div>
+          <h2>BLS Readiness Assessment</h2>
+          <p class="card-copy">Begin the pathway to practical Basic Life Support credentialing.</p>
+          <a class="btn" href="cpr.html">Start BLS Readiness Assessment</a>
+          <p class="assessment-note">Participants complete the readiness assessment and attend practical skills stations to qualify for credentialing.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h4"/><circle cx="16.5" cy="15.5" r="2.5"/><path d="m15.3 17.4-.3 3 1.5-1 1.5 1-.3-3"/></svg>
+          </div>
+          <h2>Digital Certificate Verification</h2>
+          <p class="card-copy">Enter the Certificate ID printed on a Sano Meditech BLS credential.</p>
+          <form id="certificateForm" class="verify-form">
+            <label class="sr-only" for="certificateInput">Certificate ID</label>
+            <input id="certificateInput" name="cert" type="text" placeholder="SMS-BLS-26-001-XXXX" autocomplete="off" autocapitalize="characters" aria-describedby="verifyStatus" required />
+            <button type="submit" class="btn" id="verifyCredentialBtn">Verify Credential</button>
+          </form>
+          <div id="verifyStatus" class="verify-status" role="status" aria-live="polite"></div>
+        </article>
       </div>
     </section>
 
-    <!-- ADMIN CHECK-IN SECTION -->
-    <section id="adminSection" class="hidden">
+    <section id="adminSection" class="hidden" role="tabpanel" aria-labelledby="tabAdminBtn">
       <!-- Login Form -->
       <div id="loginCard" class="card">
         <h2 style="margin-top:0;font-size:1.1rem;">Coordinator Sign-In</h2>
@@ -132,7 +276,331 @@
         </div>
       </div>
     </section>
-  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Sano Meditech Solutions &bull; Reg No: 9753717 &bull; NDPA 2023</p>
+      <ul class="footer-list">
+        <li><a href="portal.html">Client Portal</a></li>
+        <li><a href="cpr.html">CPR Credential Verification</a></li>
+        <li><a href="index.html">Main Site</a></li>
+        <li><a href="mailto:sanomeditechsolutions@gmail.com">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="credentialDialog" class="credential-dialog" aria-labelledby="credentialDialogTitle">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h2 id="credentialDialogTitle">BLS Credential Details</h2>
+        <button type="button" class="dialog-close" id="closeCredentialDialog" aria-label="Close verification details">&times;</button>
+      </div>
+      <div class="verified-banner">
+        <span class="verified-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="m5 12 4.5 4.5L19 7"/></svg>
+        </span>
+        <span><span class="verified-title">VERIFIED BLS CREDENTIAL</span><span class="verified-caption">This credential has been verified.</span></span>
+      </div>
+      <dl class="credential-details">
+        <div><dt>Participant Full Name</dt><dd id="modalFullName"></dd></div>
+        <div><dt>Department &amp; Level</dt><dd id="modalDept"></dd></div>
+        <div><dt>Program Title</dt><dd id="modalProgram"></dd></div>
+        <div><dt>Credential ID</dt><dd id="modalCertId"></dd></div>
+        <div><dt>Issue Date</dt><dd id="modalIssueDate"></dd></div>
+      </dl>
+      <p class="issuing-partners"><strong>Issuing Partners</strong><br />LAUMSA-MOP × SPAN × Sano Meditech Solutions</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="downloadCredentialCard">Download Shareable Card (PNG)</button>
+        <button type="button" class="btn btn-secondary" id="copyVerificationLink">Copy Verification Link</button>
+      </div>
+      <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const verificationEndpoint = "https://script.google.com/macros/s/AKfycbz2-6okURXpqBg0_JHXpWhgSrRq23B5liu3k6hy_koifcJNDw-UcnAVcLC_y7F5qd9Qrg/exec";
+      const form = document.getElementById("certificateForm");
+      const input = document.getElementById("certificateInput");
+      const button = document.getElementById("verifyCredentialBtn");
+      const status = document.getElementById("verifyStatus");
+      const dialog = document.getElementById("credentialDialog");
+      const copyButton = document.getElementById("copyVerificationLink");
+      const copyStatus = document.getElementById("copyStatus");
+      let verifiedCredential = null;
+      let activeRequest = 0;
+
+      function showStatus(message, type) {
+        status.replaceChildren();
+        if (type === "loading") {
+          const loading = document.createElement("span");
+          loading.className = "loading-state";
+          const spinner = document.createElement("span");
+          spinner.className = "spinner";
+          spinner.setAttribute("aria-hidden", "true");
+          loading.append(spinner, document.createTextNode(message));
+          status.append(loading);
+          return;
+        }
+        if (type === "error") {
+          const alert = document.createElement("div");
+          alert.className = "alert";
+          alert.setAttribute("role", "alert");
+          alert.textContent = message;
+          status.append(alert);
+        }
+      }
+
+      function setModalValue(id, value) {
+        document.getElementById(id).textContent = value || "Not provided";
+      }
+
+      async function verifyCredential() {
+        const certId = input.value.trim();
+        if (!certId) {
+          showStatus("Enter a Certificate ID to verify.", "error");
+          input.focus();
+          return;
+        }
+
+        const requestId = ++activeRequest;
+        verifiedCredential = null;
+        copyStatus.textContent = "";
+        button.disabled = true;
+        showStatus("Checking credential…", "loading");
+
+        try {
+          const response = await fetch(`${verificationEndpoint}?cert=${encodeURIComponent(certId)}`);
+          if (!response.ok) throw new Error(`Verification service returned ${response.status}.`);
+          const result = await response.json();
+          if (requestId !== activeRequest) return;
+
+          if (result.ok !== true) {
+            showStatus("This Certificate ID is invalid or has not yet been issued. Check the ID and try again.", "error");
+            return;
+          }
+
+          const data = result.data || {};
+          verifiedCredential = {
+            fullName: String(data.fullName || ""),
+            dept: String(data.dept || ""),
+            program: String(data.program || ""),
+            certId: String(data.certId || certId),
+            issueDate: String(data.issueDate || "")
+          };
+          setModalValue("modalFullName", verifiedCredential.fullName);
+          setModalValue("modalDept", verifiedCredential.dept);
+          setModalValue("modalProgram", verifiedCredential.program);
+          setModalValue("modalCertId", verifiedCredential.certId);
+          setModalValue("modalIssueDate", verifiedCredential.issueDate);
+          showStatus("", "");
+          dialog.showModal();
+          document.getElementById("closeCredentialDialog").focus();
+        } catch (error) {
+          if (requestId === activeRequest) {
+            showStatus(`Unable to verify this credential right now. ${error.message}`, "error");
+          }
+        } finally {
+          if (requestId === activeRequest) button.disabled = false;
+        }
+      }
+
+      function wrapCanvasText(context, text, x, y, maxWidth, lineHeight, maxLines) {
+        const words = String(text || "").split(/\s+/);
+        let line = "";
+        let lineCount = 0;
+        for (const word of words) {
+          const candidate = line ? `${line} ${word}` : word;
+          if (line && context.measureText(candidate).width > maxWidth) {
+            context.fillText(line, x, y + lineCount * lineHeight);
+            line = word;
+            lineCount += 1;
+            if (lineCount >= maxLines) break;
+          } else {
+            line = candidate;
+          }
+        }
+        if (line && lineCount < maxLines) context.fillText(line, x, y + lineCount * lineHeight);
+      }
+
+      function downloadShareCard() {
+        if (!verifiedCredential) return;
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1080;
+        const context = canvas.getContext("2d");
+        if (!context) {
+          copyStatus.textContent = "Your browser could not create the shareable card. Please try another browser.";
+          return;
+        }
+
+        const background = context.createLinearGradient(0, 0, 1080, 1080);
+        background.addColorStop(0, "#0f172a");
+        background.addColorStop(.55, "#134e4a");
+        background.addColorStop(1, "#0d9488");
+        context.fillStyle = background;
+        context.fillRect(0, 0, 1080, 1080);
+
+        context.globalAlpha = .12;
+        context.fillStyle = "#99f6e4";
+        context.beginPath();
+        context.arc(1000, 82, 220, 0, Math.PI * 2);
+        context.fill();
+        context.beginPath();
+        context.arc(56, 1030, 190, 0, Math.PI * 2);
+        context.fill();
+        context.globalAlpha = 1;
+
+        const panel = context.createLinearGradient(90, 90, 990, 990);
+        panel.addColorStop(0, "#ffffff");
+        panel.addColorStop(1, "#f1f5f9");
+        context.fillStyle = panel;
+        context.beginPath();
+        context.roundRect(78, 78, 924, 924, 44);
+        context.fill();
+        context.strokeStyle = "#99f6e4";
+        context.lineWidth = 3;
+        context.stroke();
+
+        context.textAlign = "center";
+        context.fillStyle = "#0f766e";
+        context.font = "700 24px Arial, sans-serif";
+        context.fillText("LAUMSA-MOP × SPAN × SANO MEDITECH SOLUTIONS", 540, 152);
+
+        const sealY = 280;
+        context.beginPath();
+        context.arc(540, sealY, 76, 0, Math.PI * 2);
+        context.fillStyle = "#dcfce7";
+        context.fill();
+        context.strokeStyle = "#16a34a";
+        context.lineWidth = 7;
+        context.stroke();
+        context.beginPath();
+        context.arc(540, sealY, 59, 0, Math.PI * 2);
+        context.strokeStyle = "#86efac";
+        context.lineWidth = 2;
+        context.stroke();
+        context.beginPath();
+        context.moveTo(506, 280);
+        context.lineTo(530, 304);
+        context.lineTo(577, 252);
+        context.strokeStyle = "#15803d";
+        context.lineWidth = 13;
+        context.lineCap = "round";
+        context.lineJoin = "round";
+        context.stroke();
+
+        context.fillStyle = "#15803d";
+        context.font = "800 27px Arial, sans-serif";
+        context.fillText("VERIFIED BLS CREDENTIAL", 540, 410);
+        context.fillStyle = "#0f172a";
+        context.font = "700 48px Arial, sans-serif";
+        wrapCanvasText(context, verifiedCredential.fullName || "Verified Participant", 540, 492, 780, 58, 2);
+        context.fillStyle = "#475569";
+        context.font = "500 28px Arial, sans-serif";
+        wrapCanvasText(context, verifiedCredential.program || "Basic Life Support Training", 540, 625, 740, 40, 3);
+
+        context.fillStyle = "#e2e8f0";
+        context.fillRect(190, 770, 700, 2);
+        context.fillStyle = "#64748b";
+        context.font = "700 18px Arial, sans-serif";
+        context.fillText("CREDENTIAL ID", 540, 817);
+        context.fillStyle = "#0f172a";
+        context.font = "700 28px Arial, sans-serif";
+        context.fillText(verifiedCredential.certId, 540, 858);
+        context.fillStyle = "#0f766e";
+        context.font = "700 22px Arial, sans-serif";
+        context.fillText("sanomeditechsolutions.com.ng", 540, 938);
+
+        try {
+          const link = document.createElement("a");
+          const safeName = (verifiedCredential.fullName || "Participant")
+            .replace(/[<>:"/\\|?*\u0000-\u001f]/g, "")
+            .trim()
+            .replace(/\s+/g, "-") || "Participant";
+          link.href = canvas.toDataURL("image/png");
+          link.download = `${safeName}-BLS-Verified.png`;
+          document.body.append(link);
+          link.click();
+          link.remove();
+        } catch (error) {
+          copyStatus.textContent = `The shareable card could not be generated: ${error.message}`;
+        }
+      }
+
+      async function copyVerificationLink() {
+        if (!verifiedCredential) return;
+        const url = new URL(window.location.href);
+        url.search = "";
+        url.searchParams.set("cert", verifiedCredential.certId);
+        const verificationLink = url.toString();
+        let sharePromise = null;
+        const isMobile = navigator.userAgentData
+          ? navigator.userAgentData.mobile
+          : /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+        if (isMobile && typeof navigator.share === "function") {
+          try {
+            sharePromise = navigator.share({
+              title: "Verified BLS Credential",
+              text: `${verifiedCredential.fullName} — verified BLS credential`,
+              url: verificationLink
+            }).then(
+              () => "shared",
+              (error) => error.name === "AbortError" ? "cancelled" : "unavailable"
+            );
+          } catch (error) {
+            sharePromise = Promise.resolve(error.name === "AbortError" ? "cancelled" : "unavailable");
+          }
+        }
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(verificationLink);
+          } else {
+            const temporaryInput = document.createElement("textarea");
+            temporaryInput.value = verificationLink;
+            temporaryInput.setAttribute("readonly", "");
+            temporaryInput.style.position = "fixed";
+            temporaryInput.style.opacity = "0";
+            document.body.append(temporaryInput);
+            temporaryInput.select();
+            const copied = document.execCommand("copy");
+            temporaryInput.remove();
+            if (!copied) throw new Error("Clipboard access is unavailable.");
+          }
+          copyStatus.textContent = "Copied!";
+          if (sharePromise && await sharePromise === "unavailable") {
+            copyStatus.textContent = "Copied! Sharing was unavailable.";
+          }
+        } catch (error) {
+          copyStatus.textContent = `Could not copy the link: ${error.message}`;
+        }
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        verifyCredential();
+      });
+      document.getElementById("closeCredentialDialog").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener("close", () => {
+        document.getElementById("copyStatus").textContent = "";
+        document.getElementById("verifyCredentialBtn").focus();
+      });
+      document.getElementById("downloadCredentialCard").addEventListener("click", downloadShareCard);
+      copyButton.addEventListener("click", copyVerificationLink);
+
+      const initialCertId = new URLSearchParams(window.location.search).get("cert");
+      if (initialCertId) {
+        input.value = initialCertId;
+        verifyCredential();
+      }
+    })();
+  </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -166,36 +634,8 @@
       document.getElementById("adminSection").classList.toggle("hidden", tab !== "admin");
       document.getElementById("tabVerifyBtn").classList.toggle("active", tab === "verify");
       document.getElementById("tabAdminBtn").classList.toggle("active", tab === "admin");
-    };
-
-    window.verifyRecord = async () => {
-      const raw = document.getElementById("verifyInput").value.trim().toUpperCase();
-      const box = document.getElementById("verifyResult");
-      if (!raw) return;
-      box.innerHTML = `<span class="muted">Checking database...</span>`;
-
-      try {
-        const snap = await getDoc(doc(db, COLLECTION, raw));
-        if (!snap.exists()) {
-          box.innerHTML = `<span class="badge err">NOT FOUND</span> <span class="muted">No record matches ${esc(raw)}.</span>`;
-          return;
-        }
-        const d = snap.data();
-        const certBadge = d.certStatus === "ISSUED"
-          ? `<span class="badge ok">CERTIFICATE ISSUED (${esc(d.certId)})</span>`
-          : `<span class="badge pending">${esc(d.certStatus || "REGISTERED")}</span>`;
-
-        box.innerHTML = `
-          <div style="padding:14px;border:1px solid var(--border);border-radius:8px;background:#080e1a;">
-            <div style="margin-bottom:6px;">${certBadge}</div>
-            <div><strong>Name:</strong> ${esc(d.fullName)}</div>
-            <div><strong>Registration ID:</strong> ${esc(d.regId)}</div>
-            <div><strong>Department &amp; Level:</strong> ${esc(d.dept)}</div>
-            <div><strong>Event:</strong> Collegiate CPR &amp; BLS Training (Dec 5, 2026)</div>
-          </div>`;
-      } catch (err) {
-        box.innerHTML = `<span class="badge err">ERROR</span> <span class="muted">${esc(err.message)}</span>`;
-      }
+      document.getElementById("tabVerifyBtn").setAttribute("aria-selected", String(tab === "verify"));
+      document.getElementById("tabAdminBtn").setAttribute("aria-selected", String(tab === "admin"));
     };
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
