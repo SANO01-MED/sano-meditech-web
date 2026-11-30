@@ -53,20 +53,36 @@
 </head>
 <body class="clinical-theme bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased min-h-screen flex flex-col justify-between">
 
-    <nav class="clinical-nav">
+    <nav class="clinical-nav" aria-label="Main navigation">
         <div class="clinical-nav-inner">
-            <a href="index.html" class="flex items-center gap-3">
+            <a href="index.html" class="clinical-nav-brand flex items-center gap-3">
                 <img src="logo.png" alt="Sano Meditech" onerror="this.style.display='none'" class="h-8 w-auto">
                 <div>
                     <span class="font-bold text-sm text-slate-900 dark:text-white tracking-tight block leading-none">SANO MEDITECH</span>
                     <span class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Clinical Assessment</span>
                 </div>
             </a>
-            <div class="clinical-page-links" aria-label="Main navigation">
+            <div class="clinical-page-links">
                 <a href="index.html">Main Site</a>
                 <a href="cpr.html" aria-current="page">BLS Readiness Assessment</a>
                 <a href="cpr-portal.html">CPR Credential Portal</a>
                 <a href="portal.html">Client Portal</a>
+            </div>
+            <div class="clinical-mobile-controls">
+                <button type="button" class="clinical-mobile-theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                </button>
+                <button type="button" class="clinical-mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="cpr-mobile-menu">☰</button>
+            </div>
+        </div>
+        <div id="cpr-mobile-menu" class="clinical-mobile-menu">
+            <a href="index.html">Main Site</a>
+            <a href="cpr.html" aria-current="page">BLS Readiness Assessment</a>
+            <a href="cpr-portal.html">CPR Credential Portal</a>
+            <div class="mobile-menu-actions">
+                <button type="button" data-theme-toggle>Toggle Theme</button>
+                <a href="portal.html">Client Portal</a>
+                <a href="index.html#contact">Contact</a>
             </div>
         </div>
     </nav>
@@ -216,6 +232,25 @@
 
     <script>
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxvOpe7qnh5dIJRNbPa0ovBS97S0qEfVwxaF7sZqijy4811frs-YVTF698Ddna7pq4/exec";
+
+        const cprMobileMenu = document.getElementById('cpr-mobile-menu');
+        const cprMobileMenuToggle = document.querySelector('.clinical-mobile-toggle');
+        function setCprMobileMenuOpen(isOpen) {
+            cprMobileMenu.classList.toggle('is-open', isOpen);
+            cprMobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+        }
+        cprMobileMenuToggle.addEventListener('click', () => {
+            setCprMobileMenuOpen(!cprMobileMenu.classList.contains('is-open'));
+        });
+        cprMobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setCprMobileMenuOpen(false));
+        });
+        document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+            button.addEventListener('click', () => {
+                const isDark = document.documentElement.classList.toggle('dark');
+                localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+            });
+        });
 
         document.getElementById('cpr-form').addEventListener('submit', async function(e) {
             e.preventDefault();
