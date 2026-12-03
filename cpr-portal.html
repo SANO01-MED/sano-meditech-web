@@ -521,7 +521,7 @@
         <div><dt>Credential ID</dt><dd id="modalCertId"></dd></div>
         <div><dt>Issue Date</dt><dd id="modalIssueDate"></dd></div>
       </dl>
-      <p class="issuing-partners"><strong>Issuing Partners</strong><br />LAUMSA-MOP × Sano Meditech Solutions</p>
+      <p class="issuing-partners"><strong>Issuing Partners</strong><br /><span id="modalIssuers"></span></p>
       <div class="dialog-actions">
         <button type="button" class="btn" id="downloadCredentialCard">Download Shareable Card (PNG)</button>
         <button type="button" class="btn btn-secondary" id="copyVerificationLink">Copy Verification Link</button>
@@ -585,22 +585,18 @@
           const result = await response.json();
           if (requestId !== activeRequest) return;
 
-          if (result.ok !== true) {
-            showStatus(invalidCredentialMessage, "error");
+          if (!result || result.ok !== true) {
+            showStatus(result && result.message ? result.message : invalidCredentialMessage, "error");
             return;
           }
 
-          const data = result.data;
-          if (!data || typeof data !== "object") {
-            showStatus(invalidCredentialMessage, "error");
-            return;
-          }
           const credentialFields = {
-            fullName: data.fullName,
-            dept: data.dept,
-            program: data.program,
-            certId: data.certId,
-            issueDate: data.issueDate
+            certId: result.certId,
+            fullName: result.fullName,
+            dept: result.dept,
+            program: result.program,
+            issueDate: result.issueDate,
+            issuers: result.issuers
           };
           for (const [field, value] of Object.entries(credentialFields)) {
             credentialFields[field] = value == null ? "" : String(value).trim();
@@ -614,13 +610,15 @@
             dept: credentialFields.dept,
             program: credentialFields.program,
             certId: credentialFields.certId,
-            issueDate: credentialFields.issueDate
+            issueDate: credentialFields.issueDate,
+            issuers: credentialFields.issuers
           };
           document.getElementById("modalFullName").textContent = verifiedCredential.fullName;
           document.getElementById("modalDept").textContent = verifiedCredential.dept;
           document.getElementById("modalProgram").textContent = verifiedCredential.program;
           document.getElementById("modalCertId").textContent = verifiedCredential.certId;
           document.getElementById("modalIssueDate").textContent = verifiedCredential.issueDate;
+          document.getElementById("modalIssuers").textContent = verifiedCredential.issuers;
           showStatus("", "");
           dialog.showModal();
           document.getElementById("closeCredentialDialog").focus();
@@ -907,56 +905,31 @@
         return value == null ? "" : String(value).trim();
       }
 
-      function firstValue(record, keys) {
-        for (const key of keys) {
-          if (record[key] != null && textValue(record[key]) !== "") return record[key];
-        }
-        return "";
-      }
-
-      function booleanValue(value) {
-        if (value === true) return true;
-        if (value === false || value == null) return false;
-        return ["true", "1", "yes", "checked", "checked in", "present"]
-          .includes(textValue(value).toLowerCase());
-      }
-
       function normalizeRoster(payload) {
-        if (!payload || payload.ok === false) {
+        if (!payload || payload.ok !== true) {
           throw new Error(payload && payload.message ? payload.message : "The roster service rejected the request.");
         }
-        let rows = Array.isArray(payload) ? payload : null;
-        if (!rows) {
-          const sources = [payload.roster, payload.participants, payload.rows, payload.data];
-          for (const source of sources) {
-            if (Array.isArray(source)) {
-              rows = source;
-              break;
-            }
-            if (source && typeof source === "object") {
-              const nested = [source.roster, source.participants, source.rows];
-              rows = nested.find(Array.isArray) || null;
-              if (rows) break;
-            }
-          }
-        }
-        if (!rows) throw new Error("The roster response did not contain a participant list.");
+        const rows = payload.roster;
+        if (!Array.isArray(rows)) throw new Error("The roster response did not contain a participant list.");
 
         const seenRegIds = new Set();
         return rows.map((row, index) => {
           if (!row || typeof row !== "object" || Array.isArray(row)) {
             throw new Error(`Roster entry ${index + 1} is not a participant record.`);
           }
-          const regId = textValue(firstValue(row, ["regId", "Reg_ID", "Reg ID", "REG_ID", "registrationId", "Registration_ID"]));
+          if (typeof row.checkedIn !== "boolean") {
+            throw new Error(`Roster entry ${index + 1} has an invalid checkedIn value.`);
+          }
+          const regId = textValue(row.regId);
           if (!regId) throw new Error(`Roster entry ${index + 1} is missing Reg_ID.`);
           if (seenRegIds.has(regId)) throw new Error(`Duplicate Reg_ID in roster: ${regId}.`);
           seenRegIds.add(regId);
 
-          const fullName = textValue(firstValue(row, ["fullName", "Full_Name", "Full Name", "name", "Name", "Participant_Name", "Participant Name"]));
-          const dept = textValue(firstValue(row, ["dept", "Department_Level", "Department Level", "Dept_Level", "department", "Department", "Dept & Level", "Department & Level", "Level_Department"]));
-          const certStatus = textValue(firstValue(row, ["certStatus", "Cert_Status", "Cert Status", "Certificate_Status", "Certificate Status"])).toUpperCase();
-          const certId = textValue(firstValue(row, ["certId", "Cert_ID", "Cert ID", "Certificate_ID", "Certificate ID", "certificateId"]));
-          const checkedIn = booleanValue(firstValue(row, ["checkedIn", "Checked_In", "Checked In", "CheckedIn", "checked_in", "Attendance", "attendance", "Exit_Check_In"]));
+          const fullName = textValue(row.fullName);
+          const dept = textValue(row.dept);
+          const certStatus = textValue(row.certStatus).toUpperCase();
+          const certId = textValue(row.certId);
+          const checkedIn = row.checkedIn;
 
           return {
             regId,
@@ -964,7 +937,7 @@
             dept,
             checkedIn,
             certId,
-            certIssued: certStatus === "ISSUED" || Boolean(certId)
+            certIssued: certStatus === "SENT" || certStatus === "ISSUED" || Boolean(certId)
           };
         });
       }
@@ -1106,21 +1079,16 @@
         try {
           const response = await fetch(webAppUrl, {
             method: "POST",
-            headers: { "Content-Type": "text/plain" },
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({ regId, checkedIn: nextValue })
           });
           if (!response.ok) throw new Error(`Attendance update failed (${response.status}).`);
-          const responseText = await response.text();
-          if (responseText.trim().startsWith("{")) {
-            let result;
-            try {
-              result = JSON.parse(responseText);
-            } catch {
-              throw new Error("The coordinator service returned invalid JSON.");
-            }
-            if (result.ok === false) {
-              throw new Error(result.message || "The coordinator service rejected the update.");
-            }
+          const result = await response.json();
+          if (!result || result.ok !== true) {
+            throw new Error(result && result.message ? result.message : "The coordinator service rejected the update.");
+          }
+          if (result.regId !== regId || result.checkedIn !== nextValue) {
+            throw new Error("The coordinator service returned an unexpected attendance update.");
           }
           statusMessage = nextValue ? `${regId} marked checked in.` : `${regId} marked not checked in.`;
         } catch (error) {
