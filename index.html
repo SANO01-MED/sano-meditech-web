@@ -148,6 +148,7 @@
             position: sticky;
             top: 0;
             z-index: 40;
+            overflow: visible;
             background: var(--bg-nav);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -160,6 +161,7 @@
             justify-content: space-between;
             height: 4.25rem;
             gap: 1rem;
+            overflow: visible;
         }
 
         .brand-link {
@@ -221,7 +223,7 @@
         }
 
         .nav-links > a,
-        .nav-dropdown-toggle {
+        .nav-dropdown-trigger {
             font-size: 0.86rem;
             font-weight: 500;
             color: var(--text-secondary);
@@ -229,9 +231,18 @@
             transition: color 0.15s ease;
         }
 
-        .nav-links > a:hover,
-        .nav-dropdown-toggle:hover {
+        .nav-links > a:hover {
             color: var(--accent);
+        }
+
+        .nav-dropdown-trigger {
+            color: #f8fafc;
+        }
+
+        .nav-dropdown-trigger:hover,
+        .nav-dropdown-trigger:focus-visible,
+        .nav-dropdown-trigger[aria-expanded="true"] {
+            color: #60a5fa;
         }
 
         .nav-links > a.btn-primary {
@@ -248,23 +259,23 @@
             margin: -0.5rem 0;
         }
 
-        .nav-dropdown-toggle {
+        .nav-dropdown-trigger {
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
             padding: 0;
             border: 0;
             background: transparent;
-            color: var(--text-muted);
+            color: #f8fafc;
             font-family: inherit;
             cursor: pointer;
         }
 
-        .nav-dropdown-toggle svg {
+        .nav-dropdown-trigger svg {
             transition: transform 0.18s ease;
         }
 
-        .nav-dropdown-toggle[aria-expanded="true"] svg {
+        .nav-dropdown-trigger[aria-expanded="true"] svg {
             transform: rotate(180deg);
         }
 
@@ -272,14 +283,14 @@
             position: absolute;
             top: 100%;
             left: -0.75rem;
-            z-index: 45;
+            z-index: 100;
             display: grid;
             min-width: 17.5rem;
             padding: 0.45rem;
             border: 1px solid var(--border-color);
-            border-radius: 0.7rem;
+            border-radius: 0.85rem;
             background: var(--bg-card);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.18);
             opacity: 0;
             visibility: hidden;
             transform: translateY(0.35rem);
@@ -287,29 +298,40 @@
         }
 
         .nav-dropdown:hover:not(.is-dismissed) .nav-dropdown-panel,
-        .nav-dropdown-toggle[aria-expanded="true"] + .nav-dropdown-panel {
+        .nav-dropdown-trigger[aria-expanded="true"] + .nav-dropdown-panel {
             opacity: 1;
             visibility: visible;
             transform: translateY(0);
             transition-delay: 0s;
         }
 
-        .nav-dropdown-panel a {
+        .nav-dropdown-panel .nav-dropdown-item {
             display: block;
             padding: 0.55rem 0.65rem;
             border-radius: 0.4rem;
-            color: var(--text-primary);
-            font-size: 0.84rem;
-            line-height: 1.35;
             text-decoration: none;
-            white-space: nowrap;
             transition: background-color 0.15s ease, color 0.15s ease;
         }
 
-        .nav-dropdown-panel a:hover,
-        .nav-dropdown-panel a:focus-visible {
+        .clinical-theme .clinical-nav .nav-dropdown-panel .nav-dropdown-title {
+            display: block;
+            color: var(--text-primary) !important;
+            font-size: 0.84rem;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .clinical-theme .clinical-nav .nav-dropdown-panel .nav-dropdown-desc {
+            display: block;
+            margin-top: 0.12rem;
+            color: var(--text-muted) !important;
+            font-size: 0.74rem;
+            line-height: 1.35;
+        }
+
+        .nav-dropdown-panel .nav-dropdown-item:hover,
+        .nav-dropdown-panel .nav-dropdown-item:focus-visible {
             background: var(--accent-soft);
-            color: var(--accent);
         }
 
         .nav-actions {
@@ -736,6 +758,39 @@
         /* Sections & Grids */
         .section {
             padding: 4rem 0;
+        }
+
+        .section-break {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0.75rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .section-break::before,
+        .section-break::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+        }
+
+        .section-break::before {
+            background: linear-gradient(90deg, transparent, var(--border-color));
+        }
+
+        .section-break::after {
+            background: linear-gradient(90deg, var(--border-color), transparent);
+        }
+
+        .section-break span {
+            flex: 0 0 2.25rem;
+            height: 0.25rem;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent-soft), var(--accent), var(--accent-soft));
+            box-shadow: 0 0 0 4px var(--accent-soft);
         }
 
         .section-surface {
@@ -1273,6 +1328,12 @@
                 margin: 14mm;
             }
 
+            .card,
+            .form-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
             html, body {
                 background: #ffffff !important;
                 color: #0f172a !important;
@@ -1348,19 +1409,37 @@
             <div class="nav-links">
                 <a href="#about">Overview</a>
                 <div class="nav-dropdown">
-                    <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="solutions-menu">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="solutions-menu">
                         Solutions
                         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                             <path d="m2 4.5 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                         </svg>
                     </button>
                     <div id="solutions-menu" class="nav-dropdown-panel">
-                        <a href="#triage">Vitals Triage &amp; QuickCheck</a>
-                        <a href="cpr.html">BLS &amp; CPR Training</a>
-                        <a href="#programs">Programs &amp; Outreach</a>
-                        <a href="#capabilities">Operational Capabilities</a>
-                        <a href="#publications">Published Protocols</a>
-                        <a href="#contact">Partnerships &amp; Contact</a>
+                        <a href="#triage" class="nav-dropdown-item">
+                            <span class="nav-dropdown-title">Vitals Triage &amp; QuickCheck</span>
+                            <span class="nav-dropdown-desc">Screen core health indicators and review a summary.</span>
+                        </a>
+                        <a href="cpr.html" class="nav-dropdown-item">
+                            <span class="nav-dropdown-title">BLS &amp; CPR Training</span>
+                            <span class="nav-dropdown-desc">Build readiness with practical training and assessment.</span>
+                        </a>
+                        <a href="#programs" class="nav-dropdown-item">
+                            <span class="nav-dropdown-title">Programs &amp; Outreach</span>
+                            <span class="nav-dropdown-desc">Explore structured care and community partnerships.</span>
+                        </a>
+                        <a href="#capabilities" class="nav-dropdown-item">
+                            <span class="nav-dropdown-title">Operational Capabilities</span>
+                            <span class="nav-dropdown-desc">See our clinical and data workflows.</span>
+                        </a>
+                        <a href="#publications" class="nav-dropdown-item">
+                            <span class="nav-dropdown-title">Published Protocols</span>
+                            <span class="nav-dropdown-desc">Browse practical self-monitoring guides.</span>
+                        </a>
+                        <a href="#contact" class="nav-dropdown-item">
+                            <span class="nav-dropdown-title">Partnerships &amp; Contact</span>
+                            <span class="nav-dropdown-desc">Connect with the Sano Meditech team.</span>
+                        </a>
                     </div>
                 </div>
                 <a href="cpr-portal.html">Verify ID</a>
@@ -1662,6 +1741,8 @@
         </div>
     </section>
 
+    <div class="section-break" aria-hidden="true"><span></span></div>
+
     <!-- Operational Capabilities -->
     <section id="capabilities" class="section section-surface">
         <div class="container">
@@ -1732,6 +1813,8 @@
         </div>
     </section>
 
+    <div class="section-break" aria-hidden="true"><span></span></div>
+
     <!-- Structured Programs & Outreach Partnerships -->
     <section id="programs" class="section">
         <div class="container">
@@ -1787,6 +1870,8 @@
         </div>
     </section>
 
+    <div class="section-break" aria-hidden="true"><span></span></div>
+
     <!-- Publications -->
     <section id="publications" class="section section-surface">
         <div class="container">
@@ -1833,6 +1918,8 @@
             </div>
         </div>
     </section>
+
+    <div class="section-break" aria-hidden="true"><span></span></div>
 
     <!-- Automated Clinical Triage -->
     <section id="triage" class="section">
@@ -1959,6 +2046,8 @@
         </div>
     </section>
 
+    <div class="section-break" aria-hidden="true"><span></span></div>
+
     <!-- Contact Section -->
     <section id="contact" class="section section-surface">
         <div class="container-narrow">
@@ -2060,7 +2149,7 @@
         const mobileSolutionsToggle = document.getElementById('mobile-solutions-toggle');
         const mobileSolutionsLinks = document.getElementById('mobile-solutions-links');
         const solutionsDropdown = document.querySelector('.nav-dropdown');
-        const solutionsToggle = document.querySelector('.nav-dropdown-toggle');
+        const solutionsToggle = document.querySelector('.nav-dropdown-trigger');
 
         function setMobileMenuOpen(isOpen) {
             if (!mobileMenu || !mobileMenuBtn) return;
