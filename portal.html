@@ -146,7 +146,7 @@
             <form id="signup-form" class="space-y-4 hidden">
                 <div>
                     <label for="signup-name" class="block text-xs font-semibold mb-1.5">Full Name</label>
-                    <input type="text" id="signup-name" required class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm outline-none focus:border-brand">
+                    <input type="text" id="signup-name" required maxlength="120" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm outline-none focus:border-brand">
                 </div>
                 <div>
                     <label for="signup-email" class="block text-xs font-semibold mb-1.5">Email Address</label>
@@ -194,7 +194,7 @@
             <div id="dash-banner" class="hidden px-6 py-2.5 text-xs font-semibold text-center border-b"></div>
             <section id="guest-warning" class="hidden no-print m-4 sm:mx-8 p-4 rounded-md bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800" role="status" aria-labelledby="guest-warning-title">
                 <h3 id="guest-warning-title" class="text-sm font-bold text-amber-900 dark:text-amber-200">Temporary guest session</h3>
-                <p class="mt-1 text-xs text-amber-800 dark:text-amber-100">Guest vitals, journal entries, and profile changes are held only in this page's memory. They will be lost if you refresh the page or close this tab. Save them to an account before leaving.</p>
+                <p id="guest-warning-copy" class="mt-1 text-xs text-amber-800 dark:text-amber-100">Guest vitals, journal entries, and profile changes are held only in this page's memory. They will be lost if you refresh the page or close this tab. Save them to an account before leaving.</p>
                 <form id="guest-upgrade-form" class="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
                     <label class="sr-only" for="guest-email">Email address</label>
                     <input type="email" id="guest-email" required autocomplete="email" placeholder="Email address" class="min-w-0 px-3 py-2 rounded-md border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 text-xs">
@@ -206,6 +206,7 @@
                         <span>I consent to health-data processing for this account under the Nigeria Data Protection Act 2023.</span>
                     </label>
                 </form>
+                <button type="button" id="guest-retry-migration-btn" class="hidden mt-3 px-4 py-2 rounded-md border border-amber-400 dark:border-amber-700 text-xs font-semibold">Retry saving guest data</button>
                 <p id="guest-upgrade-feedback" class="hidden mt-2 text-xs font-semibold" aria-live="polite"></p>
             </section>
 
@@ -246,7 +247,7 @@
                     </div>
                     <div id="trend-chart" class="mt-4 overflow-x-auto" aria-live="polite"></div>
                 </section>
-                <form id="vitals-form" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-md bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+                <form id="vitals-form" novalidate class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-md bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
                     <div>
                         <label for="v-bp" class="block text-xs font-semibold mb-1.5">Blood Pressure (mmHg)</label>
                         <input type="text" id="v-bp" placeholder="120/80" pattern="^\d{2,3}\/\d{2,3}$" title="Format: 120/80" required class="w-full px-3 py-2 text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
@@ -303,11 +304,11 @@
                 <form id="journal-form" class="space-y-4 p-5 rounded-md bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
                     <div>
                         <label for="j-title" class="block text-xs font-semibold mb-1.5">Entry Title</label>
-                        <input type="text" id="j-title" required class="w-full px-3.5 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+                        <input type="text" id="j-title" required maxlength="120" class="w-full px-3.5 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
                     </div>
                     <div>
                         <label for="j-content" class="block text-xs font-semibold mb-1.5">Observations</label>
-                        <textarea id="j-content" rows="3" required class="w-full px-3.5 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"></textarea>
+                        <textarea id="j-content" rows="3" required maxlength="5000" class="w-full px-3.5 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"></textarea>
                     </div>
                     <div class="flex justify-end">
                         <button type="submit" id="journal-submit-btn" class="portal-button px-5 py-2.5 font-semibold rounded-md text-xs">Add Entry</button>
@@ -363,19 +364,19 @@
                     </div>
                     <div>
                         <label for="p-allergies" class="block text-xs font-semibold mb-1.5">Known Allergies</label>
-                        <input type="text" id="p-allergies" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+                        <input type="text" id="p-allergies" maxlength="1000" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
                     </div>
                     <div>
                         <label for="p-medications" class="block text-xs font-semibold mb-1.5">Current Medications</label>
-                        <input type="text" id="p-medications" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+                        <input type="text" id="p-medications" maxlength="1000" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
                     </div>
                     <div>
                         <label for="p-emergency" class="block text-xs font-semibold mb-1.5">Emergency Contact Phone</label>
-                        <input type="tel" id="p-emergency" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+                        <input type="tel" id="p-emergency" maxlength="40" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
                     </div>
                     <div class="sm:col-span-2">
                         <label for="p-conditions" class="block text-xs font-semibold mb-1.5">Medical History</label>
-                        <textarea id="p-conditions" rows="3" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"></textarea>
+                        <textarea id="p-conditions" rows="3" maxlength="4000" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"></textarea>
                     </div>
                     <div class="sm:col-span-2 flex justify-end">
                         <button type="submit" id="profile-submit-btn" class="portal-button px-5 py-2.5 font-semibold rounded-md text-xs">Save Profile</button>
@@ -439,6 +440,7 @@
         let journalCursor = null;
         let hasMoreVitals = false;
         let hasMoreJournal = false;
+        let pendingGuestData = null;
 
         auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(err => {
             showAuthFeedback("Could not configure sign-in persistence: " + err.message);
@@ -481,7 +483,6 @@
         auth.onAuthStateChanged(user => {
             const authBox = document.getElementById('auth-container');
             const dashBox = document.getElementById('dashboard-container');
-            const guestWarning = document.getElementById('guest-warning');
             if (user) {
                 if (!currentUser || currentUser.uid !== user.uid) {
                     currentVitals = [];
@@ -499,7 +500,7 @@
                 currentUser = user;
                 authBox.classList.add('hidden');
                 dashBox.classList.remove('hidden');
-                guestWarning.classList.toggle('hidden', !user.isAnonymous);
+                refreshGuestWarning(user);
                 document.getElementById('user-display-name').textContent = user.displayName || (user.isAnonymous ? "Guest Session" : "Client");
                 document.getElementById('user-display-email').textContent = user.email || "Temporary guest session";
                 Promise.all([loadVitals(), loadJournal(), loadProfile()]).catch(err => {
@@ -507,14 +508,21 @@
                 });
             } else {
                 currentUser = null;
-                currentVitals = [];
-                currentJournal = [];
-                currentProfile = {};
                 vitalsCursor = null;
                 journalCursor = null;
                 hasMoreVitals = false;
                 hasMoreJournal = false;
-                guestWarning.classList.add('hidden');
+                if (pendingGuestData) {
+                    currentVitals = pendingGuestData.vitals;
+                    currentJournal = pendingGuestData.journal;
+                    currentProfile = pendingGuestData.profile;
+                    showAuthFeedback('Guest data is still only in memory. Sign in to the linked account and retry saving before closing this page.', true);
+                } else {
+                    currentVitals = [];
+                    currentJournal = [];
+                    currentProfile = {};
+                }
+                refreshGuestWarning(null);
                 authBox.classList.remove('hidden');
                 dashBox.classList.add('hidden');
             }
@@ -598,8 +606,8 @@
                 : "mt-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300";
         }
 
-        async function writeGuestRecords(collectionName, records) {
-            const collection = db.collection('users').doc(currentUser.uid).collection(collectionName);
+        async function writeGuestRecords(collectionName, records, uid) {
+            const collection = db.collection('users').doc(uid).collection(collectionName);
             for (let offset = 0; offset < records.length; offset += 450) {
                 const batch = db.batch();
                 records.slice(offset, offset + 450).forEach(record => {
@@ -610,9 +618,60 @@
             }
         }
 
+        function refreshGuestWarning(user) {
+            const warning = document.getElementById('guest-warning');
+            const warningCopy = document.getElementById('guest-warning-copy');
+            const upgradeForm = document.getElementById('guest-upgrade-form');
+            const retryButton = document.getElementById('guest-retry-migration-btn');
+            const isGuest = Boolean(user && user.isAnonymous);
+            const hasPendingData = Boolean(pendingGuestData);
+            warning.classList.toggle('hidden', !isGuest && !hasPendingData);
+            upgradeForm.classList.toggle('hidden', !isGuest);
+            retryButton.classList.toggle('hidden', !hasPendingData || isGuest);
+            warningCopy.textContent = hasPendingData
+                ? 'Your account is linked, but some guest data is still only in this page’s memory. Keep this page open and retry saving it before leaving.'
+                : 'Guest vitals, journal entries, and profile changes are held only in this page’s memory. They will be lost if you refresh the page or close this tab. Save them to an account before leaving.';
+        }
+
+        async function persistPendingGuestData(user) {
+            if (!pendingGuestData || !user || user.isAnonymous) return false;
+            const pending = pendingGuestData;
+            try {
+                await writeGuestRecords('vitals', pending.vitals, user.uid);
+                await writeGuestRecords('journal', pending.journal, user.uid);
+                const profile = {
+                    ...pending.profile,
+                    ndpaHealthDataConsent: true,
+                    ndpaConsentAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+                if (user.displayName) profile.fullName = user.displayName;
+                await db.collection('users').doc(user.uid).collection('profile').doc('main').set(profile, { merge: true });
+                currentUser = user;
+                await Promise.all([loadVitals(), loadJournal(), loadProfile()]);
+                pendingGuestData = null;
+                refreshGuestWarning(user);
+                showBanner('Guest data saved to your account.');
+                return true;
+            } catch (err) {
+                currentVitals = pending.vitals;
+                currentJournal = pending.journal;
+                currentProfile = pending.profile;
+                renderVitalsRows();
+                renderJournalEntries();
+                updateVitalsSummary();
+                refreshGuestWarning(user);
+                showGuestUpgradeFeedback('Account linked, but guest data could not be saved: ' + err.message, true);
+                return false;
+            }
+        }
+
         document.getElementById('guest-upgrade-form').addEventListener('submit', async event => {
             event.preventDefault();
             const user = auth.currentUser;
+            if (pendingGuestData && user && !user.isAnonymous) {
+                await persistPendingGuestData(user);
+                return;
+            }
             if (!user || !user.isAnonymous) {
                 showGuestUpgradeFeedback('Guest session is no longer active. Sign in before trying again.', true);
                 return;
@@ -625,33 +684,32 @@
             const button = document.getElementById('guest-upgrade-btn');
             const email = document.getElementById('guest-email').value.trim();
             const password = document.getElementById('guest-password').value;
-            const guestVitals = currentVitals.map(record => ({ ...record }));
-            const guestJournal = currentJournal.map(record => ({ ...record }));
-            const guestProfile = { ...currentProfile };
+            pendingGuestData = {
+                vitals: currentVitals.map(record => ({ ...record })),
+                journal: currentJournal.map(record => ({ ...record })),
+                profile: { ...currentProfile }
+            };
             button.disabled = true;
             button.textContent = 'Saving account...';
             try {
+                await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
                 const credential = firebase.auth.EmailAuthProvider.credential(email, password);
                 const result = await user.linkWithCredential(credential);
                 currentUser = result.user;
-                await writeGuestRecords('vitals', guestVitals);
-                await writeGuestRecords('journal', guestJournal);
-                const profile = {
-                    ...guestProfile,
-                    ndpaHealthDataConsent: true,
-                    ndpaConsentAt: firebase.firestore.FieldValue.serverTimestamp()
-                };
-                if (result.user.displayName) profile.fullName = result.user.displayName;
-                await db.collection('users').doc(result.user.uid).collection('profile').doc('main').set(profile, { merge: true });
                 document.getElementById('user-display-name').textContent = result.user.displayName || email;
-                await Promise.all([loadVitals(), loadJournal(), loadProfile()]);
-                showBanner('Guest data saved to your account.');
+                refreshGuestWarning(result.user);
+                await persistPendingGuestData(result.user);
             } catch (err) {
+                if (!auth.currentUser || auth.currentUser.isAnonymous) pendingGuestData = null;
                 showGuestUpgradeFeedback(err.message, true);
             } finally {
                 button.disabled = false;
                 button.textContent = 'Save Account (Link Email & Password)';
             }
+        });
+
+        document.getElementById('guest-retry-migration-btn').addEventListener('click', async () => {
+            await persistPendingGuestData(auth.currentUser);
         });
 
         function logoutUser() { auth.signOut(); }
@@ -700,6 +758,7 @@
         }
 
         function heartRateRisk(value) {
+            if (value === null || value === undefined || String(value).trim() === '') return null;
             const heartRate = Number(value);
             if (!Number.isFinite(heartRate)) return null;
             if (heartRate < 60) return { label: 'Bradycardia', className: 'risk-elevated' };
@@ -823,13 +882,15 @@
         function updateVitalsSummary() {
             const latest = currentVitals[0];
             const height = Number(currentProfile.heightCm);
-            const latestWeight = latest && Number.isFinite(Number(latest.weight)) ? Number(latest.weight) : null;
-            const baseline = [...currentVitals].reverse().find(item => Number.isFinite(Number(item.weight)));
+            const weightEntries = currentVitals.filter(item => validWeight(item.weight) !== null);
+            const latestWeight = weightEntries.length ? validWeight(weightEntries[0].weight) : null;
+            const baseline = weightEntries.length ? validWeight(weightEntries[weightEntries.length - 1].weight) : null;
             document.getElementById('kpi-bp').textContent = latest && latest.bp ? `${latest.bp} mmHg` : '—';
             document.getElementById('kpi-bp-risk').innerHTML = latest && latest.bp ? badge(bloodPressureRisk(latest.bp)) : '';
             document.getElementById('kpi-weight').textContent = latestWeight === null ? '—' : `${latestWeight} kg`;
-            document.getElementById('kpi-bmi').textContent = latestWeight !== null && height > 0
-                ? `Auto-BMI: ${(latestWeight / Math.pow(height / 100, 2)).toFixed(1)}`
+            const bmi = latestWeight !== null && height > 0 ? latestWeight / Math.pow(height / 100, 2) : null;
+            document.getElementById('kpi-bmi').textContent = bmi !== null
+                ? `Auto-BMI: ${bmi.toFixed(1)} (${bmiCategory(bmi)})`
                 : 'Set height in Clinical Profile for BMI';
             const bg = latest && latest.bg !== undefined && latest.bg !== 'N/A' ? Number(latest.bg) : NaN;
             const glucoseType = latest && latest.bgType === 'fasting' ? 'fasting' : 'random';
@@ -837,10 +898,12 @@
                 ? `${bg} mg/dL (${glucoseType === 'fasting' ? 'Fasting' : 'Random/Post-Meal'})`
                 : '—';
             document.getElementById('kpi-glucose-risk').innerHTML = Number.isFinite(bg) ? badge(glucoseRisk(bg, glucoseType)) : '';
-            const weightChange = latestWeight !== null && baseline ? latestWeight - Number(baseline.weight) : null;
-            document.getElementById('kpi-weight-change').textContent = weightChange === null
+            const weightChange = latestWeight !== null && baseline !== null ? latestWeight - baseline : null;
+            document.getElementById('kpi-weight-change').textContent = weightEntries.length === 0
                 ? '—'
-                : `${weightChange > 0 ? '+' : ''}${weightChange.toFixed(1)} kg`;
+                : weightEntries.length === 1
+                    ? 'Baseline'
+                    : `${weightChange > 0 ? '+' : ''}${weightChange.toFixed(1)} kg`;
             document.getElementById('print-report-meta').textContent =
                 `${currentUser ? (currentUser.displayName || currentUser.email || 'Client') : 'Client'} • ${new Date().toLocaleDateString()}`;
             renderTrendChart();
@@ -855,57 +918,138 @@
             const height = Number(currentProfile.heightCm);
             list.innerHTML = currentVitals.map(entry => {
                 const bpRisk = bloodPressureRisk(entry.bp);
+                const hrRisk = heartRateRisk(entry.hr);
                 const glucoseType = entry.bgType === 'fasting' ? 'fasting' : 'random';
                 const hasGlucose = entry.bg !== undefined && entry.bg !== 'N/A' && Number.isFinite(Number(entry.bg));
                 const glucose = hasGlucose
                     ? `${escapeHTML(entry.bg)} mg/dL (${glucoseType === 'fasting' ? 'Fasting' : 'Random/Post-Meal'})<br>${badge(glucoseRisk(entry.bg, glucoseType))}`
                     : '—';
-                const weight = Number(entry.weight);
-                const bmi = Number.isFinite(weight) && height > 0
+                const weight = validWeight(entry.weight);
+                const bmi = weight !== null && height > 0
                     ? `<span class="block text-xs text-slate-500">BMI ${(weight / Math.pow(height / 100, 2)).toFixed(1)}</span>`
                     : '';
-                return `<tr><td class="p-3.5 text-xs text-slate-500">${escapeHTML(displayDate(entry.timestamp))}</td><td class="p-3.5"><span class="font-semibold">${escapeHTML(entry.bp)} mmHg</span><br>${badge(bpRisk)}</td><td class="p-3.5">${escapeHTML(entry.hr)} bpm</td><td class="p-3.5">${glucose}</td><td class="p-3.5">${escapeHTML(entry.weight)} kg${bmi}</td><td class="p-3.5 no-print"><button type="button" class="vitals-delete text-xs font-semibold text-red-600 hover:underline" data-id="${escapeAttribute(entry.id)}">Delete</button></td></tr>`;
+                const heartRate = hrRisk ? `${escapeHTML(entry.hr)} bpm<br>${badge(hrRisk)}` : '—';
+                return `<tr><td class="p-3.5 text-xs text-slate-500">${escapeHTML(displayDate(entry.timestamp))}</td><td class="p-3.5"><span class="font-semibold">${escapeHTML(entry.bp)} mmHg</span><br>${badge(bpRisk)}</td><td class="p-3.5">${heartRate}</td><td class="p-3.5">${glucose}</td><td class="p-3.5">${weight === null ? '—' : `${weight} kg`}${bmi}</td><td class="p-3.5 no-print"><button type="button" class="vitals-delete text-xs font-semibold text-red-600 hover:underline" data-id="${escapeAttribute(entry.id)}">Delete</button></td></tr>`;
             }).join('');
         }
+
+        function updateHeartRateInputBadge() {
+            const input = document.getElementById('v-hr');
+            const risk = heartRateRisk(input.value);
+            document.getElementById('v-hr-risk').innerHTML = risk ? badge(risk) : '';
+        }
+
+        document.getElementById('v-hr').addEventListener('input', updateHeartRateInputBadge);
+        document.getElementById('v-bp').addEventListener('input', () => {
+            document.getElementById('vitals-validation-error').classList.add('hidden');
+        });
 
         document.getElementById('vitals-form').addEventListener('submit', async e => {
             e.preventDefault();
             if (!currentUser) return;
+            const form = e.currentTarget;
+            const bpInput = document.getElementById('v-bp');
+            const error = document.getElementById('vitals-validation-error');
+            const bp = bpInput.value.trim().match(/^(\d{2,3})\/(\d{2,3})$/);
+            let validationMessage = '';
+            if (!bp) {
+                validationMessage = 'Enter blood pressure in systolic/diastolic format, such as 120/80.';
+            } else {
+                const systolic = Number(bp[1]);
+                const diastolic = Number(bp[2]);
+                if (systolic < 50 || systolic > 300 || diastolic < 30 || diastolic > 200) {
+                    validationMessage = 'Systolic pressure must be 50–300 mmHg and diastolic pressure must be 30–200 mmHg.';
+                } else if (systolic <= diastolic) {
+                    validationMessage = 'Systolic pressure must be greater than diastolic pressure.';
+                }
+            }
+            if (validationMessage) {
+                error.textContent = validationMessage;
+                error.classList.remove('hidden');
+                bpInput.focus();
+                return;
+            }
+            error.classList.add('hidden');
+            if (!form.reportValidity()) return;
+
             const btn = document.getElementById('vitals-submit-btn');
             btn.disabled = true; btn.textContent = "Saving...";
             try {
-                await db.collection('users').doc(currentUser.uid).collection('vitals').add({
-                    bp: document.getElementById('v-bp').value.trim(),
+                const record = {
+                    bp: bpInput.value.trim(),
                     hr: parseInt(document.getElementById('v-hr').value, 10),
                     bg: document.getElementById('v-bg').value ? parseInt(document.getElementById('v-bg').value, 10) : 'N/A',
                     bgType: document.getElementById('v-bg-type').value,
                     weight: parseFloat(document.getElementById('v-weight').value),
-                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
-                });
-                document.getElementById('vitals-form').reset();
-                showBanner("Vitals record saved.");
-                await loadVitals();
+                    timestamp: currentUser.isAnonymous ? new Date() : firebase.firestore.FieldValue.serverTimestamp()
+                };
+                if (currentUser.isAnonymous) {
+                    record.id = `guest-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+                    currentVitals.unshift(record);
+                    renderVitalsRows();
+                    updateVitalsSummary();
+                    showBanner("Vitals record saved for this temporary session.");
+                } else {
+                    await db.collection('users').doc(currentUser.uid).collection('vitals').add(record);
+                    showBanner("Vitals record saved.");
+                    await loadVitals();
+                }
+                form.reset();
+                updateHeartRateInputBadge();
             } catch (err) { showBanner("Save failed: " + err.message, true); }
             finally { btn.disabled = false; btn.textContent = "Save Record"; }
         });
 
-        async function loadVitals() {
+        async function loadVitals(loadOlder = false) {
             if (!currentUser) return;
-            const list = document.getElementById('vitals-list');
-            const snap = await db.collection('users').doc(currentUser.uid).collection('vitals').orderBy('timestamp', 'desc').get();
-            currentVitals = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            const loadOlderButton = document.getElementById('vitals-load-older');
+            if (currentUser.isAnonymous) {
+                hasMoreVitals = false;
+                loadOlderButton.classList.add('hidden');
+                updateVitalsSummary();
+                renderVitalsRows();
+                return;
+            }
+            const collection = db.collection('users').doc(currentUser.uid).collection('vitals');
+            let query = collection.orderBy('timestamp', 'desc').limit(100);
+            if (loadOlder && vitalsCursor) query = query.startAfter(vitalsCursor);
+            const snap = await query.get();
+            const records = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            currentVitals = loadOlder ? currentVitals.concat(records) : records;
+            if (!loadOlder) vitalsCursor = null;
+            if (snap.docs.length) vitalsCursor = snap.docs[snap.docs.length - 1];
+            hasMoreVitals = snap.size === 100;
+            loadOlderButton.classList.toggle('hidden', !hasMoreVitals);
             updateVitalsSummary();
             renderVitalsRows();
         }
+
+        document.getElementById('vitals-load-older').addEventListener('click', async event => {
+            const button = event.currentTarget;
+            button.disabled = true;
+            try {
+                await loadVitals(true);
+            } catch (err) {
+                showBanner('Could not load older vitals: ' + err.message, true);
+            } finally {
+                button.disabled = false;
+            }
+        });
 
         document.getElementById('vitals-list').addEventListener('click', async event => {
             const button = event.target.closest('.vitals-delete');
             if (!button || !currentUser || !confirm('Delete this vitals record?')) return;
             button.disabled = true;
             try {
-                await db.collection('users').doc(currentUser.uid).collection('vitals').doc(button.dataset.id).delete();
+                if (currentUser.isAnonymous) {
+                    currentVitals = currentVitals.filter(record => record.id !== button.dataset.id);
+                    renderVitalsRows();
+                    updateVitalsSummary();
+                } else {
+                    await db.collection('users').doc(currentUser.uid).collection('vitals').doc(button.dataset.id).delete();
+                    await loadVitals();
+                }
                 showBanner('Vitals record deleted.');
-                await loadVitals();
             } catch (err) {
                 showBanner('Delete failed: ' + err.message, true);
                 button.disabled = false;
@@ -918,39 +1062,84 @@
             const btn = document.getElementById('journal-submit-btn');
             btn.disabled = true; btn.textContent = "Saving...";
             try {
-                await db.collection('users').doc(currentUser.uid).collection('journal').add({
+                const entry = {
                     title: document.getElementById('j-title').value.trim(),
                     content: document.getElementById('j-content').value.trim(),
-                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
-                });
+                    timestamp: currentUser.isAnonymous ? new Date() : firebase.firestore.FieldValue.serverTimestamp()
+                };
+                if (currentUser.isAnonymous) {
+                    entry.id = `guest-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+                    currentJournal.unshift(entry);
+                    renderJournalEntries();
+                    showBanner("Journal entry saved for this temporary session.");
+                } else {
+                    await db.collection('users').doc(currentUser.uid).collection('journal').add(entry);
+                    showBanner("Journal entry saved.");
+                    await loadJournal();
+                }
                 document.getElementById('journal-form').reset();
-                showBanner("Journal entry saved.");
-                await loadJournal();
             } catch (err) { showBanner("Save failed: " + err.message, true); }
             finally { btn.disabled = false; btn.textContent = "Add Entry"; }
         });
 
-        async function loadJournal() {
-            if (!currentUser) return;
+        function renderJournalEntries() {
             const box = document.getElementById('journal-entries');
-            const snap = await db.collection('users').doc(currentUser.uid).collection('journal').orderBy('timestamp', 'desc').get();
-            if (snap.empty) { box.innerHTML = `<p class="text-center text-slate-500 text-xs py-4">No journal entries yet.</p>`; return; }
-            let html = '';
-            snap.forEach(doc => {
-                const d = doc.data();
-                html += `<article class="p-4 rounded-md border border-slate-200 dark:border-slate-800"><div class="flex justify-between gap-3 mb-1"><span class="font-bold text-sm">${escapeHTML(d.title)}</span><div class="flex items-center gap-3"><span class="text-xs text-slate-500">${escapeHTML(displayDate(d.timestamp))}</span><button type="button" class="journal-delete no-print text-xs font-semibold text-red-600 hover:underline" data-id="${escapeAttribute(doc.id)}">Delete</button></div></div><p class="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line">${escapeHTML(d.content)}</p></article>`;
-            });
-            box.innerHTML = html;
+            if (!currentJournal.length) {
+                box.innerHTML = '<p class="text-center text-slate-500 text-xs py-4">No journal entries yet.</p>';
+                return;
+            }
+            box.innerHTML = currentJournal.map(entry =>
+                `<article class="p-4 rounded-md border border-slate-200 dark:border-slate-800"><div class="flex justify-between gap-3 mb-1"><span class="font-bold text-sm">${escapeHTML(entry.title)}</span><div class="flex items-center gap-3"><span class="text-xs text-slate-500">${escapeHTML(displayDate(entry.timestamp))}</span><button type="button" class="journal-delete no-print text-xs font-semibold text-red-600 hover:underline" data-id="${escapeAttribute(entry.id)}">Delete</button></div></div><p class="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line">${escapeHTML(entry.content)}</p></article>`
+            ).join('');
         }
+
+        async function loadJournal(loadOlder = false) {
+            if (!currentUser) return;
+            const loadOlderButton = document.getElementById('journal-load-older');
+            if (currentUser.isAnonymous) {
+                hasMoreJournal = false;
+                loadOlderButton.classList.add('hidden');
+                renderJournalEntries();
+                return;
+            }
+            const collection = db.collection('users').doc(currentUser.uid).collection('journal');
+            let query = collection.orderBy('timestamp', 'desc').limit(100);
+            if (loadOlder && journalCursor) query = query.startAfter(journalCursor);
+            const snap = await query.get();
+            const records = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            currentJournal = loadOlder ? currentJournal.concat(records) : records;
+            if (!loadOlder) journalCursor = null;
+            if (snap.docs.length) journalCursor = snap.docs[snap.docs.length - 1];
+            hasMoreJournal = snap.size === 100;
+            loadOlderButton.classList.toggle('hidden', !hasMoreJournal);
+            renderJournalEntries();
+        }
+
+        document.getElementById('journal-load-older').addEventListener('click', async event => {
+            const button = event.currentTarget;
+            button.disabled = true;
+            try {
+                await loadJournal(true);
+            } catch (err) {
+                showBanner('Could not load older journal entries: ' + err.message, true);
+            } finally {
+                button.disabled = false;
+            }
+        });
 
         document.getElementById('journal-entries').addEventListener('click', async event => {
             const button = event.target.closest('.journal-delete');
             if (!button || !currentUser || !confirm('Delete this journal entry?')) return;
             button.disabled = true;
             try {
-                await db.collection('users').doc(currentUser.uid).collection('journal').doc(button.dataset.id).delete();
+                if (currentUser.isAnonymous) {
+                    currentJournal = currentJournal.filter(entry => entry.id !== button.dataset.id);
+                    renderJournalEntries();
+                } else {
+                    await db.collection('users').doc(currentUser.uid).collection('journal').doc(button.dataset.id).delete();
+                    await loadJournal();
+                }
                 showBanner('Journal entry deleted.');
-                await loadJournal();
             } catch (err) {
                 showBanner('Delete failed: ' + err.message, true);
                 button.disabled = false;
@@ -975,11 +1164,17 @@
                     emergencyPhone: document.getElementById('p-emergency').value.trim(),
                     conditions: document.getElementById('p-conditions').value.trim()
                 };
-                await db.collection('users').doc(currentUser.uid).collection('profile').doc('main').set(profile, { merge: true });
-                currentProfile = profile;
+                if (currentUser.isAnonymous) {
+                    currentProfile = { ...currentProfile, ...profile };
+                } else {
+                    await db.collection('users').doc(currentUser.uid).collection('profile').doc('main').set(profile, { merge: true });
+                    currentProfile = { ...currentProfile, ...profile };
+                }
                 updateVitalsSummary();
                 renderVitalsRows();
-                showBanner("Profile saved.");
+                showBanner(currentUser.isAnonymous
+                    ? "Profile saved for this temporary session."
+                    : "Profile saved.");
             } catch (err) { showBanner("Save failed: " + err.message, true); }
             finally { btn.disabled = false; btn.textContent = "Save Profile"; }
         });
@@ -987,26 +1182,96 @@
         async function loadProfile() {
             if (!currentUser) return;
             document.getElementById('profile-form').reset();
-            const doc = await db.collection('users').doc(currentUser.uid).collection('profile').doc('main').get();
-            if (doc.exists) {
-                const d = doc.data();
-                currentProfile = d;
-                if (d.heightCm !== undefined) document.getElementById('p-height').value = d.heightCm;
-                if (d.age !== undefined) document.getElementById('p-age').value = d.age;
-                if (d.biologicalSex) document.getElementById('p-sex').value = d.biologicalSex;
-                if (d.programTrack) document.getElementById('p-track').value = d.programTrack;
-                if (d.bloodGroup) document.getElementById('p-blood').value = d.bloodGroup;
-                if (d.genotype) document.getElementById('p-genotype').value = d.genotype;
-                if (d.allergies) document.getElementById('p-allergies').value = d.allergies;
-                if (d.medications) document.getElementById('p-medications').value = d.medications;
-                if (d.emergencyPhone) document.getElementById('p-emergency').value = d.emergencyPhone;
-                if (d.conditions) document.getElementById('p-conditions').value = d.conditions;
-            } else {
-                currentProfile = {};
+            if (!currentUser.isAnonymous) {
+                const doc = await db.collection('users').doc(currentUser.uid).collection('profile').doc('main').get();
+                currentProfile = doc.exists ? doc.data() : {};
             }
+            const d = currentProfile;
+            if (d.heightCm !== undefined && d.heightCm !== '') document.getElementById('p-height').value = d.heightCm;
+            if (d.age !== undefined && d.age !== '') document.getElementById('p-age').value = d.age;
+            if (d.biologicalSex) document.getElementById('p-sex').value = d.biologicalSex;
+            if (d.programTrack) document.getElementById('p-track').value = d.programTrack;
+            if (d.bloodGroup) document.getElementById('p-blood').value = d.bloodGroup;
+            if (d.genotype) document.getElementById('p-genotype').value = d.genotype;
+            if (d.allergies) document.getElementById('p-allergies').value = d.allergies;
+            if (d.medications) document.getElementById('p-medications').value = d.medications;
+            if (d.emergencyPhone) document.getElementById('p-emergency').value = d.emergencyPhone;
+            if (d.conditions) document.getElementById('p-conditions').value = d.conditions;
             updateVitalsSummary();
             renderVitalsRows();
         }
+
+        async function deleteCollectionDocuments(collection) {
+            while (true) {
+                const snapshot = await collection.limit(450).get();
+                if (snapshot.empty) return;
+                const batch = db.batch();
+                snapshot.docs.forEach(doc => batch.delete(doc.ref));
+                await batch.commit();
+                if (snapshot.size < 450) return;
+            }
+        }
+
+        document.getElementById('delete-account-btn').addEventListener('click', async event => {
+            const user = auth.currentUser;
+            if (!user) {
+                showBanner('Sign in before deleting your account.', true);
+                return;
+            }
+            if (!window.confirm('Permanently delete your account and all vitals, journal entries, and profile data? This cannot be undone.')) return;
+
+            const button = event.currentTarget;
+            button.disabled = true;
+            let healthDataDeleted = false;
+            try {
+                const userRef = db.collection('users').doc(user.uid);
+                const profileBatch = db.batch();
+                profileBatch.delete(userRef.collection('profile').doc('main'));
+                await Promise.all([
+                    deleteCollectionDocuments(userRef.collection('vitals')),
+                    deleteCollectionDocuments(userRef.collection('journal')),
+                    profileBatch.commit()
+                ]);
+                healthDataDeleted = true;
+                try {
+                    await auth.currentUser.delete();
+                } catch (err) {
+                    if (err.code !== 'auth/requires-recent-login') throw err;
+                    if (!user.email || !user.providerData.some(provider => provider.providerId === 'password')) {
+                        showBanner('Health data was deleted. Account deletion requires you to sign out and sign in again before retrying.', true);
+                        return;
+                    }
+                    const password = window.prompt(`Re-enter the password for ${user.email} to finish account deletion:`);
+                    if (password === null) {
+                        showBanner('Health data was deleted. Account deletion is still pending; sign in again and retry.', true);
+                        return;
+                    }
+                    try {
+                        const credential = firebase.auth.EmailAuthProvider.credential(user.email, password);
+                        await user.reauthenticateWithCredential(credential);
+                        await auth.currentUser.delete();
+                    } catch (reauthError) {
+                        showBanner('Health data was deleted, but account deletion could not be completed: ' + reauthError.message, true);
+                        return;
+                    }
+                }
+                await auth.signOut();
+                currentUser = null;
+                currentVitals = [];
+                currentJournal = [];
+                currentProfile = {};
+                showAuthFeedback('Your account and health data have been deleted.', true);
+            } catch (err) {
+                showBanner(
+                    healthDataDeleted
+                        ? 'Health data was deleted, but account deletion failed: ' + err.message
+                        : 'Account/data deletion could not be completed; some records may already have been deleted: ' + err.message,
+                    true
+                );
+            } finally {
+                button.disabled = false;
+            }
+        });
 
         function csvCell(value) {
             let text = String(value ?? '');

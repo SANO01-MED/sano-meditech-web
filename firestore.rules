@@ -1,0 +1,123 @@
+rules_version = '2';
+service cloud.firestore {
+    match /databases/{database}/documents {
+        function ownsUser(userId) {
+            return request.auth != null && request.auth.uid == userId;
+        }
+
+        function isNumber(value) {
+            return value is int || value is float;
+        }
+
+        function numberInRange(value, minimum, maximum) {
+            return isNumber(value) && value >= minimum && value <= maximum;
+        }
+
+        function optionalNumber(data, field, minimum, maximum) {
+            return !(field in data) ||
+                data[field] == '' ||
+                numberInRange(data[field], minimum, maximum);
+        }
+
+        function optionalString(data, field, maximumLength) {
+            return !(field in data) ||
+                (data[field] is string && data[field].size() <= maximumLength);
+        }
+
+        function optionalEnum(data, field, allowedValues) {
+            return !(field in data) || data[field] in allowedValues;
+        }
+
+        function optionalConsent(data) {
+            return !('ndpaHealthDataConsent' in data) ||
+                (data.ndpaHealthDataConsent is bool && data.ndpaHealthDataConsent == true);
+        }
+
+        function optionalConsentTimestamp(data) {
+            return !('ndpaConsentAt' in data) || data.ndpaConsentAt is timestamp;
+        }
+
+        function stringLength(data, field) {
+            return field in data && data[field] is string ? data[field].size() : 0;
+        }
+
+        function validVitals(data) {
+            return data.keys().hasOnly(['bp', 'hr', 'bg', 'bgType', 'weight', 'timestamp']) &&
+                data.keys().hasAll(['bp', 'hr', 'bg', 'bgType', 'weight', 'timestamp']) &&
+                data.size() == 6 &&
+                data.bp is string &&
+                data.bp.size() <= 7 &&
+                data.bp.matches('^([5-9][0-9]|[1-2][0-9]{2}|300)/([3-9][0-9]|1[0-9]{2}|200)$') &&
+                data.hr is int &&
+                data.hr >= 30 && data.hr <= 250 &&
+                (data.bg == 'N/A' || (isNumber(data.bg) && data.bg >= 20 && data.bg <= 800)) &&
+                data.bgType in ['fasting', 'random'] &&
+                numberInRange(data.weight, 1, 400) &&
+                data.timestamp is timestamp;
+        }
+
+        function validJournal(data) {
+            return data.keys().hasOnly(['title', 'content', 'timestamp']) &&
+                data.keys().hasAll(['title', 'content', 'timestamp']) &&
+                data.size() == 3 &&
+                data.title is string && data.title.size() <= 120 &&
+                data.content is string && data.content.size() <= 5000 &&
+                data.title.size() + data.content.size() <= 5120 &&
+                data.timestamp is timestamp;
+        }
+
+        function validProfile(data) {
+            return data.keys().hasOnly([
+                    'fullName', 'heightCm', 'age', 'biologicalSex', 'programTrack',
+                    'bloodGroup', 'genotype', 'allergies', 'medications',
+                    'emergencyPhone', 'conditions', 'ndpaHealthDataConsent', 'ndpaConsentAt'
+                ]) &&
+                data.size() <= 13 &&
+                ('fullName' in data || 'heightCm' in data || 'ndpaHealthDataConsent' in data) &&
+                optionalString(data, 'fullName', 120) &&
+                optionalNumber(data, 'heightCm', 50, 260) &&
+                optionalNumber(data, 'age', 1, 120) &&
+                optionalEnum(data, 'biologicalSex', ['', 'Female', 'Male']) &&
+                optionalEnum(data, 'programTrack', ['General', '4-Week', '12-Week']) &&
+                optionalEnum(data, 'bloodGroup', ['Unknown', 'O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-']) &&
+                optionalEnum(data, 'genotype', ['Unknown', 'AA', 'AS', 'AC', 'SS', 'SC', 'CC']) &&
+                optionalString(data, 'allergies', 1000) &&
+                optionalString(data, 'medications', 1000) &&
+                optionalString(data, 'emergencyPhone', 40) &&
+                optionalString(data, 'conditions', 4000) &&
+                optionalConsent(data) &&
+                optionalConsentTimestamp(data) &&
+                stringLength(data, 'fullName') +
+                    stringLength(data, 'biologicalSex') +
+                    stringLength(data, 'programTrack') +
+                    stringLength(data, 'bloodGroup') +
+                    stringLength(data, 'genotype') +
+                    stringLength(data, 'allergies') +
+                    stringLength(data, 'medications') +
+                    stringLength(data, 'emergencyPhone') +
+                    stringLength(data, 'conditions') <= 8192;
+        }
+
+        match /users/{userId}/{document=**} {
+            allow read: if ownsUser(userId);
+            allow write: if false;
+        }
+
+        match /users/{userId}/vitals/{recordId} {
+            allow create, update: if ownsUser(userId) && validVitals(request.resource.data);
+            allow delete: if ownsUser(userId);
+        }
+
+        match /users/{userId}/journal/{entryId} {
+            allow create, update: if ownsUser(userId) && validJournal(request.resource.data);
+            allow delete: if ownsUser(userId);
+        }
+
+        match /users/{userId}/profile/{profileId} {
+            allow create, update: if ownsUser(userId) &&
+                profileId == 'main' &&
+                validProfile(request.resource.data);
+            allow delete: if ownsUser(userId) && profileId == 'main';
+        }
+    }
+}
