@@ -217,10 +217,11 @@
         .nav-links {
             display: none;
             align-items: center;
-            gap: 1.35rem;
+            gap: 1.1rem;
         }
 
-        .nav-links a {
+        .nav-links > a,
+        .nav-dropdown-toggle {
             font-size: 0.86rem;
             font-weight: 500;
             color: var(--text-secondary);
@@ -228,7 +229,86 @@
             transition: color 0.15s ease;
         }
 
-        .nav-links a:hover {
+        .nav-links > a:hover,
+        .nav-dropdown-toggle:hover {
+            color: var(--accent);
+        }
+
+        .nav-links > a.btn-primary {
+            color: var(--primary-text);
+        }
+
+        .nav-links > a.btn-primary:hover {
+            color: var(--primary-text);
+        }
+
+        .nav-dropdown {
+            position: relative;
+            padding: 0.5rem 0;
+            margin: -0.5rem 0;
+        }
+
+        .nav-dropdown-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .nav-dropdown-toggle svg {
+            transition: transform 0.18s ease;
+        }
+
+        .nav-dropdown-toggle[aria-expanded="true"] svg {
+            transform: rotate(180deg);
+        }
+
+        .nav-dropdown-panel {
+            position: absolute;
+            top: 100%;
+            left: -0.75rem;
+            z-index: 45;
+            display: grid;
+            min-width: 17.5rem;
+            padding: 0.45rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.7rem;
+            background: var(--bg-card);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(0.35rem);
+            transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+        }
+
+        .nav-dropdown:hover:not(.is-dismissed) .nav-dropdown-panel,
+        .nav-dropdown-toggle[aria-expanded="true"] + .nav-dropdown-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            transition-delay: 0s;
+        }
+
+        .nav-dropdown-panel a {
+            display: block;
+            padding: 0.55rem 0.65rem;
+            border-radius: 0.4rem;
+            color: var(--text-primary);
+            font-size: 0.84rem;
+            line-height: 1.35;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-dropdown-panel a:hover,
+        .nav-dropdown-panel a:focus-visible {
+            background: var(--accent-soft);
             color: var(--accent);
         }
 
@@ -295,11 +375,41 @@
             color: var(--accent);
         }
 
+        .mobile-solutions-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0.25rem 0;
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font: inherit;
+            font-size: 0.925rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .mobile-solutions-toggle svg {
+            transition: transform 0.18s ease;
+        }
+
+        .mobile-solutions-toggle[aria-expanded="true"] svg {
+            transform: rotate(180deg);
+        }
+
+        .mobile-solutions-links {
+            display: grid;
+            gap: 0.55rem;
+            margin-left: 0.25rem;
+            padding-left: 0.8rem;
+            border-left: 2px solid var(--accent-soft);
+        }
+
         .mobile-menu-actions {
             display: flex;
-            gap: 0.65rem;
-            padding-top: 0.65rem;
-            border-top: 1px solid var(--border-color);
+            padding-top: 0.2rem;
         }
 
         /* Buttons & Pills */
@@ -1237,12 +1347,24 @@
 
             <div class="nav-links">
                 <a href="#about">Overview</a>
-                <a href="#capabilities">Capabilities</a>
-                <a href="#programs">Programs &amp; Outreach</a>
-                <a href="#publications">Publications</a>
-                <a href="#triage">Vitals Triage</a>
-                <a href="cpr.html">BLS Readiness Assessment</a>
-                <a href="cpr-portal.html">Credential Verification</a>
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="solutions-menu">
+                        Solutions
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                            <path d="m2 4.5 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </button>
+                    <div id="solutions-menu" class="nav-dropdown-panel">
+                        <a href="#triage">Vitals Triage &amp; QuickCheck</a>
+                        <a href="cpr.html">BLS &amp; CPR Training</a>
+                        <a href="#programs">Programs &amp; Outreach</a>
+                        <a href="#capabilities">Operational Capabilities</a>
+                        <a href="#publications">Published Protocols</a>
+                        <a href="#contact">Partnerships &amp; Contact</a>
+                    </div>
+                </div>
+                <a href="cpr-portal.html">Verify ID</a>
+                <a href="portal.html" class="btn btn-sm btn-primary">My Profile</a>
             </div>
 
             <div class="nav-actions">
@@ -1254,8 +1376,6 @@
                         <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
                     </svg>
                 </button>
-                <a href="portal.html" class="btn btn-sm btn-secondary">Client Portal</a>
-                <a href="#contact" class="btn btn-sm btn-teal">Contact</a>
             </div>
 
             <div class="mobile-controls">
@@ -1277,16 +1397,25 @@
 
         <div id="mobile-menu" class="mobile-menu hidden">
             <a href="#about" class="mobile-link">Overview</a>
-            <a href="#capabilities" class="mobile-link">Capabilities</a>
-            <a href="#programs" class="mobile-link">Programs &amp; Outreach</a>
-            <a href="#publications" class="mobile-link">Publications</a>
-            <a href="#triage" class="mobile-link">Vitals Triage</a>
-            <a href="cpr.html">BLS Readiness Assessment</a>
-            <a href="cpr-portal.html">CPR Credential Portal</a>
+            <div class="mobile-solutions">
+                <button id="mobile-solutions-toggle" type="button" class="mobile-solutions-toggle" aria-expanded="false" aria-controls="mobile-solutions-links">
+                    Solutions
+                    <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path d="m2 4.5 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+                <div id="mobile-solutions-links" class="mobile-solutions-links hidden">
+                    <a href="#triage" class="mobile-link">Vitals Triage &amp; QuickCheck</a>
+                    <a href="cpr.html" class="mobile-link">BLS &amp; CPR Training</a>
+                    <a href="#programs" class="mobile-link">Programs &amp; Outreach</a>
+                    <a href="#capabilities" class="mobile-link">Operational Capabilities</a>
+                    <a href="#publications" class="mobile-link">Published Protocols</a>
+                    <a href="#contact" class="mobile-link">Partnerships &amp; Contact</a>
+                </div>
+            </div>
+            <a href="cpr-portal.html" class="mobile-link">Verify ID</a>
             <div class="mobile-menu-actions">
-            <button type="button" class="btn btn-sm btn-secondary mobile-menu-theme-toggle">Toggle Theme</button>
-                <a href="portal.html" class="btn btn-sm btn-secondary">Client Portal</a>
-                <a href="#contact" class="mobile-link btn btn-sm btn-teal">Contact</a>
+                <a href="portal.html" class="btn btn-sm btn-primary">My Profile</a>
             </div>
         </div>
     </nav>
@@ -1298,10 +1427,10 @@
                 <span class="eyebrow">Health Informatics &amp; Clinical Analytics</span>
                 <h1 class="hero-title">Empirical clinical data systems for community and institutional care.</h1>
                 <p class="hero-subtitle">
-                    Sano Meditech Solutions serves as a technical and data partner for medical outreaches while delivering longitudinal cardiometabolic client portals and verified basic life support credentials across Nigeria.
+                    Sano Meditech Solutions serves as a technical and data partner for medical outreaches while delivering longitudinal cardiometabolic care through personal health profiles and verified basic life support credentials across Nigeria.
                 </p>
                 <div class="hero-cta-group">
-                    <a href="portal.html" class="btn btn-primary">Open Client Portal</a>
+                    <a href="portal.html" class="btn btn-primary">Open My Profile</a>
                     <a href="cpr-portal.html" class="btn btn-secondary">Verify a Certificate</a>
                 </div>
             </div>
@@ -1386,7 +1515,7 @@
                         </svg>
                     </div>
                     <h2 class="slide-title">4-Week &amp; 12-Week Cardiometabolic &amp; Weight Programs</h2>
-                    <p class="slide-desc">Guided anthropometric and blood pressure monitoring, structured lifestyle protocols, and weekly clinical follow-up inside your Client Portal.</p>
+                    <p class="slide-desc">Guided anthropometric and blood pressure monitoring, structured lifestyle protocols, and weekly clinical follow-up within your personal health profile.</p>
                 </div>
 
                 <!-- Slide 3: Verified BLS & CPR Registry -->
@@ -1589,7 +1718,7 @@
                         </svg>
                     </span>
                     <span class="card-index">04</span>
-                    <h3 class="card-title">Client Portals</h3>
+                    <h3 class="card-title">Personal Health Profiles</h3>
                     <p class="card-text">Dedicated longitudinal tracking for blood pressure, blood glucose, weight, and clinical follow-up notes.</p>
                 </div>
             </div>
@@ -1623,13 +1752,13 @@
                         <ul class="feature-list">
                             <li><span class="feature-check">&#10003;</span><span>Comprehensive baseline BMI, blood pressure, and metabolic risk stratification</span></li>
                             <li><span class="feature-check">&#10003;</span><span>Personalized nutrition, hydration, and sustainable activity roadmap</span></li>
-                            <li><span class="feature-check">&#10003;</span><span>Weekly longitudinal vitals tracking via your Sano Meditech Client Portal</span></li>
+                            <li><span class="feature-check">&#10003;</span><span>Weekly longitudinal vitals tracking via your Sano Meditech personal health profile</span></li>
                             <li><span class="feature-check">&#10003;</span><span>Direct clinical check-ins and post-program maintenance review</span></li>
                         </ul>
                     </div>
                     <div class="contact-actions">
                         <button type="button" class="btn btn-primary btn-sm" onclick="selectInquiryType('4-Week / 12-Week Weight & Cardiometabolic Program')">Enroll in Program &rarr;</button>
-                        <a href="portal.html" class="btn btn-secondary btn-sm">Client Portal</a>
+                        <a href="portal.html" class="btn btn-secondary btn-sm">My Profile</a>
                     </div>
                 </div>
 
@@ -1823,7 +1952,7 @@
 
                     <div class="result-footer-bar">
                         <span id="sync-note">Recording summary...</span>
-                        <a href="portal.html" class="pub-link no-print">Track in Client Portal &rarr;</a>
+                        <a href="portal.html" class="pub-link no-print">Track in My Profile &rarr;</a>
                     </div>
                 </div>
             </div>
@@ -1895,7 +2024,7 @@
                     <li><a href="index.html">Main Site</a></li>
                     <li><a href="cpr.html">BLS Assessment</a></li>
                     <li><a href="cpr-portal.html#certificateInput">Credential Verification</a></li>
-                    <li><a href="portal.html">Client Portal</a></li>
+                    <li><a href="portal.html">My Profile</a></li>
                     <li><a href="index.html#terms" onclick="openLegalModal('terms'); return false;">Terms</a></li>
                     <li><a href="index.html#privacy" onclick="openLegalModal('privacy'); return false;">Privacy</a></li>
                     <li><a href="index.html#clinical-disclaimer" onclick="openLegalModal('ndpa'); return false;">Clinical Disclaimer</a></li>
@@ -1928,11 +2057,28 @@
         // Mobile navigation toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
+        const mobileSolutionsToggle = document.getElementById('mobile-solutions-toggle');
+        const mobileSolutionsLinks = document.getElementById('mobile-solutions-links');
+        const solutionsDropdown = document.querySelector('.nav-dropdown');
+        const solutionsToggle = document.querySelector('.nav-dropdown-toggle');
 
         function setMobileMenuOpen(isOpen) {
             if (!mobileMenu || !mobileMenuBtn) return;
             mobileMenu.classList.toggle('hidden', !isOpen);
             mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+            if (!isOpen) setMobileSolutionsOpen(false);
+        }
+
+        function setMobileSolutionsOpen(isOpen) {
+            if (!mobileSolutionsLinks || !mobileSolutionsToggle) return;
+            mobileSolutionsLinks.classList.toggle('hidden', !isOpen);
+            mobileSolutionsToggle.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        function setSolutionsMenuOpen(isOpen, dismissHover) {
+            if (!solutionsDropdown || !solutionsToggle) return;
+            solutionsToggle.setAttribute('aria-expanded', String(isOpen));
+            solutionsDropdown.classList.toggle('is-dismissed', !isOpen && dismissHover);
         }
 
         mobileMenuBtn?.addEventListener('click', () => {
@@ -1941,6 +2087,50 @@
         });
         document.querySelectorAll('.mobile-link').forEach(link => {
             link.addEventListener('click', () => setMobileMenuOpen(false));
+        });
+        mobileSolutionsToggle?.addEventListener('click', () => {
+            const isCurrentlyHidden = mobileSolutionsLinks.classList.contains('hidden');
+            setMobileSolutionsOpen(isCurrentlyHidden);
+        });
+
+        solutionsToggle?.addEventListener('click', () => {
+            const isCurrentlyOpen = solutionsToggle.getAttribute('aria-expanded') === 'true';
+            setSolutionsMenuOpen(!isCurrentlyOpen, isCurrentlyOpen);
+        });
+        solutionsDropdown?.addEventListener('mouseleave', () => {
+            if (!solutionsDropdown.contains(document.activeElement)) {
+                setSolutionsMenuOpen(false, false);
+                solutionsDropdown.classList.remove('is-dismissed');
+            }
+        });
+        solutionsDropdown?.addEventListener('focusout', event => {
+            if (!solutionsDropdown.contains(event.relatedTarget) && !solutionsDropdown.matches(':hover')) {
+                setSolutionsMenuOpen(false, false);
+            }
+        });
+        solutionsDropdown?.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setSolutionsMenuOpen(false, false));
+        });
+        document.addEventListener('click', event => {
+            if (!solutionsDropdown?.contains(event.target)) setSolutionsMenuOpen(false, false);
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'Escape') return;
+
+            const mobileMenuIsOpen = mobileMenu && !mobileMenu.classList.contains('hidden');
+            const solutionsMenuIsOpen = solutionsToggle?.getAttribute('aria-expanded') === 'true'
+                || solutionsDropdown?.matches(':hover');
+            if (solutionsMenuIsOpen) {
+                setSolutionsMenuOpen(false, true);
+                solutionsToggle?.focus();
+            }
+            if (mobileSolutionsToggle?.getAttribute('aria-expanded') === 'true') {
+                setMobileSolutionsOpen(false);
+            }
+            if (mobileMenuIsOpen) {
+                setMobileMenuOpen(false);
+                mobileMenuBtn?.focus();
+            }
         });
 
         // Theme toggle synchronization (Desktop + Mobile)
@@ -1961,7 +2151,6 @@
         syncThemeIcons();
         document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
         document.getElementById('mobile-theme-toggle')?.addEventListener('click', toggleTheme);
-        document.querySelector('.mobile-menu-theme-toggle')?.addEventListener('click', toggleTheme);
 
         // Hero Slideshow Logic (Auto-play + Controls + Touch Swipe)
         (function initHeroSlideshow() {
