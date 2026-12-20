@@ -49,1582 +49,132 @@
         }
     </script>
 
-    <style>
-        :root {
-            --bg-page: #f4f6f9;
-            --bg-surface: #ffffff;
-            --bg-card: #ffffff;
-            --bg-nav: #0a0a0a;
-            --text-primary: #111827;
-            --text-secondary: #374151;
-            --text-muted: #4b5563;
-            --border-color: #d1d5db;
-            --accent: #0f4c81;
-            --accent-hover: #1d4ed8;
-            --accent-soft: #dbeafe;
-            --primary: #0f4c81;
-            --primary-text: #ffffff;
-            --primary-hover: #1d4ed8;
-            --success-bg: #dcfce7;
-            --success-text: #15803d;
-            --warn-bg: #fee2e2;
-            --warn-text: #b91c1c;
-            --danger-bg: #fee2e2;
-            --danger-text: #b91c1c;
-            --whatsapp: #16a34a;
-            --whatsapp-hover: #15803d;
-            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-            --shadow-md: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
-        }
-
-        html.dark {
-            --bg-page: #0a0a0a;
-            --bg-surface: #111827;
-            --bg-card: #111827;
-            --bg-input: #1e293b;
-            --bg-nav: #0a0a0a;
-            --text-primary: #ffffff;
-            --text-secondary: #e5e7eb;
-            --text-muted: #d1d5db;
-            --border-color: #4b5563;
-            --accent: #1d4ed8;
-            --accent-hover: #0f4c81;
-            --accent-soft: #1e3a5f;
-            --primary: #0f4c81;
-            --primary-text: #ffffff;
-            --primary-hover: #1d4ed8;
-            --success-bg: #14532d;
-            --success-text: #bbf7d0;
-            --warn-bg: #7f1d1d;
-            --warn-text: #fecaca;
-            --danger-bg: #7f1d1d;
-            --danger-text: #fecaca;
-            --whatsapp: #22c55e;
-            --whatsapp-hover: #16a34a;
-            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-            --shadow-md: 0 12px 30px -6px rgba(0, 0, 0, 0.45);
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-page);
-            color: var(--text-primary);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        body {
-            margin: 0;
-            background-color: var(--bg-page);
-            color: var(--text-primary);
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 0 1.25rem;
-        }
-
-        .container-narrow {
-            width: 100%;
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 0 1.25rem;
-        }
-
-        /* Navigation */
-        .site-nav {
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            overflow: visible;
-            background: var(--bg-nav);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .nav-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 4.25rem;
-            gap: 1rem;
-            overflow: visible;
-        }
-
-        .brand-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.7rem;
-            text-decoration: none;
-            color: var(--text-primary);
-        }
-
-        .brand-logo {
-            width: 38px;
-            height: 38px;
-            object-fit: contain;
-            border-radius: 8px;
-            flex-shrink: 0;
-            background: #ffffff;
-            padding: 2px;
-            border: 1px solid var(--border-color);
-        }
-
-        .brand-mark {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
-            background: var(--accent);
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 0.04em;
-            flex-shrink: 0;
-        }
-
-        .brand-title {
-            display: block;
-            font-size: 0.92rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            line-height: 1.15;
-            color: var(--text-primary);
-        }
-
-        .brand-sub {
-            display: block;
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent);
-        }
-
-        .nav-links {
-            display: none;
-            align-items: center;
-            gap: 1.1rem;
-        }
-
-        .nav-links > a,
-        .nav-dropdown-trigger {
-            font-size: 0.86rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.15s ease;
-        }
-
-        .nav-links > a:hover {
-            color: var(--accent);
-        }
-
-        .nav-dropdown-trigger {
-            color: #f8fafc;
-        }
-
-        .nav-dropdown-trigger:hover,
-        .nav-dropdown-trigger:focus-visible,
-        .nav-dropdown-trigger[aria-expanded="true"] {
-            color: #60a5fa;
-        }
-
-        .nav-links > a.btn-primary {
-            color: var(--primary-text);
-        }
-
-        .nav-links > a.btn-primary:hover {
-            color: var(--primary-text);
-        }
-
-        .nav-dropdown {
-            position: relative;
-            padding: 0.5rem 0;
-            margin: -0.5rem 0;
-        }
-
-        .nav-dropdown-trigger {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            color: #f8fafc;
-            font-family: inherit;
-            cursor: pointer;
-        }
-
-        .nav-dropdown-trigger svg {
-            transition: transform 0.18s ease;
-        }
-
-        .nav-dropdown-trigger[aria-expanded="true"] svg {
-            transform: rotate(180deg);
-        }
-
-        .nav-dropdown-panel {
-            position: absolute;
-            top: 100%;
-            left: -0.75rem;
-            z-index: 100;
-            display: grid;
-            min-width: 17.5rem;
-            padding: 0.45rem;
-            border: 1px solid var(--border-color);
-            border-radius: 0.85rem;
-            background: var(--bg-card);
-            box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.18);
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(0.35rem);
-            transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
-        }
-
-        .nav-dropdown:hover:not(.is-dismissed) .nav-dropdown-panel,
-        .nav-dropdown-trigger[aria-expanded="true"] + .nav-dropdown-panel {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-            transition-delay: 0s;
-        }
-
-        .nav-dropdown-panel .nav-dropdown-item {
-            display: block;
-            padding: 0.55rem 0.65rem;
-            border-radius: 0.4rem;
-            text-decoration: none;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-
-        .clinical-theme .clinical-nav .nav-dropdown-panel .nav-dropdown-title {
-            display: block;
-            color: var(--text-primary) !important;
-            font-size: 0.84rem;
-            font-weight: 600;
-            line-height: 1.35;
-        }
-
-        .clinical-theme .clinical-nav .nav-dropdown-panel .nav-dropdown-desc {
-            display: block;
-            margin-top: 0.12rem;
-            color: var(--text-muted) !important;
-            font-size: 0.74rem;
-            line-height: 1.35;
-        }
-
-        .nav-dropdown-panel .nav-dropdown-item:hover,
-        .nav-dropdown-panel .nav-dropdown-item:focus-visible {
-            background: var(--accent-soft);
-        }
-
-        .nav-actions {
-            display: none;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .mobile-controls {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        @media (min-width: 980px) {
-            .nav-links,
-            .nav-actions {
-                display: flex;
-            }
-            .mobile-controls,
-            .mobile-menu {
-                display: none !important;
-            }
-        }
-
-        .icon-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 2.25rem;
-            height: 2.25rem;
-            border-radius: 0.5rem;
-            border: 1px solid var(--border-color);
-            background: var(--bg-card);
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .icon-btn:hover {
-            color: var(--text-primary);
-            border-color: var(--accent);
-        }
-
-        .mobile-menu {
-            padding: 0.9rem 1.25rem 1.25rem;
-            border-top: 1px solid var(--border-color);
-            background: var(--bg-card);
-            display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
-        }
-
-        .mobile-menu a:not(.btn) {
-            font-size: 0.925rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            text-decoration: none;
-            padding: 0.25rem 0;
-        }
-
-        .mobile-menu a:not(.btn):hover {
-            color: var(--accent);
-        }
-
-        .mobile-solutions-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            padding: 0.25rem 0;
-            border: 0;
-            background: transparent;
-            color: var(--text-muted);
-            font: inherit;
-            font-size: 0.925rem;
-            font-weight: 600;
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .mobile-solutions-toggle svg {
-            transition: transform 0.18s ease;
-        }
-
-        .mobile-solutions-toggle[aria-expanded="true"] svg {
-            transform: rotate(180deg);
-        }
-
-        .mobile-solutions-links {
-            display: grid;
-            gap: 0.55rem;
-            margin-left: 0.25rem;
-            padding-left: 0.8rem;
-            border-left: 2px solid var(--accent-soft);
-        }
-
-        .mobile-menu-actions {
-            display: flex;
-            padding-top: 0.2rem;
-        }
-
-        /* Buttons & Pills */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            padding: 0.65rem 1.15rem;
-            font-family: inherit;
-            font-size: 0.875rem;
-            font-weight: 600;
-            border-radius: 0.5rem;
-            border: 1px solid transparent;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            line-height: 1.2;
-        }
-
-        .btn:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-        }
-
-        .btn-sm {
-            padding: 0.45rem 0.85rem;
-            font-size: 0.8125rem;
-        }
-
-        .btn-full {
-            width: 100%;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: var(--primary-text);
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            background: var(--primary-hover);
-        }
-
-        .btn-secondary {
-            background: var(--bg-card);
-            color: var(--text-primary);
-            border-color: var(--border-color);
-        }
-
-        .btn-secondary:hover:not(:disabled) {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .btn-teal {
-            background: var(--accent);
-            color: #ffffff;
-        }
-
-        html.dark .btn-teal {
-            color: #0f172a;
-        }
-
-        .btn-teal:hover:not(:disabled) {
-            background: var(--accent-hover);
-        }
-
-        .btn-whatsapp {
-            background: var(--whatsapp);
-            color: #ffffff;
-        }
-
-        .btn-whatsapp:hover:not(:disabled) {
-            background: var(--whatsapp-hover);
-        }
-
-        .pill {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.22rem 0.62rem;
-            border-radius: 9999px;
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-        }
-
-        .pill-teal {
-            background: var(--accent-soft);
-            color: var(--accent);
-        }
-
-        .pill-success {
-            background: var(--success-bg);
-            color: var(--success-text);
-        }
-
-        .pill-warn {
-            background: var(--warn-bg);
-            color: var(--warn-text);
-        }
-
-        .pill-danger {
-            background: var(--danger-bg);
-            color: var(--danger-text);
-        }
-
-        /* Hero & Interactive Showcase Slideshow */
-        .hero {
-            padding: 3.25rem 0 3.75rem;
-            border-bottom: 1px solid var(--border-color);
-            background:
-                radial-gradient(circle at 85% 15%, var(--accent-soft), transparent 42%),
-                var(--bg-page);
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2.25rem;
-            align-items: center;
-        }
-
-        @media (min-width: 920px) {
-            .hero {
-                padding: 4.5rem 0 4.75rem;
-            }
-            .hero-grid {
-                grid-template-columns: 1.08fr 0.92fr;
-                gap: 3rem;
-            }
-        }
-
-        .eyebrow {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent);
-            margin-bottom: 0.65rem;
-        }
-
-        .hero-title {
-            font-size: clamp(1.85rem, 3.6vw, 2.75rem);
-            font-weight: 700;
-            line-height: 1.15;
-            letter-spacing: -0.025em;
-            margin: 0 0 1rem;
-            color: var(--text-primary);
-        }
-
-        .hero-subtitle {
-            font-size: 1.02rem;
-            line-height: 1.65;
-            color: var(--text-secondary);
-            margin: 0 0 1.75rem;
-            max-width: 56ch;
-        }
-
-        .hero-cta-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        /* Slideshow Container */
-        .slideshow-shell {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 1rem;
-            padding: 1.35rem;
-            box-shadow: var(--shadow-md);
-            position: relative;
-        }
-
-        .slide-panel {
-            display: none;
-            animation: slideFade 0.28s ease;
-        }
-
-        .slide-panel.active {
-            display: block;
-        }
-
-        @keyframes slideFade {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .slide-top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            margin-bottom: 0.95rem;
-        }
-
-        .ui-card-label {
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--text-muted);
-        }
-
-        .graphic-frame {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 0.75rem;
-            padding: 0.95rem;
-            margin-bottom: 1rem;
-        }
-
-        .graphic-frame svg {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .slide-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin: 0 0 0.35rem;
-            color: var(--text-primary);
-        }
-
-        .slide-desc {
-            font-size: 0.875rem;
-            line-height: 1.55;
-            color: var(--text-secondary);
-            margin: 0 0 1rem;
-        }
-
-        .slide-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            padding-top: 0.85rem;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .slide-dots {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .slide-dot {
-            width: 0.55rem;
-            height: 0.55rem;
-            border-radius: 9999px;
-            border: none;
-            padding: 0;
-            background: var(--border-color);
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .slide-dot.active {
-            width: 1.4rem;
-            background: var(--accent);
-        }
-
-        .slide-nav-btns {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        /* Institutional Credibility Bar */
-        .trust-strip {
-            background: var(--bg-surface);
-            border-bottom: 1px solid var(--border-color);
-            padding: 1.25rem 0;
-        }
-
-        .trust-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-        }
-
-        @media (min-width: 820px) {
-            .trust-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        .trust-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.65rem;
-        }
-
-        .trust-icon {
-            width: 2rem;
-            height: 2rem;
-            border-radius: 0.5rem;
-            background: var(--accent-soft);
-            color: var(--accent);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 0.1rem;
-        }
-
-        .trust-title {
-            display: block;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            line-height: 1.25;
-        }
-
-        .trust-meta {
-            display: block;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            margin-top: 0.12rem;
-        }
-
-        /* Sections & Grids */
-        .section {
-            padding: 4rem 0;
-        }
-
-        .section-break {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            width: 100%;
-            max-width: 1120px;
-            margin: 0.75rem auto;
-            padding: 0 1.25rem;
-        }
-
-        .section-break::before,
-        .section-break::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-        }
-
-        .section-break::before {
-            background: linear-gradient(90deg, transparent, var(--border-color));
-        }
-
-        .section-break::after {
-            background: linear-gradient(90deg, var(--border-color), transparent);
-        }
-
-        .section-break span {
-            flex: 0 0 2.25rem;
-            height: 0.25rem;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--accent-soft), var(--accent), var(--accent-soft));
-            box-shadow: 0 0 0 4px var(--accent-soft);
-        }
-
-        .section-surface {
-            background: var(--bg-surface);
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .split-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-            align-items: start;
-        }
-
-        @media (min-width: 820px) {
-            .split-grid {
-                grid-template-columns: 0.85fr 1.15fr;
-                gap: 2.75rem;
-            }
-        }
-
-        .section-heading {
-            font-size: clamp(1.5rem, 2.6vw, 2rem);
-            font-weight: 700;
-            line-height: 1.22;
-            letter-spacing: -0.02em;
-            margin: 0 0 0.75rem;
-            color: var(--text-primary);
-        }
-
-        .section-lead {
-            font-size: 0.975rem;
-            color: var(--text-secondary);
-            margin: 0 0 2rem;
-            max-width: 64ch;
-        }
-
-        .section-header-row {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .section-header-row .section-lead {
-            margin-bottom: 0;
-        }
-
-        .workflow-cards {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-
-        @media (min-width: 640px) {
-            .workflow-cards {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        /* Capabilities Slideshow / Grid */
-        .cap-track {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.15rem;
-        }
-
-        @media (min-width: 640px) {
-            .cap-track {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (min-width: 960px) {
-            .cap-track {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        .cap-card {
-            position: relative;
-        }
-
-        .cap-card.is-highlighted {
-            border-color: var(--accent);
-            box-shadow: var(--shadow-md);
-        }
-
-        @media (max-width: 639px) {
-            .cap-card {
-                display: none;
-            }
-            .cap-card.is-highlighted {
-                display: block;
-                animation: slideFade 0.25s ease;
-            }
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.35rem;
-        }
-
-        @media (min-width: 760px) {
-            .grid-2 {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 0.85rem;
-            padding: 1.4rem;
-            box-shadow: var(--shadow-sm);
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .card:hover {
-            border-color: var(--accent);
-        }
-
-        .card-compact {
-            padding: 1.15rem;
-        }
-
-        .cap-icon-wrap {
-            width: 2.5rem;
-            height: 2.5rem;
-            border-radius: 0.65rem;
-            background: var(--accent-soft);
-            color: var(--accent);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 0.85rem;
-        }
-
-        .card-index {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            color: var(--accent);
-            margin-bottom: 0.45rem;
-        }
-
-        .card-title {
-            font-size: 1.06rem;
-            font-weight: 700;
-            margin: 0 0 0.5rem;
-            color: var(--text-primary);
-        }
-
-        .card-text {
-            font-size: 0.9rem;
-            line-height: 1.6;
-            color: var(--text-secondary);
-            margin: 0;
-        }
-
-        .feature-list {
-            list-style: none;
-            padding: 0;
-            margin: 1rem 0 1.35rem;
-            display: grid;
-            gap: 0.5rem;
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-        }
-
-        .feature-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.5rem;
-        }
-
-        .feature-check {
-            color: var(--accent);
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        .program-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .pub-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 1.25rem;
-        }
-
-        .pub-header {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.95rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .pub-cover-badge {
-            width: 48px;
-            height: 60px;
-            border-radius: 0.5rem;
-            background: var(--accent-soft);
-            border: 1px solid var(--border-color);
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .pub-link {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--accent);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.25rem;
-        }
-
-        .pub-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Forms & Clinical Triage Slip */
-        .form-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 0.9rem;
-            padding: 1.5rem;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
-        }
-
-        @media (min-width: 600px) {
-            .form-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .col-span-2 {
-                grid-column: span 2;
-            }
-        }
-
-        .field-label {
-            display: block;
-            font-size: 0.8125rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.35rem;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 0.625rem 0.8rem;
-            font-family: inherit;
-            font-size: 0.9rem;
-            color: var(--text-primary);
-            background: var(--bg-page);
-            border: 1px solid var(--border-color);
-            border-radius: 0.5rem;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-soft);
-        }
-
-        .field-hint {
-            display: block;
-            margin-top: 0.4rem;
-            color: var(--text-muted);
-            font-size: 0.75rem;
-        }
-
-        .inline-alert {
-            padding: 0.75rem 0.95rem;
-            border-radius: 0.55rem;
-            font-size: 0.85rem;
-            font-weight: 500;
-            background: var(--danger-bg);
-            color: var(--danger-text);
-            border: 1px solid currentColor;
-        }
-
-        .crisis-banner {
-            padding: 0.85rem 1rem;
-            border-radius: 0.6rem;
-            background: var(--danger-bg);
-            color: var(--danger-text);
-            border: 1px solid currentColor;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .result-slip {
-            margin-top: 1.5rem;
-            padding: 1.35rem;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 0.75rem;
-        }
-
-        .result-slip-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.85rem;
-            padding-bottom: 0.85rem;
-            margin-bottom: 0.95rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .result-slip-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin: 0;
-            color: var(--text-primary);
-        }
-
-        .slip-meta-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 0.5rem;
-            font-size: 0.78rem;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            color: var(--text-muted);
-            margin-bottom: 0.95rem;
-        }
-
-        .result-list {
-            display: grid;
-            gap: 0.6rem;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-        }
-
-        .result-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            padding: 0.55rem 0.75rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 0.5rem;
-        }
-
-        .result-row strong {
-            color: var(--text-primary);
-        }
-
-        .slip-disclaimer {
-            margin-top: 0.9rem;
-            font-size: 0.76rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
-        .result-footer-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-top: 1rem;
-            padding-top: 0.85rem;
-            border-top: 1px solid var(--border-color);
-            font-size: 0.8125rem;
-            color: var(--text-muted);
-        }
-
-        .slip-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.55rem;
-        }
-
-        .contact-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            align-items: center;
-        }
-
-        /* Footer */
-        .site-footer {
-            background: var(--bg-surface);
-            border-top: 1px solid var(--border-color);
-            padding: 3rem 0;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-        }
-
-        @media (min-width: 720px) {
-            .footer-grid {
-                grid-template-columns: 1.35fr 1fr 1fr;
-            }
-            .footer-right {
-                text-align: right;
-            }
-        }
-
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-logo {
-            width: 30px;
-            height: 30px;
-            object-fit: contain;
-            border-radius: 6px;
-            background: #ffffff;
-            padding: 2px;
-            border: 1px solid var(--border-color);
-        }
-
-        .footer-heading {
-            font-weight: 700;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--text-primary);
-            margin: 0 0 0.65rem;
-        }
-
-        .footer-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: grid;
-            gap: 0.45rem;
-        }
-
-        .footer-list a {
-            color: var(--text-secondary);
-            text-decoration: none;
-        }
-
-        .footer-list a:hover {
-            color: var(--accent);
-        }
-
-        .footer-link-btn {
-            background: none;
-            border: none;
-            padding: 0;
-            font: inherit;
-            color: var(--text-secondary);
-            cursor: pointer;
-            text-align: left;
-        }
-
-        .footer-link-btn:hover {
-            color: var(--accent);
-        }
-
-        /* Modal */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.25rem;
-            z-index: 60;
-        }
-
-        .modal-panel {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 0.9rem;
-            max-width: 460px;
-            width: 100%;
-            padding: 1.5rem;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
-        }
-
-        .modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-bottom: 0.85rem;
-        }
-
-        .modal-close {
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            line-height: 1;
-            color: var(--text-muted);
-            cursor: pointer;
-        }
-
-        .modal-close:hover {
-            color: var(--text-primary);
-        }
-
-        /* Strict Isolated Print Layout — Prints ONLY #printable-triage-slip in normal document flow */
-        @media print {
-            @page {
-                margin: 14mm;
-            }
-
-            .card,
-            .form-card {
-                break-inside: avoid;
-                page-break-inside: avoid;
-            }
-
-            html, body {
-                background: #ffffff !important;
-                color: #0f172a !important;
-            }
-
-            body > *:not(#triage) {
-                display: none !important;
-            }
-
-            #triage {
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-
-            #triage .container-narrow {
-                max-width: 100% !important;
-                padding: 0 !important;
-            }
-
-            #triage .eyebrow,
-            #triage .section-heading,
-            #triage .section-lead,
-            #triage-form,
-            .no-print,
-            .no-print * {
-                display: none !important;
-            }
-
-            #triage .form-card {
-                border: none !important;
-                padding: 0 !important;
-                background: transparent !important;
-                box-shadow: none !important;
-            }
-
-            #printable-triage-slip {
-                position: static !important;
-                display: block !important;
-                width: 100% !important;
-                margin: 0 !important;
-                padding: 1.25rem !important;
-                background: #ffffff !important;
-                color: #0f172a !important;
-                border: 1px solid #cbd5e1 !important;
-                border-radius: 8px !important;
-                box-shadow: none !important;
-                page-break-inside: avoid;
-            }
-
-            #printable-triage-slip .result-row {
-                background: #f8fafc !important;
-                border-color: #cbd5e1 !important;
-                color: #0f172a !important;
-            }
-        }
-    </style>
     <link rel="stylesheet" href="styles.css">
+
+    <script src="js/main.js" defer></script>
 </head>
 <body class="clinical-theme">
 
     <!-- Main Navigation -->
-    <nav class="site-nav clinical-nav">
-        <div class="container nav-inner clinical-nav-inner">
-            <a href="index.html" class="brand-link">
-                <img src="logo.png" alt="Sano Meditech Solutions Logo" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
-                <span class="brand-mark" aria-hidden="true" style="display: none;">SM</span>
-                <div>
-                    <span class="brand-title">SANO MEDITECH</span>
+    <header class="site-header site-nav">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand-link" aria-label="Sano Meditech Solutions home">
+                <img src="logo.png" alt="Sano Meditech Solutions" class="brand-logo">
+                <span>
+                    <span class="brand-title">Sano Meditech</span>
                     <span class="brand-sub">Solutions</span>
-                </div>
+                </span>
             </a>
-
-            <div class="nav-links">
-                <a href="#about">Overview</a>
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="#about">About</a>
                 <div class="nav-dropdown">
                     <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="solutions-menu">
                         Solutions
-                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                            <path d="m2 4.5 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2 4.5 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                     </button>
                     <div id="solutions-menu" class="nav-dropdown-panel">
-                        <a href="#triage" class="nav-dropdown-item">
-                            <span class="nav-dropdown-title">Vitals Triage &amp; QuickCheck</span>
-                            <span class="nav-dropdown-desc">Screen core health indicators and review a summary.</span>
-                        </a>
-                        <a href="cpr.html" class="nav-dropdown-item">
-                            <span class="nav-dropdown-title">BLS &amp; CPR Training</span>
-                            <span class="nav-dropdown-desc">Build readiness with practical training and assessment.</span>
-                        </a>
-                        <a href="#programs" class="nav-dropdown-item">
-                            <span class="nav-dropdown-title">Programs &amp; Outreach</span>
-                            <span class="nav-dropdown-desc">Explore structured care and community partnerships.</span>
-                        </a>
-                        <a href="#capabilities" class="nav-dropdown-item">
-                            <span class="nav-dropdown-title">Operational Capabilities</span>
-                            <span class="nav-dropdown-desc">See our clinical and data workflows.</span>
-                        </a>
-                        <a href="#publications" class="nav-dropdown-item">
-                            <span class="nav-dropdown-title">Published Protocols</span>
-                            <span class="nav-dropdown-desc">Browse practical self-monitoring guides.</span>
-                        </a>
-                        <a href="#contact" class="nav-dropdown-item">
-                            <span class="nav-dropdown-title">Partnerships &amp; Contact</span>
-                            <span class="nav-dropdown-desc">Connect with the Sano Meditech team.</span>
-                        </a>
+                        <a href="#triage" class="nav-dropdown-item"><span class="nav-dropdown-title">MyHealth QuickCheck</span><span class="nav-dropdown-desc">Review key health indicators and screening ranges.</span></a>
+                        <a href="#capabilities" class="nav-dropdown-item"><span class="nav-dropdown-title">Clinical data &amp; outreach</span><span class="nav-dropdown-desc">Explore clinical analytics and outreach support.</span></a>
+                        <a href="#programs" class="nav-dropdown-item"><span class="nav-dropdown-title">Care programs</span><span class="nav-dropdown-desc">See structured care and training programs.</span></a>
+                        <a href="cpr.html" class="nav-dropdown-item"><span class="nav-dropdown-title">CPR training</span><span class="nav-dropdown-desc">Build readiness with practical training.</span></a>
                     </div>
                 </div>
-                <a href="cpr-portal.html">Verify ID</a>
+                <a href="#publications">Resources</a>
+                <a href="#contact">Contact</a>
                 <a href="portal.html" class="btn btn-sm btn-primary">My Profile</a>
-            </div>
-
+                <a href="cpr-portal.html" class="btn btn-sm btn-secondary">Verify ID</a>
+            </nav>
             <div class="nav-actions">
                 <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="icon-btn">
-                    <svg id="icon-moon" width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                    </svg>
-                    <svg id="icon-sun" class="hidden" width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
-                    </svg>
+                    <svg id="icon-moon" width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="icon-sun" class="hidden" width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
                 </button>
             </div>
-
             <div class="mobile-controls">
                 <button id="mobile-theme-toggle" type="button" aria-label="Toggle color theme" class="icon-btn">
-                    <svg id="mobile-icon-moon" width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-                    </svg>
-                    <svg id="mobile-icon-sun" class="hidden" width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
-                    </svg>
+                    <svg id="mobile-icon-moon" width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="mobile-icon-sun" class="hidden" width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
                 </button>
                 <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="icon-btn">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 </button>
             </div>
         </div>
-
         <div id="mobile-menu" class="mobile-menu hidden">
-            <a href="#about" class="mobile-link">Overview</a>
+            <a href="#about" class="mobile-link">About</a>
             <div class="mobile-solutions">
                 <button id="mobile-solutions-toggle" type="button" class="mobile-solutions-toggle" aria-expanded="false" aria-controls="mobile-solutions-links">
                     Solutions
-                    <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                        <path d="m2 4.5 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
+                    <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2 4.5 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                 </button>
                 <div id="mobile-solutions-links" class="mobile-solutions-links hidden">
-                    <a href="#triage" class="mobile-link">Vitals Triage &amp; QuickCheck</a>
-                    <a href="cpr.html" class="mobile-link">BLS &amp; CPR Training</a>
-                    <a href="#programs" class="mobile-link">Programs &amp; Outreach</a>
-                    <a href="#capabilities" class="mobile-link">Operational Capabilities</a>
-                    <a href="#publications" class="mobile-link">Published Protocols</a>
-                    <a href="#contact" class="mobile-link">Partnerships &amp; Contact</a>
+                    <a href="#triage" class="mobile-link">MyHealth QuickCheck</a>
+                    <a href="#capabilities" class="mobile-link">Clinical data &amp; outreach</a>
+                    <a href="#programs" class="mobile-link">Care programs</a>
+                    <a href="cpr.html" class="mobile-link">CPR training</a>
                 </div>
             </div>
-            <a href="cpr-portal.html" class="mobile-link">Verify ID</a>
-            <div class="mobile-menu-actions">
-                <a href="portal.html" class="btn btn-sm btn-primary">My Profile</a>
-            </div>
+            <a href="#publications" class="mobile-link">Resources</a>
+            <a href="#contact" class="mobile-link">Contact</a>
+            <a href="portal.html" class="mobile-link">Open My Profile</a>
+            <a href="cpr-portal.html" class="mobile-link">Verify a Certificate</a>
         </div>
-    </nav>
+    </header>
 
     <!-- Focused Mobile-First Hero with Interactive Visual Slideshow -->
-    <header class="hero">
+    <section class="hero" aria-labelledby="hero-heading">
         <div class="container hero-grid">
             <div>
-                <span class="eyebrow">Health Informatics &amp; Clinical Analytics</span>
-                <h1 class="hero-title">Empirical clinical data systems for community and institutional care.</h1>
-                <p class="hero-subtitle">
-                    Sano Meditech Solutions serves as a technical and data partner for medical outreaches while delivering longitudinal cardiometabolic care through personal health profiles and verified basic life support credentials across Nigeria.
-                </p>
+                <span class="eyebrow">Clinical insight, made practical</span>
+                <h1 id="hero-heading" class="hero-title">Better health decisions start with better data.</h1>
+                <p class="hero-subtitle">Sano Meditech Solutions helps people and care teams turn screening, follow-up, and training into clear, connected health support.</p>
                 <div class="hero-cta-group">
                     <a href="portal.html" class="btn btn-primary">Open My Profile</a>
                     <a href="cpr-portal.html" class="btn btn-secondary">Verify a Certificate</a>
                 </div>
             </div>
-
-            <!-- Interactive 3-Slide Visual Showcase -->
             <div id="hero-slideshow" class="slideshow-shell" aria-roledescription="carousel" aria-label="Clinical systems showcase">
-                <!-- Slide 1: Outreach Technical & Data Partner -->
                 <div class="slide-panel active" data-slide="0">
-                    <div class="slide-top-bar">
-                        <span class="ui-card-label">01 / 03 &bull; Outreach Infrastructure</span>
-                        <span class="pill pill-teal">Technical &amp; Data Partner</span>
+                    <div class="preview-window">
+                        <div class="preview-topline"><span class="preview-brand">MYHEALTH QUICKCHECK</span><span class="preview-status">Screening summary</span></div>
+                        <div class="preview-metrics">
+                            <div class="preview-metric"><span>Blood pressure</span><strong>118 / 76</strong></div>
+                            <div class="preview-metric"><span>Resting pulse</span><strong>72 bpm</strong></div>
+                            <div class="preview-metric"><span>BMI</span><strong>22.4</strong></div>
+                        </div>
+                        <svg class="preview-chart" viewBox="0 0 360 80" fill="none" aria-hidden="true"><path d="M8 42h70l18-22 20 43 23-32 19 11h34l18-17 18 28 20-20 18 9h86" stroke="#B91C1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 67h344" stroke="#E2E8F0" stroke-width="2"/></svg>
                     </div>
-                    <div class="graphic-frame">
-                        <svg viewBox="0 0 420 148" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Outreach data capture to clinical stratification pipeline diagram">
-                            <rect x="8" y="24" width="114" height="100" rx="10" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1.5"/>
-                            <circle cx="32" cy="48" r="10" fill="var(--accent-soft)"/>
-                            <path d="M32 43V53M27 48H37" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-                            <rect x="22" y="68" width="84" height="8" rx="4" fill="var(--text-primary)" opacity="0.85"/>
-                            <rect x="22" y="82" width="66" height="6" rx="3" fill="var(--text-muted)" opacity="0.55"/>
-                            <rect x="22" y="96" width="76" height="14" rx="4" fill="var(--accent-soft)"/>
-                            <text x="30" y="106" fill="var(--accent)" font-size="8" font-weight="700" font-family="Segoe UI, Arial, sans-serif">FIELD CAPTURE</text>
-
-                            <path d="M128 74H148" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M143 69L149 74L143 79" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-                            <rect x="153" y="24" width="114" height="100" rx="10" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.5"/>
-                            <path d="M170 54H182L188 41L196 63L203 48L209 54H222" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <rect x="167" y="72" width="86" height="8" rx="4" fill="var(--text-primary)" opacity="0.85"/>
-                            <rect x="167" y="86" width="72" height="6" rx="3" fill="var(--text-muted)" opacity="0.55"/>
-                            <rect x="167" y="98" width="84" height="14" rx="4" fill="var(--accent-soft)"/>
-                            <text x="174" y="108" fill="var(--accent)" font-size="8" font-weight="700" font-family="Segoe UI, Arial, sans-serif">RISK STRATIFY</text>
-
-                            <path d="M273 74H293" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M288 69L294 74L288 79" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-                            <rect x="298" y="24" width="114" height="100" rx="10" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1.5"/>
-                            <rect x="316" y="54" width="12" height="24" rx="3" fill="var(--accent)" opacity="0.45"/>
-                            <rect x="334" y="44" width="12" height="34" rx="3" fill="var(--accent)" opacity="0.75"/>
-                            <rect x="352" y="36" width="12" height="42" rx="3" fill="var(--accent)"/>
-                            <rect x="370" y="48" width="12" height="30" rx="3" fill="var(--accent)" opacity="0.6"/>
-                            <rect x="312" y="86" width="84" height="6" rx="3" fill="var(--text-muted)" opacity="0.55"/>
-                            <rect x="312" y="98" width="86" height="14" rx="4" fill="var(--success-bg)"/>
-                            <text x="320" y="108" fill="var(--success-text)" font-size="8" font-weight="700" font-family="Segoe UI, Arial, sans-serif">COHORT REPORT</text>
-                        </svg>
-                    </div>
-                    <h2 class="slide-title">Technical &amp; Data Partner for Medical Outreaches</h2>
-                    <p class="slide-desc">End-to-end digital screening capture, cohort dataset cleaning, risk stratification, and empirical impact reporting for associations and institutions.</p>
+                    <h2 class="slide-title">MyHealth QuickCheck</h2>
+                    <p class="slide-desc">A clear snapshot of key vitals to support informed next steps.</p>
                 </div>
-
-                <!-- Slide 2: 4-Week & 12-Week Cardiometabolic Programs -->
                 <div class="slide-panel" data-slide="1">
-                    <div class="slide-top-bar">
-                        <span class="ui-card-label">02 / 03 &bull; Structured Care Tracks</span>
-                        <span class="pill pill-teal">4-Week &amp; 12-Week</span>
+                    <div class="preview-window">
+                        <div class="preview-topline"><span class="preview-brand">MY HEALTH PROFILE</span><span class="preview-status">Profile active</span></div>
+                        <div class="preview-metrics">
+                            <div class="preview-stat"><span>Recent check-ins</span><strong>08</strong></div>
+                            <div class="preview-stat"><span>Care plan</span><strong>12 weeks</strong></div>
+                            <div class="preview-stat"><span>Next review</span><strong>Monday</strong></div>
+                        </div>
+                        <svg class="preview-chart" viewBox="0 0 360 80" fill="none" aria-hidden="true"><path d="M12 61C55 58 65 34 105 42s52 6 79-10 48 9 73-3 42-9 91-20" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/><path d="M12 67h336M12 40h336M12 14h336" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 5"/></svg>
                     </div>
-                    <div class="graphic-frame">
-                        <svg viewBox="0 0 420 148" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Longitudinal cardiometabolic and weight progression chart">
-                            <line x1="36" y1="26" x2="36" y2="118" stroke="var(--border-color)" stroke-width="1.5"/>
-                            <line x1="36" y1="118" x2="394" y2="118" stroke="var(--border-color)" stroke-width="1.5"/>
-                            <line x1="36" y1="54" x2="394" y2="54" stroke="var(--border-color)" stroke-width="1" stroke-dasharray="4 4"/>
-                            <line x1="36" y1="86" x2="394" y2="86" stroke="var(--border-color)" stroke-width="1" stroke-dasharray="4 4"/>
-
-                            <path d="M54 44C112 48 164 68 218 76C272 84 326 94 378 98" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-                            <circle cx="54" cy="44" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="2.5"/>
-                            <circle cx="162" cy="64" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="2.5"/>
-                            <circle cx="270" cy="84" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="2.5"/>
-                            <circle cx="378" cy="98" r="5.5" fill="var(--accent)"/>
-
-                            <rect x="44" y="18" width="66" height="18" rx="4" fill="var(--bg-card)" stroke="var(--border-color)"/>
-                            <text x="53" y="30" fill="var(--text-primary)" font-size="8.5" font-weight="700" font-family="Segoe UI, Arial, sans-serif">WK 01 BASE</text>
-
-                            <rect x="186" y="42" width="68" height="18" rx="4" fill="var(--bg-card)" stroke="var(--border-color)"/>
-                            <text x="195" y="54" fill="var(--accent)" font-size="8.5" font-weight="700" font-family="Segoe UI, Arial, sans-serif">WK 04 CHECK</text>
-
-                            <rect x="316" y="68" width="72" height="18" rx="4" fill="var(--success-bg)"/>
-                            <text x="324" y="80" fill="var(--success-text)" font-size="8.5" font-weight="700" font-family="Segoe UI, Arial, sans-serif">WK 12 GOAL</text>
-
-                            <text x="46" y="133" fill="var(--text-muted)" font-size="8.5" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Baseline</text>
-                            <text x="150" y="133" fill="var(--text-muted)" font-size="8.5" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Week 4</text>
-                            <text x="256" y="133" fill="var(--text-muted)" font-size="8.5" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Week 8</text>
-                            <text x="356" y="133" fill="var(--text-muted)" font-size="8.5" font-weight="600" font-family="Segoe UI, Arial, sans-serif">Week 12</text>
-                        </svg>
-                    </div>
-                    <h2 class="slide-title">4-Week &amp; 12-Week Cardiometabolic &amp; Weight Programs</h2>
-                    <p class="slide-desc">Guided anthropometric and blood pressure monitoring, structured lifestyle protocols, and weekly clinical follow-up within your personal health profile.</p>
+                    <h2 class="slide-title">Your health, connected over time</h2>
+                    <p class="slide-desc">Keep your personal health profile and follow-up information in one place.</p>
                 </div>
-
-                <!-- Slide 3: Verified BLS & CPR Registry -->
                 <div class="slide-panel" data-slide="2">
-                    <div class="slide-top-bar">
-                        <span class="ui-card-label">03 / 03 &bull; Credential Verification</span>
-                        <span class="pill pill-success">Public Registry</span>
+                    <div class="preview-window">
+                        <div class="preview-topline"><span class="preview-brand">CERTIFICATE CHECK</span><span class="preview-status">Secure lookup</span></div>
+                        <div class="preview-verify">
+                            <svg width="42" height="48" viewBox="0 0 42 48" fill="none" aria-hidden="true"><path d="M21 3 37 9v13c0 10-6.7 18.7-16 23C11.7 40.7 5 32 5 22V9l16-6Z" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/><path d="m14 23 5 5 10-11" stroke="#B91C1C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>Certificate verified</strong><span>BLS &amp; CPR training record</span></div>
+                        </div>
+                        <div class="preview-metrics" style="margin-top:.65rem">
+                            <div class="preview-metric"><span>Credential ID</span><strong>SMS-CPR-XXXXXX</strong></div>
+                            <div class="preview-metric"><span>Record status</span><strong class="preview-verified">Verified</strong></div>
+                        </div>
                     </div>
-                    <div class="graphic-frame">
-                        <svg viewBox="0 0 420 148" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Basic Life Support and CPR digital credential verification diagram">
-                            <rect x="18" y="18" width="384" height="112" rx="12" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1.5"/>
-                            <path d="M58 44L82 53V73C82 88.5 71.8 102.6 58 107C44.2 102.6 34 88.5 34 73V53L58 44Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-                            <path d="M49 74L55.5 80.5L68 67" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-
-                            <text x="102" y="48" fill="var(--text-muted)" font-size="8.5" font-weight="700" letter-spacing="0.06em" font-family="Segoe UI, Arial, sans-serif">CREDENTIAL VERIFICATION PORTAL</text>
-                            <text x="102" y="68" fill="var(--text-primary)" font-size="13" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Basic Life Support &amp; CPR Registry</text>
-                            <text x="102" y="86" fill="var(--text-secondary)" font-size="9.5" font-family="Segoe UI, Arial, sans-serif">Instant validation by Certificate ID or Participant Name</text>
-
-                            <rect x="102" y="96" width="146" height="20" rx="5" fill="var(--bg-surface)" stroke="var(--border-color)"/>
-                            <text x="112" y="109" fill="var(--text-primary)" font-size="9" font-weight="700" font-family="monospace">SMS-CPR-26-XXXXXX</text>
-
-                            <rect x="258" y="96" width="122" height="20" rx="5" fill="var(--success-bg)"/>
-                            <text x="276" y="109" fill="var(--success-text)" font-size="8.5" font-weight="700" font-family="Segoe UI, Arial, sans-serif">2025 ILCOR ALIGNED</text>
-                        </svg>
-                    </div>
-                    <h2 class="slide-title">Verifiable BLS &amp; CPR Certification</h2>
-                    <p class="slide-desc">Every trained responder receives a unique credential code verifiable online by hospitals, academic boards, and event organizers.</p>
+                    <h2 class="slide-title">CPR certificate verification</h2>
+                    <p class="slide-desc">Check training credentials online using a certificate ID or participant details.</p>
                 </div>
-
-                <!-- Slideshow Controls -->
                 <div class="slide-footer">
                     <div class="slide-dots" role="tablist" aria-label="Choose slide">
                         <button type="button" class="slide-dot hero-dot active" data-index="0" aria-label="Slide 1"></button>
@@ -1635,57 +185,6 @@
                         <button type="button" id="hero-prev" class="icon-btn" aria-label="Previous slide">&larr;</button>
                         <button type="button" id="hero-next" class="icon-btn" aria-label="Next slide">&rarr;</button>
                     </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Institutional Credibility Strip -->
-    <section class="trust-strip" aria-label="Institutional standards and credentials">
-        <div class="container trust-grid">
-            <div class="trust-item">
-                <span class="trust-icon" aria-hidden="true">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                    </svg>
-                </span>
-                <div>
-                    <span class="trust-title">Registered Clinical Entity</span>
-                    <span class="trust-meta">Reg No: 9753717</span>
-                </div>
-            </div>
-            <div class="trust-item">
-                <span class="trust-icon" aria-hidden="true">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-                    </svg>
-                </span>
-                <div>
-                    <span class="trust-title">2025 ILCOR / AHA Aligned</span>
-                    <span class="trust-meta">Evidence-based BLS &amp; triage protocols</span>
-                </div>
-            </div>
-            <div class="trust-item">
-                <span class="trust-icon" aria-hidden="true">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                    </svg>
-                </span>
-                <div>
-                    <span class="trust-title">NDPA 2023 Data Governance</span>
-                    <span class="trust-meta">Encrypted HTTPS clinical records</span>
-                </div>
-            </div>
-            <div class="trust-item">
-                <span class="trust-icon" aria-hidden="true">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                </span>
-                <div>
-                    <span class="trust-title">Nationwide Coverage Across Nigeria</span>
-                    <span class="trust-meta">Campus, community &amp; remote care</span>
                 </div>
             </div>
         </div>
@@ -1741,9 +240,7 @@
         </div>
     </section>
 
-    <div class="section-break" aria-hidden="true"><span></span></div>
-
-    <!-- Operational Capabilities -->
+<!-- Operational Capabilities -->
     <section id="capabilities" class="section section-surface">
         <div class="container">
             <div class="section-header-row">
@@ -1813,9 +310,7 @@
         </div>
     </section>
 
-    <div class="section-break" aria-hidden="true"><span></span></div>
-
-    <!-- Structured Programs & Outreach Partnerships -->
+<!-- Structured Programs & Outreach Partnerships -->
     <section id="programs" class="section">
         <div class="container">
             <span class="eyebrow">Care &amp; Institutional Tracks</span>
@@ -1870,9 +365,7 @@
         </div>
     </section>
 
-    <div class="section-break" aria-hidden="true"><span></span></div>
-
-    <!-- Publications -->
+<!-- Publications -->
     <section id="publications" class="section section-surface">
         <div class="container">
             <span class="eyebrow">Patient Education</span>
@@ -1919,9 +412,7 @@
         </div>
     </section>
 
-    <div class="section-break" aria-hidden="true"><span></span></div>
-
-    <!-- Automated Clinical Triage -->
+<!-- Automated Clinical Triage -->
     <section id="triage" class="section">
         <div class="container-narrow">
             <span class="eyebrow">Vitals Stratification</span>
@@ -1992,8 +483,8 @@
                     </div>
                     <div>
                         <label for="calc-glucose" class="field-label">Blood Glucose (mg/dL) — Optional</label>
-                        <input type="number" id="calc-glucose" min="20" max="700" placeholder="e.g., 95" class="form-control">
-                        <small class="field-hint">Fasting means at least 8 hours without calories; measure post-meal about 2 hours after eating. Screening ranges are not a diagnosis.</small>
+                        <input type="number" id="calc-glucose" min="20" max="700" step="0.1" placeholder="e.g., 95" class="form-control">
+                        <small class="field-hint">Enter mg/dL (not mmol/L); multiply mmol/L by 18 to convert. Fasting means at least 8 hours without calories; measure post-meal about 2 hours after eating. Screening ranges are not a diagnosis.</small>
                     </div>
                     <div class="col-span-2">
                         <label for="calc-symptoms" class="field-label">Notes or Symptoms (Optional)</label>
@@ -2030,6 +521,7 @@
                         <span id="slip-timestamp">DATE: —</span>
                     </div>
 
+                    <p id="pediatric-reference-note" class="pediatric-note hidden">Pediatric review required: BMI, blood pressure, and resting pulse cutoffs shown are adult reference ranges and require pediatric chart review.</p>
                     <div id="crisis-alert-box" class="crisis-banner hidden" role="alert"></div>
                     <div id="result-content" class="result-list"></div>
 
@@ -2046,9 +538,7 @@
         </div>
     </section>
 
-    <div class="section-break" aria-hidden="true"><span></span></div>
-
-    <!-- Contact Section -->
+<!-- Contact Section -->
     <section id="contact" class="section section-surface">
         <div class="container-narrow">
             <span class="eyebrow">Direct Desk</span>
@@ -2101,31 +591,9 @@
         </div>
     </section>
 
-    <!-- Institutional Footer -->
-    <footer class="site-footer clinical-footer">
-        <div class="clinical-footer-grid">
-            <section>
-                <p class="footer-summary"><strong>Sano Meditech Solutions</strong> &bull; Reg No: 9753717 &bull; NDPA 2023 Compliant &bull; &copy; 2026 Sano Meditech Solutions</p>
-            </section>
-            <nav aria-label="Footer links">
-                <h2>Explore &amp; Policies</h2>
-                <ul>
-                    <li><a href="index.html">Main Site</a></li>
-                    <li><a href="cpr.html">BLS Assessment</a></li>
-                    <li><a href="cpr-portal.html#certificateInput">Credential Verification</a></li>
-                    <li><a href="portal.html">My Profile</a></li>
-                    <li><a href="index.html#terms" onclick="openLegalModal('terms'); return false;">Terms</a></li>
-                    <li><a href="index.html#privacy" onclick="openLegalModal('privacy'); return false;">Privacy</a></li>
-                    <li><a href="index.html#clinical-disclaimer" onclick="openLegalModal('ndpa'); return false;">Clinical Disclaimer</a></li>
-                </ul>
-            </nav>
-            <section>
-                <h2>Contact</h2>
-                <p><a href="mailto:anu@sanomeditechsolutions.com.ng">anu@sanomeditechsolutions.com.ng</a></p>
-                <p><a href="tel:+2349157713591">+234 915 771 3591</a></p>
-                <p><a href="https://x.com/AnuMeditech" target="_blank" rel="noopener noreferrer">X: @AnuMeditech</a></p>
-            </section>
-        </div>
+    <footer class="site-footer">
+        <p>&copy; 2026 Sano Meditech Solutions</p>
+        <p><span>General &amp; Support:</span> <a href="mailto:sanomeditechsolutions@gmail.com">sanomeditechsolutions@gmail.com</a> <span aria-hidden="true">|</span> <span>Direct / Founder &amp; Partnerships:</span> <a href="mailto:anu@sanomeditechsolutions.com.ng">anu@sanomeditechsolutions.com.ng</a></p>
     </footer>
 
     <!-- Compliance Modal -->
@@ -2206,12 +674,15 @@
         document.addEventListener('keydown', event => {
             if (event.key !== 'Escape') return;
 
+            const legalModal = document.getElementById('legal-modal');
+            const legalModalIsOpen = legalModal && !legalModal.classList.contains('hidden');
+            if (legalModalIsOpen) closeLegalModal();
+
             const mobileMenuIsOpen = mobileMenu && !mobileMenu.classList.contains('hidden');
             const solutionsMenuIsOpen = solutionsToggle?.getAttribute('aria-expanded') === 'true'
                 || solutionsDropdown?.matches(':hover');
             if (solutionsMenuIsOpen) {
                 setSolutionsMenuOpen(false, true);
-                solutionsToggle?.focus();
             }
             if (mobileSolutionsToggle?.getAttribute('aria-expanded') === 'true') {
                 setMobileSolutionsOpen(false);
@@ -2219,6 +690,8 @@
             if (mobileMenuIsOpen) {
                 setMobileMenuOpen(false);
                 mobileMenuBtn?.focus();
+            } else if (solutionsMenuIsOpen) {
+                solutionsToggle?.focus();
             }
         });
 
@@ -2398,10 +871,6 @@
         document.getElementById('legal-modal')?.addEventListener('click', (e) => {
             if (e.target.id === 'legal-modal') closeLegalModal();
         });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeLegalModal();
-        });
-
         // Helper to build safe triage result rows without innerHTML injection
         function createResultRow(label, valueText, badgeText, badgeClass) {
             const row = document.createElement('div');
@@ -2456,7 +925,7 @@
 
             // Input & Clinical Plausibility Guardrails
             const phoneDigits = phone.replace(/\D/g, '');
-            if (!name || !email || phoneDigits.length < 10) {
+            if (!name || !email || phoneDigits.length < 10 || phoneDigits.length > 14) {
                 errorBox.textContent = "Please enter your full name, a valid email address, and a valid 10-to-14-digit phone/WhatsApp number.";
                 errorBox.classList.remove('hidden');
                 return;
@@ -2607,6 +1076,7 @@
 
             const slip = document.getElementById('printable-triage-slip');
             const syncNote = document.getElementById('sync-note');
+            document.getElementById('pediatric-reference-note')?.classList.toggle('hidden', age >= 18);
             syncNote.textContent = "Recording summary...";
             slip.classList.remove('hidden');
             slip.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2635,9 +1105,9 @@
                         glucose: glucose !== null && !Number.isNaN(glucose) ? `${glucoseType === "fasting" ? "Fasting" : "Random/Post-Meal"}: ${glucose} mg/dL (${glucoseStatus})` : ""
                     })
                 });
-                syncNote.textContent = "Summary transmitted to Sano Meditech clinical desk.";
+                syncNote.textContent = "Submitted — if you don't receive confirmation, contact WhatsApp.";
             } catch (_) {
-                syncNote.textContent = "Calculated locally. Reconnect to transmit summary.";
+                syncNote.textContent = "Calculated locally; submission failed. Reconnect and submit again, or contact WhatsApp.";
             } finally {
                 btn.disabled = false;
                 btnText.textContent = "Calculate & Log Vitals";
@@ -2686,7 +1156,7 @@
                         message: structuredMessage
                     })
                 });
-                feedback.textContent = "Inquiry received. Our desk will respond shortly.";
+                feedback.textContent = "Submitted — if you don't receive confirmation, contact WhatsApp or General & Support at sanomeditechsolutions@gmail.com.";
                 feedback.style.color = "var(--accent)";
                 feedback.classList.remove('hidden');
                 document.getElementById('contact-form').reset();

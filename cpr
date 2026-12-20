@@ -186,23 +186,28 @@
                 answers: `Q1:${q1} | Q2:${q2} | Q3:${q3}`
             };
 
-            try {
-                if (navigator.onLine) {
+            let submissionStatus = "Assessment graded locally; no online submission was attempted.";
+            if (navigator.onLine) {
+                try {
                     await fetch(WEB_APP_URL, {
                         method: 'POST',
                         mode: 'no-cors',
                         headers: { 'Content-Type': 'text/plain' },
                         body: JSON.stringify(payload)
                     });
+                    submissionStatus = "Submitted — if you don't receive confirmation, contact WhatsApp.";
+                } catch (_) {
+                    submissionStatus = "Assessment graded locally; submission failed. Reconnect and submit again, or contact WhatsApp.";
                 }
-            } catch (_) {}
+            }
 
             const box = document.getElementById('cpr-result');
             box.innerHTML = `
-                <p class="text-xs uppercase tracking-wider text-clinicalBlue font-bold mb-1">${payload.stage.replace('_', ' ')} RECORDED</p>
+                <p id="cpr-stage-status" class="text-xs uppercase tracking-wider text-clinicalBlue font-bold mb-1"></p>
                 <p class="text-xl font-extrabold mb-2">Score: ${score} / 3 (${pct}%)</p>
                 <p class="text-xs text-gray-300">Key Protocol Benchmarks: Rate <strong>100–120/min</strong> • Ratio <strong>30:2</strong> • Depth <strong>5–6 cm</strong> with full chest recoil.</p>
             `;
+            document.getElementById('cpr-stage-status').textContent = `${payload.stage.replace('_', ' ')} — ${submissionStatus}`;
             box.classList.remove('hidden');
             btn.disabled = false;
             btn.textContent = "Submit Assessment & View Score";
