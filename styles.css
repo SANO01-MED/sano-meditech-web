@@ -3,16 +3,22 @@
    ========================================================================== */
 
 :root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --text: #0f172a;
+  --border: #e2e8f0;
+  --radius: 10px;
+  --container-width: 1120px;
   --bg-page: #f4f6f9;
   --bg-surface: #ffffff;
   --bg-card: #ffffff;
   --bg-input: #ffffff;
   --text-primary: #111827;
   --text-secondary: #374151;
-  --text-muted: #4b5563;
+  --text-muted: #64748b;
   --border-color: #d1d5db;
   --border-strong: #9ca3af;
-  --accent: #0f4c81;
+  --accent: #0d9488;
   --accent-hover: #1d4ed8;
   --accent-soft: #dbeafe;
   --accent-border: #93c5fd;
@@ -36,16 +42,20 @@
 }
 
 html.dark {
+  --bg: #0a0a0a;
+  --surface: #111827;
+  --text: #f8fafc;
+  --border: #334155;
   --bg-page: #0a0a0a;
   --bg-surface: #111827;
   --bg-card: #111827;
   --bg-input: #1e293b;
   --text-primary: #ffffff;
   --text-secondary: #e5e7eb;
-  --text-muted: #d1d5db;
+  --text-muted: #cbd5e1;
   --border-color: #4b5563;
   --border-strong: #6b7280;
-  --accent: #1d4ed8;
+  --accent: #2dd4bf;
   --accent-hover: #0f4c81;
   --accent-soft: #1e3a5f;
   --accent-border: #1d4ed8;
@@ -61,6 +71,17 @@ html.dark {
   --danger-bg: #7f1d1d;
   --danger-text: #fecaca;
   --danger-border: #dc2626;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 28px -4px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --surface: #111827;
+  --text: #f8fafc;
+  --text-muted: #cbd5e1;
+  --border: #334155;
+  --accent: #2dd4bf;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 10px 28px -4px rgba(0, 0, 0, 0.45);
 }
@@ -103,7 +124,7 @@ img {
 /* Layout Containers */
 .container {
   width: 100%;
-  max-width: 1120px;
+  max-width: var(--container-width);
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -840,17 +861,6 @@ html.dark .btn-secondary:hover:not(:disabled) {
    Isolated Print Styles (#printable-triage-slip & #printable-scorecard)
    ========================================================================== */
 @media print {
-  body * {
-    visibility: hidden !important;
-  }
-
-  #printable-triage-slip,
-  #printable-triage-slip *,
-  #printable-scorecard,
-  #printable-scorecard * {
-    visibility: visible !important;
-  }
-
   #printable-triage-slip,
   #printable-scorecard {
     position: fixed;
@@ -1579,5 +1589,208 @@ button {
 
   .clinical-mobile-menu .mobile-menu-actions {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Shared components for the upcoming static-page layout. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.site-header > .container {
+  display: flex;
+  min-height: 4.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-header .nav-links {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  padding: 0.75rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.site-header .nav-links.is-open {
+  display: flex;
+}
+
+.site-header .nav-links a {
+  padding: 0.65rem 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header .nav-links a:hover,
+.site-header .nav-links a.active {
+  color: var(--accent);
+}
+
+.nav-toggle {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-outline {
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.preview-card {
+  position: relative;
+  min-height: 16rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse at 75% 25%, rgba(13, 148, 136, 0.2), transparent 40%),
+    linear-gradient(145deg, var(--surface), var(--bg));
+  box-shadow: var(--shadow-sm);
+}
+
+.reveal {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.sano-reveal-enabled .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sano-toast-region {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 200;
+  display: grid;
+  width: min(24rem, calc(100vw - 2rem));
+  gap: 0.5rem;
+}
+
+.sano-toast {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+}
+
+.sano-toast--success {
+  border-color: #16a34a;
+}
+
+.sano-toast--error {
+  border-color: #dc2626;
+}
+
+.sano-toast--warning {
+  border-color: #d97706;
+}
+
+@media (min-width: 720px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 860px) {
+  .site-header .nav-links {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .site-header .nav-links a {
+    padding: 0.5rem 0;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .site-header,
+  .sano-toast {
+    transition: none;
   }
 }
