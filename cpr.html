@@ -66,7 +66,7 @@
                 <a href="index.html">Main Site</a>
                 <a href="cpr.html" aria-current="page">BLS Readiness Assessment</a>
                 <a href="cpr-portal.html">CPR Credential Portal</a>
-                <a href="portal.html">Client Portal</a>
+                <a href="portal.html">My Profile</a>
             </div>
             <div class="clinical-mobile-controls">
                 <button type="button" class="clinical-mobile-theme-toggle" data-theme-toggle aria-label="Toggle color theme">
@@ -81,7 +81,7 @@
             <a href="cpr-portal.html">CPR Credential Portal</a>
             <div class="mobile-menu-actions">
                 <button type="button" data-theme-toggle>Toggle Theme</button>
-                <a href="portal.html">Client Portal</a>
+                <a href="portal.html">My Profile</a>
                 <a href="index.html#contact">Contact</a>
             </div>
         </div>
@@ -213,7 +213,7 @@
                     <li><a href="index.html">Main Site</a></li>
                     <li><a href="cpr.html">BLS Assessment</a></li>
                     <li><a href="cpr-portal.html#certificateInput">Credential Verification</a></li>
-                    <li><a href="portal.html">Client Portal</a></li>
+                    <li><a href="portal.html">My Profile</a></li>
                     <li><a href="index.html#terms">Terms</a></li>
                     <li><a href="index.html#privacy">Privacy</a></li>
                     <li><a href="index.html#clinical-disclaimer">Clinical Disclaimer</a></li>
@@ -222,7 +222,8 @@
             <section>
                 <h2>Contact</h2>
                 <ul>
-                    <li><a href="mailto:anu@sanomeditechsolutions.com.ng">anu@sanomeditechsolutions.com.ng</a></li>
+                    <li><strong>General &amp; Support:</strong> <a href="mailto:sanomeditechsolutions@gmail.com">sanomeditechsolutions@gmail.com</a></li>
+                    <li><strong>Direct / Founder &amp; Partnerships:</strong> <a href="mailto:anu@sanomeditechsolutions.com.ng">anu@sanomeditechsolutions.com.ng</a></li>
                     <li><a href="tel:+2349157713591">+234 915 771 3591</a></li>
                     <li><a href="https://x.com/AnuMeditech" target="_blank" rel="noopener noreferrer">X: @AnuMeditech</a></li>
                 </ul>
@@ -292,7 +293,7 @@
                 confidence: document.getElementById('cpr-confidence').value
             };
 
-            let syncStatus = "Score and contact logged to Sano Meditech registry.";
+            let syncStatus = "Submitted — if you don't receive confirmation, contact WhatsApp.";
             try {
                 if (!navigator.onLine) throw new Error("Offline");
                 await fetch(WEB_APP_URL, {
@@ -302,7 +303,7 @@
                     body: JSON.stringify(payload)
                 });
             } catch (_) {
-                syncStatus = "Graded locally (offline mode). Reconnect to sync record.";
+                syncStatus = "Graded locally; submission failed. Reconnect and submit again, or contact WhatsApp.";
             }
 
             const box = document.getElementById('cpr-result');
