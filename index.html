@@ -134,22 +134,30 @@
                 </div>
             </div>
             <div id="hero-slideshow" class="slideshow-shell" aria-roledescription="carousel" aria-label="Clinical systems showcase">
-                <div class="slide-panel active" data-slide="0">
+                <div class="showcase-heading">
+                    <div>
+                        <span class="showcase-kicker">Featured tools</span>
+                        <p class="showcase-title">Care, made clear.</p>
+                    </div>
+                    <span class="showcase-count">03 views</span>
+                </div>
+                <div class="slide-stage">
+                <div class="slide-panel active" data-slide="0" aria-hidden="false">
                     <div class="preview-window">
-                        <div class="preview-topline"><span class="preview-brand">MYHEALTH QUICKCHECK</span><span class="preview-status">Screening summary</span></div>
+                        <div class="preview-topline"><span class="preview-brand">MYHEALTH QUICKCHECK</span><span class="preview-status">Sample screening</span></div>
                         <div class="preview-metrics">
                             <div class="preview-metric"><span>Blood pressure</span><strong>118 / 76</strong></div>
                             <div class="preview-metric"><span>Resting pulse</span><strong>72 bpm</strong></div>
                             <div class="preview-metric"><span>BMI</span><strong>22.4</strong></div>
                         </div>
-                        <svg class="preview-chart" viewBox="0 0 360 80" fill="none" aria-hidden="true"><path d="M8 42h70l18-22 20 43 23-32 19 11h34l18-17 18 28 20-20 18 9h86" stroke="#B91C1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 67h344" stroke="#E2E8F0" stroke-width="2"/></svg>
+                        <svg class="preview-chart" viewBox="0 0 360 80" fill="none" aria-hidden="true"><path d="M8 42h70l18-22 20 43 23-32 19 11h34l18-17 18 28 20-20 18 9h86" stroke="#0D9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 67h344M8 40h344M8 14h344" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 5"/></svg>
                     </div>
                     <h2 class="slide-title">MyHealth QuickCheck</h2>
                     <p class="slide-desc">A clear snapshot of key vitals to support informed next steps.</p>
                 </div>
-                <div class="slide-panel" data-slide="1">
+                <div class="slide-panel" data-slide="1" aria-hidden="true">
                     <div class="preview-window">
-                        <div class="preview-topline"><span class="preview-brand">MY HEALTH PROFILE</span><span class="preview-status">Profile active</span></div>
+                        <div class="preview-topline"><span class="preview-brand">MY HEALTH PROFILE</span><span class="preview-status">Example timeline</span></div>
                         <div class="preview-metrics">
                             <div class="preview-stat"><span>Recent check-ins</span><strong>08</strong></div>
                             <div class="preview-stat"><span>Care plan</span><strong>12 weeks</strong></div>
@@ -160,11 +168,11 @@
                     <h2 class="slide-title">Your health, connected over time</h2>
                     <p class="slide-desc">Keep your personal health profile and follow-up information in one place.</p>
                 </div>
-                <div class="slide-panel" data-slide="2">
+                <div class="slide-panel" data-slide="2" aria-hidden="true">
                     <div class="preview-window">
-                        <div class="preview-topline"><span class="preview-brand">CERTIFICATE CHECK</span><span class="preview-status">Secure lookup</span></div>
+                        <div class="preview-topline"><span class="preview-brand">CERTIFICATE CHECK</span><span class="preview-status">Sample record</span></div>
                         <div class="preview-verify">
-                            <svg width="42" height="48" viewBox="0 0 42 48" fill="none" aria-hidden="true"><path d="M21 3 37 9v13c0 10-6.7 18.7-16 23C11.7 40.7 5 32 5 22V9l16-6Z" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/><path d="m14 23 5 5 10-11" stroke="#B91C1C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <svg width="42" height="48" viewBox="0 0 42 48" fill="none" aria-hidden="true"><path d="M21 3 37 9v13c0 10-6.7 18.7-16 23C11.7 40.7 5 32 5 22V9l16-6Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/><path d="m14 23 5 5 10-11" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             <div><strong>Certificate verified</strong><span>BLS &amp; CPR training record</span></div>
                         </div>
                         <div class="preview-metrics" style="margin-top:.65rem">
@@ -175,9 +183,11 @@
                     <h2 class="slide-title">CPR certificate verification</h2>
                     <p class="slide-desc">Check training credentials online using a certificate ID or participant details.</p>
                 </div>
+                </div>
                 <div class="slide-footer">
-                    <div class="slide-dots" role="tablist" aria-label="Choose slide">
-                        <button type="button" class="slide-dot hero-dot active" data-index="0" aria-label="Slide 1"></button>
+                    <span id="hero-slide-counter" class="slide-counter" aria-hidden="true">01 / 03</span>
+                    <div class="slide-dots" role="group" aria-label="Choose slide">
+                        <button type="button" class="slide-dot hero-dot active" data-index="0" aria-label="Slide 1" aria-current="true"></button>
                         <button type="button" class="slide-dot hero-dot" data-index="1" aria-label="Slide 2"></button>
                         <button type="button" class="slide-dot hero-dot" data-index="2" aria-label="Slide 3"></button>
                     </div>
@@ -189,6 +199,7 @@
             </div>
         </div>
     </section>
+    <div class="section-break" aria-hidden="true"><span></span></div>
 
     <!-- Institutional Overview -->
     <section id="about" class="section">
@@ -196,24 +207,21 @@
             <div>
                 <span class="eyebrow">Institutional Profile</span>
                 <h2 class="section-heading">Bridging medical science and structured clinical care.</h2>
-                <div class="graphic-frame" style="margin-top: 1.35rem;">
-                    <svg viewBox="0 0 320 124" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clinical workflow architecture graphic">
-                        <rect x="10" y="14" width="300" height="28" rx="6" fill="var(--bg-card)" stroke="var(--border-color)"/>
-                        <circle cx="26" cy="28" r="5" fill="var(--accent)"/>
-                        <text x="40" y="31" fill="var(--text-primary)" font-size="9.5" font-weight="700" font-family="Segoe UI, Arial, sans-serif">01. Standardized Vitals &amp; Field Data Capture</text>
-
-                        <line x1="26" y1="42" x2="26" y2="50" stroke="var(--accent)" stroke-width="1.5"/>
-
-                        <rect x="10" y="50" width="300" height="28" rx="6" fill="var(--bg-card)" stroke="var(--border-color)"/>
-                        <circle cx="26" cy="64" r="5" fill="var(--accent)"/>
-                        <text x="40" y="67" fill="var(--text-primary)" font-size="9.5" font-weight="700" font-family="Segoe UI, Arial, sans-serif">02. Automated Risk Stratification &amp; Cleaning</text>
-
-                        <line x1="26" y1="78" x2="26" y2="86" stroke="var(--accent)" stroke-width="1.5"/>
-
-                        <rect x="10" y="86" width="300" height="28" rx="6" fill="var(--bg-card)" stroke="var(--accent)"/>
-                        <circle cx="26" cy="100" r="5" fill="var(--accent)"/>
-                        <text x="40" y="103" fill="var(--text-primary)" font-size="9.5" font-weight="700" font-family="Segoe UI, Arial, sans-serif">03. Longitudinal Follow-Up &amp; Cohort Analytics</text>
-                    </svg>
+                <div class="workflow-infographic-wrap">
+                    <ol class="workflow-infographic" aria-label="Clinical data workflow">
+                        <li>
+                            <span class="workflow-step-number" aria-hidden="true">01</span>
+                            <span class="workflow-step-copy"><strong>Capture consistent field data</strong><span>Standardized vitals and outreach screening.</span></span>
+                        </li>
+                        <li>
+                            <span class="workflow-step-number" aria-hidden="true">02</span>
+                            <span class="workflow-step-copy"><strong>Review and stratify</strong><span>Check data quality and identify follow-up needs.</span></span>
+                        </li>
+                        <li>
+                            <span class="workflow-step-number" aria-hidden="true">03</span>
+                            <span class="workflow-step-copy"><strong>Track outcomes over time</strong><span>Support longitudinal care and clear cohort reporting.</span></span>
+                        </li>
+                    </ol>
                 </div>
             </div>
             <div>
@@ -591,9 +599,33 @@
         </div>
     </section>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 Sano Meditech Solutions</p>
-        <p><span>General &amp; Support:</span> <a href="mailto:sanomeditechsolutions@gmail.com">sanomeditechsolutions@gmail.com</a> <span aria-hidden="true">|</span> <span>Direct / Founder &amp; Partnerships:</span> <a href="mailto:anu@sanomeditechsolutions.com.ng">anu@sanomeditechsolutions.com.ng</a></p>
+    <footer class="site-footer clinical-footer">
+        <div class="clinical-footer-grid">
+            <section>
+                <p class="footer-summary"><strong>Sano Meditech Solutions</strong> &bull; Reg No: 9753717 &bull; NDPA 2023 Compliant &bull; &copy; 2026 Sano Meditech Solutions</p>
+            </section>
+            <nav aria-label="Footer links">
+                <h2>Explore &amp; Policies</h2>
+                <ul>
+                    <li><a href="index.html">Main Site</a></li>
+                    <li><a href="cpr.html">BLS Assessment</a></li>
+                    <li><a href="cpr-portal.html#certificateInput">Credential Verification</a></li>
+                    <li><a href="portal.html">My Profile</a></li>
+                    <li><a href="index.html#terms" onclick="openLegalModal('terms'); return false;">Terms</a></li>
+                    <li><a href="index.html#privacy" onclick="openLegalModal('privacy'); return false;">Privacy</a></li>
+                    <li><a href="index.html#clinical-disclaimer" onclick="openLegalModal('ndpa'); return false;">Clinical Disclaimer</a></li>
+                </ul>
+            </nav>
+            <section>
+                <h2>Contact</h2>
+                <ul>
+                    <li><strong>General &amp; Support:</strong> <a href="mailto:sanomeditechsolutions@gmail.com">sanomeditechsolutions@gmail.com</a></li>
+                    <li><strong>Direct / Founder &amp; Partnerships:</strong> <a href="mailto:anu@sanomeditechsolutions.com.ng">anu@sanomeditechsolutions.com.ng</a></li>
+                    <li><a href="tel:+2349157713591">+234 915 771 3591</a></li>
+                    <li><a href="https://x.com/AnuMeditech" target="_blank" rel="noopener noreferrer">X: @AnuMeditech</a></li>
+                </ul>
+            </section>
+        </div>
     </footer>
 
     <!-- Compliance Modal -->
@@ -719,6 +751,8 @@
             const container = document.getElementById('hero-slideshow');
             const slides = Array.from(document.querySelectorAll('#hero-slideshow .slide-panel'));
             const dots = Array.from(document.querySelectorAll('.hero-dot'));
+            const counter = document.getElementById('hero-slide-counter');
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (!container || slides.length === 0) return;
 
             let current = 0;
@@ -727,12 +761,23 @@
 
             function showSlide(index) {
                 current = (index + slides.length) % slides.length;
-                slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
-                dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+                slides.forEach((slide, i) => {
+                    const isActive = i === current;
+                    slide.classList.toggle('active', isActive);
+                    slide.setAttribute('aria-hidden', String(!isActive));
+                });
+                dots.forEach((dot, i) => {
+                    const isActive = i === current;
+                    dot.classList.toggle('active', isActive);
+                    if (isActive) dot.setAttribute('aria-current', 'true');
+                    else dot.removeAttribute('aria-current');
+                });
+                if (counter) counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
             }
 
             function startAuto() {
                 stopAuto();
+                if (prefersReducedMotion || container.matches(':hover') || container.contains(document.activeElement)) return;
                 timer = setInterval(() => showSlide(current + 1), 6500);
             }
 
@@ -761,6 +806,10 @@
 
             container.addEventListener('mouseenter', stopAuto);
             container.addEventListener('mouseleave', startAuto);
+            container.addEventListener('focusin', stopAuto);
+            container.addEventListener('focusout', event => {
+                if (!container.contains(event.relatedTarget)) startAuto();
+            });
             container.addEventListener('touchstart', (e) => {
                 touchStartX = e.changedTouches[0].clientX;
                 stopAuto();
