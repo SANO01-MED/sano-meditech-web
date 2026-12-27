@@ -21,9 +21,13 @@
         if (localStorage.getItem('color-theme') === 'dark') {
             document.documentElement.classList.add('dark');
         }
+        const portalBackgrounds = ['clinical-pure', 'micro-grid', 'ocean-calm', 'warm-horizon', 'emerald-pulse', 'midnight-aurora', 'signature-halo'];
+        const savedPortalBackground = localStorage.getItem('portal-bg-theme');
+        document.documentElement.dataset.portalBg = portalBackgrounds.includes(savedPortalBackground) ? savedPortalBackground : 'clinical-pure';
+        document.documentElement.dataset.portalCardStyle = localStorage.getItem('portal-card-style') === 'glass' ? 'glass' : 'solid';
     </script>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body.portal-page { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--portal-background, #f8fafc); color: var(--portal-ink, #0f172a); transition: background-color .25s ease, color .25s ease; }
         .portal-accent { color: #0f4c81; }
         .dark .portal-accent,
         .dark .text-brand { color: #60a5fa !important; }
@@ -33,32 +37,143 @@
         .dark .portal-button:hover { background: #1d4ed8; }
         @media print {
             body { background: #fff !important; color: #0f172a !important; display: block !important; }
-            nav, #auth-container, #dash-banner, #dashboard-header, #dashboard-actions, #dashboard-tabs, #sec-journal, #sec-profile, #vitals-form, .no-print, footer { display: none !important; }
+            nav, #auth-container, #dash-banner, #dashboard-header, #dashboard-actions, #dashboard-tabs, #sec-journal, #sec-profile, #sec-analytics, #vitals-form, .no-print, .portal-overlay, .portal-toast, footer { display: none !important; }
             main { max-width: none !important; padding: 0 !important; }
             #dashboard-container { display: block !important; background: #fff !important; color: #0f172a !important; border: 0 !important; box-shadow: none !important; overflow: visible !important; }
-            #sec-vitals { display: block !important; padding: 0 !important; }
+            #sec-vitals, #sec-overview { display: block !important; padding: 0 !important; }
             .print-report-header { display: flex !important; }
             .print-report-header img { width: 48px; height: 48px; object-fit: contain; }
             .kpi-grid { grid-template-columns: repeat(4, 1fr) !important; }
             .chart-card, .kpi-card { break-inside: avoid; }
-            .kpi-card, .chart-card { background: #fff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+            .kpi-card, .chart-card, .portal-card { background: #fff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
             .kpi-card p, .chart-card h3, .chart-card p, th, td { color: #0f172a !important; }
             thead { background: #f1f5f9 !important; }
             table { width: 100%; font-size: 9pt !important; }
             .overflow-x-auto { overflow: visible !important; }
             th, td { padding: 6px !important; }
-            .vitals-delete, .journal-delete { display: none !important; }
+            .vitals-delete, .vitals-edit, .journal-delete, .journal-edit { display: none !important; }
         }
         .print-report-header { display: none; }
         #guest-warning { border-left: 4px solid #d97706; }
         .dark #guest-warning { border-left-color: #fbbf24; }
+        html[data-portal-bg="clinical-pure"] { --portal-light: #f8fafc; --portal-dark: #0f172a; --portal-background: #f8fafc; --portal-ink: #0f172a; }
+        html.dark[data-portal-bg="clinical-pure"] { --portal-background: #0f172a; --portal-ink: #f8fafc; }
+        html[data-portal-bg="micro-grid"] { --portal-light: #f5f8fc; --portal-dark: #111c2c; --portal-background: #f5f8fc; --portal-ink: #0f172a; }
+        html[data-portal-bg="micro-grid"] body.portal-page { background-image: linear-gradient(rgba(71,85,105,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(71,85,105,.07) 1px, transparent 1px); background-size: 24px 24px; }
+        html.dark[data-portal-bg="micro-grid"] { --portal-background: #111c2c; --portal-ink: #f8fafc; }
+        html.dark[data-portal-bg="micro-grid"] body.portal-page { background-image: linear-gradient(rgba(203,213,225,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(203,213,225,.06) 1px, transparent 1px); }
+        html[data-portal-bg="ocean-calm"] { --portal-background: #e8f4f4; --portal-ink: #0f172a; }
+        html[data-portal-bg="ocean-calm"] body.portal-page { background-image: radial-gradient(ellipse at 12% 8%, rgba(13,148,136,.13), transparent 38%), linear-gradient(145deg, #f8fafc, #e8f4f4); }
+        html.dark[data-portal-bg="ocean-calm"] { --portal-background: #102b32; --portal-ink: #f8fafc; }
+        html.dark[data-portal-bg="ocean-calm"] body.portal-page { background-image: radial-gradient(ellipse at 12% 8%, rgba(45,212,191,.13), transparent 42%), linear-gradient(145deg, #0f172a, #102b32); }
+        html[data-portal-bg="warm-horizon"] { --portal-background: #f8f2ed; --portal-ink: #0f172a; }
+        html[data-portal-bg="warm-horizon"] body.portal-page { background-image: linear-gradient(135deg, rgba(185,28,28,.06), transparent 42%), linear-gradient(25deg, #f8fafc, #f8f2ed); }
+        html.dark[data-portal-bg="warm-horizon"] { --portal-background: #29202a; --portal-ink: #f8fafc; }
+        html.dark[data-portal-bg="warm-horizon"] body.portal-page { background-image: linear-gradient(135deg, rgba(239,68,68,.09), transparent 45%), linear-gradient(25deg, #0f172a, #29202a); }
+        html[data-portal-bg="emerald-pulse"] { --portal-background: #edf5ef; --portal-ink: #0f172a; }
+        html[data-portal-bg="emerald-pulse"] body.portal-page { background-image: radial-gradient(ellipse at 90% 5%, rgba(21,128,61,.10), transparent 38%), linear-gradient(140deg, #f8fafc, #edf5ef); }
+        html.dark[data-portal-bg="emerald-pulse"] { --portal-background: #10271f; --portal-ink: #f8fafc; }
+        html.dark[data-portal-bg="emerald-pulse"] body.portal-page { background-image: radial-gradient(ellipse at 90% 5%, rgba(34,197,94,.12), transparent 40%), linear-gradient(140deg, #0f172a, #10271f); }
+        html[data-portal-bg="midnight-aurora"] { --portal-background: #eaf0fb; --portal-ink: #0f172a; }
+        html[data-portal-bg="midnight-aurora"] body.portal-page { background-image: radial-gradient(ellipse at 88% 12%, rgba(13,148,136,.13), transparent 38%), linear-gradient(145deg, #f8fafc, #eaf0fb); }
+        html.dark[data-portal-bg="midnight-aurora"] { --portal-background: #11162d; --portal-ink: #f8fafc; }
+        html.dark[data-portal-bg="midnight-aurora"] body.portal-page { background-image: radial-gradient(ellipse at 88% 12%, rgba(45,212,191,.2), transparent 42%), radial-gradient(ellipse at 8% 85%, rgba(99,102,241,.14), transparent 38%), #11162d; }
+        html[data-portal-bg="signature-halo"] { --portal-background: #f5f1f3; --portal-ink: #0f172a; }
+        html[data-portal-bg="signature-halo"] body.portal-page { background-image: radial-gradient(ellipse at 8% 4%, rgba(185,28,28,.10), transparent 34%), linear-gradient(145deg, #f8fafc, #f5f1f3); }
+        html.dark[data-portal-bg="signature-halo"] { --portal-background: #251b28; --portal-ink: #f8fafc; }
+        html.dark[data-portal-bg="signature-halo"] body.portal-page { background-image: radial-gradient(ellipse at 8% 4%, rgba(239,68,68,.14), transparent 38%), linear-gradient(145deg, #0f172a, #251b28); }
+        body.portal-page #auth-container,
+        body.portal-page #dashboard-container,
+        body.portal-page .portal-card,
+        body.portal-page .kpi-card,
+        body.portal-page .chart-card { background-color: var(--portal-surface, #ffffff); color: var(--portal-ink, #0f172a); border-color: var(--portal-border, #cbd5e1); }
+        body.portal-auth-loading #auth-container,
+        body.portal-auth-loading #dashboard-container { display: none !important; }
+        body.portal-auth-loading #portal-loading { display: block; }
+        body.portal-page:not(.portal-auth-loading) #portal-loading { display: none; }
+        body.portal-page { --portal-surface: #ffffff; --portal-border: #cbd5e1; }
+        html.dark body.portal-page { --portal-surface: #0f172a; --portal-border: #475569; }
+        html[data-portal-card-style="glass"] body.portal-page #auth-container,
+        html[data-portal-card-style="glass"] body.portal-page #dashboard-container,
+        html[data-portal-card-style="glass"] body.portal-page .portal-card,
+        html[data-portal-card-style="glass"] body.portal-page .kpi-card,
+        html[data-portal-card-style="glass"] body.portal-page .chart-card { background-color: rgba(255,255,255,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        html.dark[data-portal-card-style="glass"] body.portal-page #auth-container,
+        html.dark[data-portal-card-style="glass"] body.portal-page #dashboard-container,
+        html.dark[data-portal-card-style="glass"] body.portal-page .portal-card,
+        html.dark[data-portal-card-style="glass"] body.portal-page .kpi-card,
+        html.dark[data-portal-card-style="glass"] body.portal-page .chart-card { background-color: rgba(15,23,42,.94); }
+        body.portal-page :is(input, select, textarea) { color: #0f172a; background-color: #ffffff; }
+        html.dark body.portal-page :is(input, select, textarea) { color: #f8fafc; background-color: #1e293b; }
+        body.portal-page #dashboard-tabs button,
+        body.portal-page .auth-tab { transition: color .15s ease, background-color .15s ease, border-color .15s ease; }
+        body.portal-page #dashboard-tabs button:not([aria-selected="true"]):hover,
+        body.portal-page .auth-tab:not([aria-selected="true"]):hover { color: var(--brand-red-hover, #991b1b) !important; background-color: rgba(148,163,184,.12); }
+        html.dark body.portal-page #dashboard-tabs button:not([aria-selected="true"]):hover,
+        html.dark body.portal-page .auth-tab:not([aria-selected="true"]):hover { color: #ef4444 !important; }
+        body.portal-page .portal-tab { white-space: nowrap; flex: 0 0 auto; }
+        body.portal-page .portal-tabs { scrollbar-width: thin; }
+        body.portal-page .portal-count { font-size: .65rem; border-radius: 999px; padding: .1rem .4rem; background: rgba(148,163,184,.18); }
+        body.portal-page .risk-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: .2rem .55rem; font-size: .68rem; font-weight: 700; }
+        body.portal-page .risk-normal { background: #dcfce7; color: #14532d; }
+        body.portal-page .risk-elevated { background: #fef3c7; color: #78350f; }
+        body.portal-page .risk-stage1 { background: #ffedd5; color: #7c2d12; }
+        body.portal-page .risk-stage2, body.portal-page .risk-crisis { background: #fee2e2; color: #7f1d1d; }
+        body.portal-page .risk-low { background: #dbeafe; color: #1e3a8a; }
+        html.dark body.portal-page .risk-normal { background: #14532d; color: #dcfce7; }
+        html.dark body.portal-page .risk-elevated { background: #713f12; color: #fef3c7; }
+        html.dark body.portal-page .risk-stage1 { background: #7c2d12; color: #ffedd5; }
+        html.dark body.portal-page .risk-stage2, html.dark body.portal-page .risk-crisis { background: #7f1d1d; color: #fee2e2; }
+        html.dark body.portal-page .risk-low { background: #1e3a8a; color: #dbeafe; }
+        body.portal-page .portal-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem; background: rgba(15,23,42,.58); }
+        body.portal-page .portal-overlay.hidden { display: none !important; }
+        body.portal-page .portal-dialog { width: min(100%, 34rem); max-height: min(90vh, 48rem); overflow: auto; border: 1px solid var(--portal-border); border-radius: 1rem; background: var(--portal-surface); color: var(--portal-ink); padding: 1.25rem; box-shadow: 0 24px 64px rgba(15,23,42,.28); }
+        body.portal-page .portal-toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 80; width: min(24rem, calc(100vw - 2rem)); border-radius: .75rem; padding: .8rem 1rem; box-shadow: 0 8px 24px rgba(15,23,42,.2); }
+        body.portal-page .portal-toast:not(.hidden) { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+        body.portal-page .theme-choice, body.portal-page .style-choice, body.portal-page .metric-pill, body.portal-page .range-pill { border: 1px solid var(--portal-border); border-radius: .6rem; padding: .55rem .7rem; font-size: .75rem; font-weight: 600; color: var(--portal-ink); background: var(--portal-surface); }
+        body.portal-page .theme-choice[aria-pressed="true"], body.portal-page .style-choice[aria-pressed="true"], body.portal-page .metric-pill[aria-pressed="true"], body.portal-page .range-pill[aria-pressed="true"] { border-color: #0d9488; background: #ccfbf1; color: #134e4a; }
+        html.dark body.portal-page .theme-choice[aria-pressed="true"], html.dark body.portal-page .style-choice[aria-pressed="true"], html.dark body.portal-page .metric-pill[aria-pressed="true"], html.dark body.portal-page .range-pill[aria-pressed="true"] { background: #134e4a; color: #f0fdfa; }
+        body.portal-page .site-footer.clinical-footer { width: 100%; max-width: none; box-sizing: border-box; margin-top: 2rem; padding: 1.15rem 0; background: #f8fafc; color: #0f172a; border-top: 2px solid var(--brand-red); border-bottom: 2px solid var(--brand-red); }
+        body.portal-page .site-footer.clinical-footer .clinical-footer-grid { display: grid; width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; box-sizing: border-box; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.4fr); gap: 1.25rem 2rem; align-items: start; font-size: .85rem; line-height: 1.4; }
+        body.portal-page .site-footer.clinical-footer h2 { display: inline-block; margin: 0 0 .5rem; padding-bottom: .15rem; border-bottom: 2px solid var(--brand-red); color: #0f172a; font-size: .92rem; }
+        body.portal-page .site-footer.clinical-footer p, body.portal-page .site-footer.clinical-footer li { color: #334155; font-size: .85rem; line-height: 1.4; }
+        body.portal-page .site-footer.clinical-footer a { color: #0f172a; font-size: .85rem; text-decoration: none; overflow-wrap: break-word; word-break: normal; }
+        body.portal-page .site-footer.clinical-footer a:hover, body.portal-page .site-footer.clinical-footer a:focus-visible { color: var(--brand-red); text-decoration: underline; }
+        body.portal-page .site-footer.clinical-footer nav ul, body.portal-page .site-footer.clinical-footer .footer-contact-list { display: grid; list-style: none; margin: 0; padding: 0; }
+        body.portal-page .site-footer.clinical-footer nav ul { grid-template-columns: repeat(2, minmax(0,max-content)); gap: .25rem 1.25rem; }
+        body.portal-page .site-footer.clinical-footer .footer-contact-list { gap: .3rem; }
+        body.portal-page .footer-contact-item { display: flex; align-items: flex-start; gap: .5rem; }
+        body.portal-page .footer-contact-item .contact-icon { width: 16px; height: 16px; flex: 0 0 16px; margin-top: .2rem; color: var(--brand-red); }
+        body.portal-page .footer-contact-item .contact-icon-whatsapp { color: #15803d; }
+        html.dark body.portal-page .site-footer.clinical-footer { background: #0f172a; color: #e2e8f0; border-top-color: var(--brand-red); border-bottom-color: var(--brand-red); }
+        html.dark body.portal-page .site-footer.clinical-footer h2, html.dark body.portal-page .site-footer.clinical-footer a { color: #f8fafc; }
+        html.dark body.portal-page .site-footer.clinical-footer p, html.dark body.portal-page .site-footer.clinical-footer li { color: #cbd5e1; }
+        html.dark body.portal-page .site-footer.clinical-footer a:hover, html.dark body.portal-page .site-footer.clinical-footer a:focus-visible { color: #ef4444; }
+        html.dark body.portal-page .footer-contact-item .contact-icon { color: #ef4444; }
+        html.dark body.portal-page .footer-contact-item .contact-icon-whatsapp { color: #22c55e; }
+        @media (max-width: 760px) { body.portal-page .site-footer.clinical-footer .clinical-footer-grid { grid-template-columns: 1fr; gap: 1.25rem; } body.portal-page .site-footer.clinical-footer nav ul { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+        @media (max-width: 420px) { body.portal-page .site-footer.clinical-footer nav ul { grid-template-columns: 1fr; } }
+        body.portal-page .portal-skeleton { min-height: 16rem; border-radius: 1rem; background: linear-gradient(90deg, #e2e8f0 25%, #f8fafc 50%, #e2e8f0 75%); background-size: 200% 100%; animation: portal-shimmer 1.4s infinite linear; }
+        @keyframes portal-shimmer { to { background-position: -200% 0; } }
+        @media (prefers-reduced-motion: reduce) { body.portal-page .portal-skeleton { animation: none; } }
+        @media print {
+            html, html.dark, body.portal-page, body.portal-page main { background: #fff !important; color: #0f172a !important; }
+            body.portal-page nav, body.portal-page #auth-container, body.portal-page #dashboard-header, body.portal-page #dashboard-actions, body.portal-page #dashboard-tabs, body.portal-page #sec-journal, body.portal-page #sec-profile, body.portal-page .no-print, body.portal-page .portal-overlay, body.portal-page .portal-toast, body.portal-page footer { display: none !important; }
+            body.portal-page #dashboard-container { display: block !important; max-width: none !important; overflow: visible !important; background: #fff !important; color: #0f172a !important; border: 0 !important; box-shadow: none !important; }
+            body.portal-page #sec-overview, body.portal-page #sec-vitals, body.portal-page #sec-analytics, body.portal-page #analytics-report { display: block !important; padding: 0 !important; background: #fff !important; color: #0f172a !important; }
+            body.portal-page .portal-card, body.portal-page .kpi-card, body.portal-page .chart-card { background: #fff !important; color: #0f172a !important; border-color: #cbd5e1 !important; box-shadow: none !important; }
+            body.portal-page .overflow-x-auto { overflow: visible !important; }
+            body.portal-page #analytics-ranges, body.portal-page #analytics-metrics, body.portal-page #analytics-tooltip { display: none !important; }
+            body.portal-page .analytics-point { stroke: #fff !important; }
+            body.portal-page #print-profile-snapshot { display: block !important; }
+        }
     </style>
     <link rel="stylesheet" href="styles.css">
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 </head>
-<body class="clinical-theme bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased min-h-screen flex flex-col justify-between">
+<body class="portal-page clinical-theme bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased min-h-screen flex flex-col justify-between portal-auth-loading">
 
     <!-- Navbar -->
     <nav class="clinical-nav" aria-label="Main navigation">
@@ -100,6 +215,7 @@
     </nav>
 
     <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 w-full flex-1">
+        <div id="portal-loading" class="portal-skeleton max-w-6xl mx-auto p-8" role="status" aria-label="Loading your secure health portal"></div>
 
         <!-- AUTH GATE (Always shown first until signed in) -->
         <div id="auth-container" class="max-w-md mx-auto bg-white dark:bg-slate-900 p-8 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm my-6">
@@ -110,8 +226,8 @@
             </div>
 
             <div class="flex border-b border-slate-200 dark:border-slate-800 mb-6 text-sm">
-                <button id="tab-login" type="button" onclick="switchAuthTab('login')" class="flex-1 py-2.5 font-semibold text-brand border-b-2 border-brand">Sign In</button>
-                <button id="tab-signup" type="button" onclick="switchAuthTab('signup')" class="flex-1 py-2.5 font-semibold text-slate-400 hover:text-slate-700">Create Account</button>
+                <button id="tab-login" type="button" aria-selected="true" class="auth-tab flex-1 py-2.5 font-semibold text-brand border-b-2 border-brand">Sign In</button>
+                <button id="tab-signup" type="button" aria-selected="false" class="auth-tab flex-1 py-2.5 font-semibold text-slate-400 hover:text-slate-700">Create Account</button>
             </div>
 
             <form id="login-form" class="space-y-4">
@@ -159,6 +275,9 @@
                 <button type="button" id="guest-btn" onclick="loginGuest()" class="w-full py-2.5 border border-slate-300 dark:border-slate-700 rounded-md text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Continue as Guest (Temporary Session)</button>
             </div>
             <div id="auth-feedback" class="hidden text-xs font-medium text-center mt-4"></div>
+            <div class="mt-4 flex justify-end">
+                <button type="button" class="appearance-open rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold" aria-haspopup="dialog">Appearance</button>
+            </div>
         </div>
 
         <!-- DASHBOARD -->
@@ -171,16 +290,19 @@
                 </div>
                 <div id="dashboard-actions" class="flex flex-wrap gap-2.5">
                     <button type="button" onclick="downloadVitalsCSV()" class="px-4 py-2 text-xs font-semibold border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800">Download CSV</button>
+                    <button type="button" onclick="downloadPersonalData()" class="px-4 py-2 text-xs font-semibold border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800">Export JSON</button>
                     <div class="flex flex-col items-start">
-                        <button type="button" onclick="shareSummary()" class="px-4 py-2 text-xs font-semibold border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800">Send Summary to Clinician (WhatsApp)</button>
+                        <button type="button" onclick="shareSummary()" class="px-4 py-2 text-xs font-semibold border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800">Share Summary</button>
                         <span class="mt-1 text-[10px] text-slate-500">Opens WhatsApp pre-addressed to the clinic's care team.</span>
                     </div>
+                    <button type="button" class="appearance-open px-4 py-2 text-xs font-semibold border border-slate-300 dark:border-slate-700 rounded-md" aria-haspopup="dialog">Appearance</button>
                     <button type="button" onclick="window.print()" class="px-4 py-2 text-xs font-semibold border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800">Print Report</button>
                     <button type="button" onclick="logoutUser()" class="px-4 py-2 text-xs font-semibold bg-slate-900 dark:bg-slate-800 text-white rounded-md hover:opacity-90">Sign Out</button>
                 </div>
             </div>
 
-            <div id="dash-banner" class="hidden px-6 py-2.5 text-xs font-semibold text-center border-b"></div>
+            <div id="dash-banner" class="hidden items-center justify-center gap-3 px-6 py-2.5 text-xs font-semibold text-center border-b" role="status" aria-live="polite"><span id="dash-banner-message"></span><button type="button" id="dash-banner-dismiss" aria-label="Dismiss notification">×</button></div>
+            <div id="emergency-callout" class="hidden mx-4 mt-4 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-800 dark:bg-red-950 dark:text-red-100" role="alert" aria-live="assertive"></div>
             <section id="guest-warning" class="hidden no-print m-4 sm:mx-8 p-4 rounded-md bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800" role="status" aria-labelledby="guest-warning-title">
                 <h3 id="guest-warning-title" class="text-sm font-bold text-amber-900 dark:text-amber-200">Temporary guest session</h3>
                 <p id="guest-warning-copy" class="mt-1 text-xs text-amber-800 dark:text-amber-100">Guest vitals, journal entries, and profile changes are held only in this page's memory. They will be lost if you refresh the page or close this tab. Save them to an account before leaving.</p>
@@ -199,11 +321,66 @@
                 <p id="guest-upgrade-feedback" class="hidden mt-2 text-xs font-semibold" aria-live="polite"></p>
             </section>
 
-            <div id="dashboard-tabs" class="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-sm overflow-x-auto">
-                <button type="button" id="dtab-vitals" onclick="switchDashTab('vitals')" class="px-6 py-3.5 font-semibold text-brand border-b-2 border-brand">Vitals Log</button>
-                <button type="button" id="dtab-journal" onclick="switchDashTab('journal')" class="px-6 py-3.5 font-semibold text-slate-500 hover:text-slate-800">Health Journal</button>
-                <button type="button" id="dtab-profile" onclick="switchDashTab('profile')" class="px-6 py-3.5 font-semibold text-slate-500 hover:text-slate-800">Clinical Profile</button>
+            <div id="dashboard-tabs" class="portal-tabs flex border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-sm overflow-x-auto" role="tablist" aria-label="Health dashboard">
+                <button type="button" id="dtab-overview" class="portal-tab px-5 py-3.5 font-semibold text-brand border-b-2 border-brand" role="tab" aria-selected="true" aria-controls="sec-overview" data-tab="overview">◉ Overview <span id="overview-count" class="portal-count">0</span></button>
+                <button type="button" id="dtab-vitals" class="portal-tab px-5 py-3.5 font-semibold text-slate-500 hover:text-slate-800" role="tab" aria-selected="false" aria-controls="sec-vitals" data-tab="vitals">⌁ Vitals Log <span id="vitals-count" class="portal-count">0</span></button>
+                <button type="button" id="dtab-analytics" class="portal-tab px-5 py-3.5 font-semibold text-slate-500 hover:text-slate-800" role="tab" aria-selected="false" aria-controls="sec-analytics" data-tab="analytics">↗ Analytics</button>
+                <button type="button" id="dtab-journal" class="portal-tab px-5 py-3.5 font-semibold text-slate-500 hover:text-slate-800" role="tab" aria-selected="false" aria-controls="sec-journal" data-tab="journal">✎ Health Journal <span id="journal-count" class="portal-count">0</span></button>
+                <button type="button" id="dtab-profile" class="portal-tab px-5 py-3.5 font-semibold text-slate-500 hover:text-slate-800" role="tab" aria-selected="false" aria-controls="sec-profile" data-tab="profile">▤ Clinical Profile</button>
             </div>
+
+            <section id="sec-overview" class="p-5 sm:p-8 space-y-6" role="tabpanel" aria-labelledby="dtab-overview">
+                <section class="portal-card rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-5">
+                        <div class="flex items-center gap-4">
+                            <span id="overview-avatar" class="grid h-14 w-14 place-items-center rounded-2xl bg-teal-100 text-lg font-bold text-teal-900 dark:bg-teal-900 dark:text-teal-100">SM</span>
+                            <div>
+                                <p id="overview-greeting" class="text-xs font-semibold uppercase tracking-widest text-teal-700 dark:text-teal-300">Your health overview</p>
+                                <h2 id="overview-name" class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">Client</h2>
+                                <div class="mt-2 flex flex-wrap gap-2">
+                                    <span id="overview-track" class="portal-count">General</span>
+                                    <span id="overview-session" class="portal-count">Guest Session</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" class="portal-button rounded-lg px-3 py-2 text-xs font-semibold" data-action="quick-vitals">+ Log Vitals</button>
+                            <button type="button" class="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold dark:border-slate-600" data-action="quick-journal">+ Add Journal</button>
+                            <button type="button" class="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold dark:border-slate-600" onclick="shareSummary()">Share Summary</button>
+                            <button type="button" class="appearance-open rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold dark:border-slate-600" aria-haspopup="dialog">Appearance</button>
+                        </div>
+                    </div>
+                </section>
+                <section class="portal-card rounded-xl border border-slate-200 p-5 dark:border-slate-800">
+                    <div class="flex items-center justify-between gap-3"><h3 class="font-bold">Clinical profile completion</h3><span id="completion-value" class="text-sm font-bold">0%</span></div>
+                    <div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"><div id="completion-bar" class="h-full rounded-full bg-teal-600 transition-all" style="width:0%"></div></div>
+                    <div id="completion-chips" class="mt-3 flex flex-wrap gap-2"></div>
+                </section>
+                <section id="screening-insights" class="portal-card rounded-xl border border-slate-200 p-5 dark:border-slate-800" aria-live="polite">
+                    <div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">Smart screening insights</p><p id="screening-insight-copy" class="mt-2 text-sm text-slate-700 dark:text-slate-200">Add readings to see personalized educational cues.</p></div><span class="text-[11px] font-semibold text-slate-500">Screening guidance only — not a diagnosis</span></div>
+                </section>
+                <section id="overview-kpis" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                    <article class="kpi-card rounded-xl border p-4"><p class="text-xs text-slate-500">Blood Pressure</p><p id="ov-bp-value" class="mt-2 text-xl font-bold">—</p><div id="ov-bp-risk" class="mt-1"></div><p id="ov-bp-meta" class="mt-2 text-xs text-slate-500"></p><p id="ov-bp-delta" class="text-xs text-slate-500"></p></article>
+                    <article class="kpi-card rounded-xl border p-4"><p class="text-xs text-slate-500">Heart Rate</p><p id="ov-hr-value" class="mt-2 text-xl font-bold">—</p><div id="ov-hr-risk" class="mt-1"></div><p id="ov-hr-meta" class="mt-2 text-xs text-slate-500"></p><p id="ov-hr-delta" class="text-xs text-slate-500"></p></article>
+                    <article class="kpi-card rounded-xl border p-4"><p class="text-xs text-slate-500">Weight &amp; Auto-BMI</p><p id="ov-weight-value" class="mt-2 text-xl font-bold">—</p><div id="ov-weight-risk" class="mt-1"></div><p id="ov-weight-meta" class="mt-2 text-xs text-slate-500"></p><p id="ov-weight-delta" class="text-xs text-slate-500"></p></article>
+                    <article class="kpi-card rounded-xl border p-4"><p class="text-xs text-slate-500">Blood Glucose</p><p id="ov-glucose-value" class="mt-2 text-xl font-bold">—</p><div id="ov-glucose-risk" class="mt-1"></div><p id="ov-glucose-meta" class="mt-2 text-xs text-slate-500"></p><p id="ov-glucose-delta" class="text-xs text-slate-500"></p></article>
+                    <article class="kpi-card rounded-xl border p-4"><p class="text-xs text-slate-500">Weight Change from Baseline</p><p id="ov-weight-change" class="mt-2 text-xl font-bold">—</p><p id="ov-weight-baseline" class="mt-2 text-xs text-slate-500"></p></article>
+                    <article class="kpi-card rounded-xl border p-4"><p class="text-xs text-slate-500">Logging Streak &amp; 30-Day Entries</p><p id="ov-streak-value" class="mt-2 text-xl font-bold">0 days</p><p id="ov-streak-meta" class="mt-2 text-xs text-slate-500">0 entries in 30 days</p></article>
+                </section>
+                <section class="grid gap-4 lg:grid-cols-3">
+                    <article class="portal-card rounded-xl border p-5 dark:border-slate-800"><h3 class="font-bold">Target Weight</h3><p id="goal-weight-copy" class="mt-2 text-sm text-slate-600 dark:text-slate-300">Set a target in Clinical Profile.</p><div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"><div id="goal-weight-bar" class="h-full bg-teal-600" style="width:0%"></div></div></article>
+                    <article class="portal-card rounded-xl border p-5 dark:border-slate-800"><h3 class="font-bold">Target Blood Pressure</h3><p id="goal-bp-copy" class="mt-2 text-sm text-slate-600 dark:text-slate-300">Set a target in Clinical Profile.</p></article>
+                    <article class="portal-card rounded-xl border p-5 dark:border-slate-800"><h3 class="font-bold">Weekly Logging Target</h3><p id="goal-logging-copy" class="mt-2 text-sm text-slate-600 dark:text-slate-300">Set a weekly goal in Clinical Profile.</p><div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"><div id="goal-logging-bar" class="h-full bg-teal-600" style="width:0%"></div></div></article>
+                </section>
+                <section class="grid gap-4 lg:grid-cols-2">
+                    <article class="portal-card rounded-xl border p-5 dark:border-slate-800"><div class="flex items-center justify-between"><h3 class="font-bold">Recent vitals</h3><button type="button" class="text-xs font-semibold text-teal-700 dark:text-teal-300" data-action="quick-vitals-tab">View log</button></div><div id="recent-vitals" class="mt-3 space-y-2"></div></article>
+                    <article class="portal-card rounded-xl border p-5 dark:border-slate-800"><div class="flex items-center justify-between"><h3 class="font-bold">Recent journal</h3><button type="button" class="text-xs font-semibold text-teal-700 dark:text-teal-300" data-action="quick-journal-tab">View journal</button></div><div id="recent-journal" class="mt-3 space-y-2"></div></article>
+                </section>
+                <section id="print-profile-snapshot" class="hidden rounded-xl border border-slate-300 p-4">
+                    <h2 class="text-lg font-bold">Patient Bio &amp; Clinical Profile</h2><p id="print-profile-copy" class="mt-2 text-sm"></p>
+                    <p class="mt-3 text-xs">Screening guidance only — not a diagnosis. Seek urgent medical care for severe symptoms or emergency readings.</p>
+                </section>
+            </section>
 
             <!-- Vitals -->
             <div id="sec-vitals" class="p-6 sm:p-8 space-y-8">
@@ -253,12 +430,38 @@
                         </select>
                     </div>
                     <div>
-                        <label for="v-bg" class="block text-xs font-semibold mb-1.5">Blood Glucose (mg/dL)</label>
+                        <label id="v-bg-label" for="v-bg" class="block text-xs font-semibold mb-1.5">Blood Glucose (mg/dL)</label>
                         <input type="number" id="v-bg" placeholder="95" min="20" max="800" class="w-full px-3 py-2 text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+                        <div id="v-bg-risk" class="mt-1.5" aria-live="polite"></div>
                     </div>
                     <div>
                         <label for="v-weight" class="block text-xs font-semibold mb-1.5">Weight (kg)</label>
                         <input type="number" step="0.1" min="1" max="400" id="v-weight" placeholder="70" required class="w-full px-3 py-2 text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+                    </div>
+                    <div>
+                        <label for="v-bg-unit" class="block text-xs font-semibold mb-1.5">Glucose input unit</label>
+                        <select id="v-bg-unit" class="w-full px-3 py-2 text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"><option value="mg/dL">mg/dL</option><option value="mmol/L">mmol/L</option></select>
+                    </div>
+                    <div>
+                        <label for="v-temp" class="block text-xs font-semibold mb-1.5">Temperature (°C, optional)</label>
+                        <input type="number" id="v-temp" step="0.1" min="34" max="43" class="w-full px-3 py-2 text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+                    </div>
+                    <div>
+                        <label for="v-spo2" class="block text-xs font-semibold mb-1.5">SpO₂ % (optional)</label>
+                        <input type="number" id="v-spo2" min="50" max="100" class="w-full px-3 py-2 text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+                        <div id="v-spo2-risk" class="mt-1.5" aria-live="polite"></div>
+                    </div>
+                    <div>
+                        <label for="v-context" class="block text-xs font-semibold mb-1.5">Reading context</label>
+                        <select id="v-context" class="w-full px-3 py-2 text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"><option value="Resting / Morning">Resting / Morning</option><option value="Evening">Evening</option><option value="Post-Meal">Post-Meal</option><option value="Post-Exercise">Post-Exercise</option><option value="Clinic Visit">Clinic Visit</option><option value="Other">Other</option></select>
+                    </div>
+                    <div>
+                        <label for="v-date" class="block text-xs font-semibold mb-1.5">Date &amp; Time (optional)</label>
+                        <input type="datetime-local" id="v-date" class="w-full px-3 py-2 text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-4">
+                        <label for="v-notes" class="block text-xs font-semibold mb-1.5">Reading note (optional)</label>
+                        <input type="text" id="v-notes" maxlength="300" class="w-full px-3 py-2 text-sm rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
                     </div>
                     <p id="vitals-validation-error" class="hidden sm:col-span-2 lg:col-span-4 text-xs font-semibold text-red-600 dark:text-red-400" role="alert"></p>
                     <div class="sm:col-span-2 lg:col-span-4 flex justify-end">
@@ -270,16 +473,11 @@
                     <table class="w-full text-left text-sm whitespace-nowrap">
                         <thead class="bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs uppercase border-b border-slate-200 dark:border-slate-700">
                             <tr>
-                                <th class="p-3.5">Date &amp; Time</th>
-                                <th class="p-3.5">Blood Pressure</th>
-                                <th class="p-3.5">Heart Rate</th>
-                                <th class="p-3.5">Glucose</th>
-                                <th class="p-3.5">Weight &amp; BMI</th>
-                                <th class="p-3.5 no-print">Actions</th>
+                                <th class="p-3.5">Date &amp; Time</th><th class="p-3.5">Blood Pressure</th><th class="p-3.5">Heart Rate</th><th class="p-3.5">Glucose</th><th class="p-3.5">Weight &amp; BMI</th><th class="p-3.5">Temp</th><th class="p-3.5">SpO₂</th><th class="p-3.5">Context / Note</th><th class="p-3.5 no-print">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="vitals-list" class="divide-y divide-slate-200 dark:divide-slate-800">
-                            <tr><td colspan="6" class="p-5 text-center text-slate-500 text-xs">Loading records...</td></tr>
+                            <tr><td colspan="9" class="p-5 text-center text-slate-500 text-xs">Loading records...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -287,6 +485,27 @@
                     <button type="button" id="vitals-load-older" class="hidden px-4 py-2 text-xs font-semibold text-brand dark:text-blue-400 border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800">Load older records</button>
                 </div>
             </div>
+
+            <section id="sec-analytics" class="hidden p-5 sm:p-8 space-y-6" role="tabpanel" aria-labelledby="dtab-analytics">
+                <div id="analytics-report" class="space-y-6">
+                    <div class="flex flex-wrap items-end justify-between gap-3">
+                        <div><p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">Personal analytics</p><h2 class="mt-1 text-2xl font-bold">Analytics Studio</h2><p class="mt-1 text-sm text-slate-500">Trends and summaries are educational and based only on your recorded readings.</p></div>
+                        <div id="analytics-ranges" class="flex flex-wrap gap-1 rounded-xl border border-slate-200 p-1 dark:border-slate-700" aria-label="Analytics time range">
+                            <button type="button" class="range-pill rounded-lg px-3 py-1.5 text-xs" data-range="7">7D</button><button type="button" class="range-pill rounded-lg px-3 py-1.5 text-xs" data-range="14">14D</button><button type="button" class="range-pill rounded-lg px-3 py-1.5 text-xs" data-range="30">30D</button><button type="button" class="range-pill rounded-lg px-3 py-1.5 text-xs" data-range="90">90D</button><button type="button" class="range-pill rounded-lg px-3 py-1.5 text-xs" data-range="all" aria-pressed="true">All</button>
+                        </div>
+                    </div>
+                    <section class="chart-card rounded-xl border p-4 sm:p-5">
+                        <div class="flex flex-wrap justify-between gap-3"><h3 class="font-bold">Reading trends</h3><div id="analytics-metrics" class="flex flex-wrap gap-1">
+                            <button type="button" class="metric-pill" data-metric="weight">Weight</button><button type="button" class="metric-pill" data-metric="systolic">Systolic BP</button><button type="button" class="metric-pill" data-metric="diastolic">Diastolic BP</button><button type="button" class="metric-pill" data-metric="hr">Heart Rate</button><button type="button" class="metric-pill" data-metric="glucose">Glucose</button><button type="button" class="metric-pill" data-metric="bmi">BMI</button>
+                        </div></div>
+                        <div id="analytics-chart" class="mt-4 overflow-x-auto" aria-live="polite"></div>
+                        <div id="analytics-tooltip" class="hidden mt-3 rounded-lg bg-slate-100 p-3 text-sm dark:bg-slate-800" role="status"></div>
+                    </section>
+                    <section class="chart-card rounded-xl border p-4 sm:p-5"><h3 class="font-bold">Blood pressure categories</h3><div id="bp-distribution" class="mt-3"></div></section>
+                    <section class="chart-card overflow-x-auto rounded-xl border p-4 sm:p-5"><h3 class="font-bold">Period statistics</h3><table class="mt-3 w-full min-w-[640px] text-left text-xs"><thead><tr><th class="p-2">Metric</th><th class="p-2">Mean</th><th class="p-2">Min</th><th class="p-2">Max</th><th class="p-2">Period delta</th><th class="p-2">Trend</th></tr></thead><tbody id="analytics-statistics"></tbody></table></section>
+                    <section class="grid gap-4 md:grid-cols-2"><article class="chart-card rounded-xl border p-4"><h3 class="font-bold">Context breakdown</h3><div id="analytics-context" class="mt-3 text-sm"></div></article><article class="chart-card rounded-xl border p-4"><h3 class="font-bold">30-day consistency</h3><div id="analytics-calendar" class="mt-3 grid grid-cols-10 gap-1" role="list" aria-label="Daily logging activity"></div></article></section>
+                </div>
+            </section>
 
             <!-- Journal -->
             <div id="sec-journal" class="p-6 sm:p-8 space-y-6 hidden">
@@ -299,10 +518,17 @@
                         <label for="j-content" class="block text-xs font-semibold mb-1.5">Observations</label>
                         <textarea id="j-content" rows="3" required maxlength="5000" class="w-full px-3.5 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"></textarea>
                     </div>
+                    <div class="grid gap-3 sm:grid-cols-3">
+                        <div><label for="j-category" class="block text-xs font-semibold mb-1.5">Category</label><select id="j-category" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"><option>General</option><option>Symptom</option><option>Medication</option><option>Nutrition</option><option>Exercise</option><option>Sleep</option><option>Mood</option><option>Clinic Visit</option></select></div>
+                        <div><label for="j-mood" class="block text-xs font-semibold mb-1.5">Mood (optional)</label><select id="j-mood" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"><option value="">Not selected</option><option value="1">1 — Very low</option><option value="2">2 — Low</option><option value="3">3 — Okay</option><option value="4">4 — Good</option><option value="5">5 — Very good</option></select></div>
+                        <div id="journal-severity-wrap" class="hidden"><label for="j-severity" class="block text-xs font-semibold mb-1.5">Symptom severity</label><select id="j-severity" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"><option value="">Not specified</option><option>Mild</option><option>Moderate</option><option>Severe</option></select></div>
+                    </div>
                     <div class="flex justify-end">
                         <button type="submit" id="journal-submit-btn" class="portal-button px-5 py-2.5 font-semibold rounded-md text-xs">Add Entry</button>
                     </div>
                 </form>
+                <section id="journal-summary" class="grid gap-3 sm:grid-cols-3"><article class="portal-card rounded-lg border p-3"><p class="text-xs text-slate-500">Total entries</p><p id="journal-total" class="mt-1 font-bold">0</p></article><article class="portal-card rounded-lg border p-3"><p class="text-xs text-slate-500">Most common category</p><p id="journal-category-summary" class="mt-1 font-bold">—</p></article><article class="portal-card rounded-lg border p-3"><p class="text-xs text-slate-500">Average mood</p><p id="journal-mood-summary" class="mt-1 font-bold">—</p></article></section>
+                <div class="flex flex-wrap gap-2"><label class="sr-only" for="journal-search">Search journal</label><input id="journal-search" type="search" placeholder="Search journal entries" class="min-w-[12rem] flex-1 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"><select id="journal-category-filter" class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"><option value="">All categories</option><option>General</option><option>Symptom</option><option>Medication</option><option>Nutrition</option><option>Exercise</option><option>Sleep</option><option>Mood</option><option>Clinic Visit</option></select></div>
                 <div id="journal-entries" class="space-y-4"></div>
                 <div class="flex justify-center">
                     <button type="button" id="journal-load-older" class="hidden px-4 py-2 text-xs font-semibold text-brand dark:text-blue-400 border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800">Load older records</button>
@@ -312,9 +538,12 @@
             <!-- Profile -->
             <div id="sec-profile" class="p-6 sm:p-8 hidden">
                 <form id="profile-form" class="grid sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2"><label for="p-display-name" class="block text-xs font-semibold mb-1.5">Display Name</label><input type="text" id="p-display-name" maxlength="120" class="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800"></div>
                     <div>
                         <label for="p-height" class="block text-xs font-semibold mb-1.5">Height (cm)</label>
                         <input type="number" id="p-height" min="50" max="260" step="0.1" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+                        <div class="mt-2 grid grid-cols-2 gap-2"><input type="number" id="p-height-ft" min="1" max="8" placeholder="ft" aria-label="Height feet" class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"><input type="number" id="p-height-in" min="0" max="11" placeholder="in" aria-label="Height inches" class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></div>
+                        <p id="healthy-weight-range" class="mt-1 text-xs text-slate-500">Enter height to calculate a healthy-weight reference range.</p>
                     </div>
                     <div>
                         <label for="p-age" class="block text-xs font-semibold mb-1.5">Age</label>
@@ -363,6 +592,11 @@
                         <label for="p-emergency" class="block text-xs font-semibold mb-1.5">Emergency Contact Phone</label>
                         <input type="tel" id="p-emergency" maxlength="40" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
                     </div>
+                    <div><label for="p-emergency-name" class="block text-xs font-semibold mb-1.5">Emergency Contact Name</label><input type="text" id="p-emergency-name" maxlength="120" class="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800"></div>
+                    <div><label for="p-emergency-relation" class="block text-xs font-semibold mb-1.5">Relationship</label><input type="text" id="p-emergency-relation" maxlength="80" class="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800"></div>
+                    <fieldset class="sm:col-span-2 grid gap-3 rounded-lg border border-slate-200 p-4 dark:border-slate-700"><legend class="px-1 text-xs font-bold">Personal targets &amp; preferences</legend>
+                        <div class="grid gap-3 sm:grid-cols-2"><div><label for="p-target-weight" class="block text-xs font-semibold mb-1.5">Target Weight (kg)</label><input type="number" id="p-target-weight" min="1" max="400" step="0.1" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></div><div><label for="p-target-bp" class="block text-xs font-semibold mb-1.5">Target BP (systolic/diastolic)</label><input type="text" id="p-target-bp" placeholder="120/80" pattern="^\d{2,3}\/\d{2,3}$" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></div><div><label for="p-target-glucose" class="block text-xs font-semibold mb-1.5">Target Fasting Glucose (mg/dL)</label><input type="number" id="p-target-glucose" min="20" max="800" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></div><div><label for="p-weekly-goal" class="block text-xs font-semibold mb-1.5">Weekly Logging Goal (days)</label><input type="number" id="p-weekly-goal" min="1" max="7" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></div><div><label for="p-glucose-unit" class="block text-xs font-semibold mb-1.5">Default Glucose Unit</label><select id="p-glucose-unit" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"><option value="mg/dL">mg/dL</option><option value="mmol/L">mmol/L</option></select></div></div>
+                    </fieldset>
                     <div class="sm:col-span-2">
                         <label for="p-conditions" class="block text-xs font-semibold mb-1.5">Medical History</label>
                         <textarea id="p-conditions" rows="3" maxlength="4000" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"></textarea>
@@ -374,38 +608,45 @@
                 <section class="mt-8 border-t border-red-200 dark:border-red-900 pt-6" aria-labelledby="delete-account-heading">
                     <h3 id="delete-account-heading" class="text-sm font-bold text-red-700 dark:text-red-300">Danger zone</h3>
                     <p class="mt-1 mb-3 text-xs text-slate-600 dark:text-slate-300">Permanently delete your account and all associated vitals, journal entries, and clinical profile data.</p>
+                    <div class="mb-3 flex flex-wrap gap-2"><button type="button" onclick="downloadPersonalData()" class="rounded-md border border-slate-300 px-3 py-2 text-xs font-semibold dark:border-slate-600">Export personal data (JSON)</button><button type="button" onclick="downloadVitalsCSV()" class="rounded-md border border-slate-300 px-3 py-2 text-xs font-semibold dark:border-slate-600">Export vitals (CSV)</button></div>
                     <button type="button" id="delete-account-btn" class="px-4 py-2 rounded-md bg-red-700 hover:bg-red-800 text-white text-xs font-semibold">Delete Account &amp; All Health Data</button>
                 </section>
             </div>
         </div>
     </main>
 
-    <footer class="clinical-footer">
+    <div id="portal-modal" class="portal-overlay hidden" role="presentation">
+        <section class="portal-dialog" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title" tabindex="-1">
+            <div class="mb-4 flex items-start justify-between gap-4"><h2 id="portal-modal-title" class="text-lg font-bold"></h2><button type="button" class="rounded-md px-2 py-1 text-xl" data-modal-cancel aria-label="Close dialog">&times;</button></div>
+            <div id="portal-modal-content"></div>
+        </section>
+    </div>
+    <div id="appearance-panel" class="portal-overlay hidden" role="presentation">
+        <section class="portal-dialog" role="dialog" aria-modal="true" aria-labelledby="appearance-title" tabindex="-1">
+            <div class="mb-4 flex items-start justify-between gap-4"><div><p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">Personalize</p><h2 id="appearance-title" class="mt-1 text-lg font-bold">Appearance</h2></div><button type="button" class="rounded-md px-2 py-1 text-xl" data-appearance-close aria-label="Close appearance">&times;</button></div>
+            <fieldset><legend class="mb-2 text-sm font-semibold">Background theme</legend><div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                <button type="button" class="theme-choice" data-bg-choice="clinical-pure">Clinical Pure</button><button type="button" class="theme-choice" data-bg-choice="micro-grid">Micro Grid</button><button type="button" class="theme-choice" data-bg-choice="ocean-calm">Ocean Calm</button><button type="button" class="theme-choice" data-bg-choice="warm-horizon">Warm Horizon</button><button type="button" class="theme-choice" data-bg-choice="emerald-pulse">Emerald Pulse</button><button type="button" class="theme-choice" data-bg-choice="midnight-aurora">Midnight Aurora</button><button type="button" class="theme-choice" data-bg-choice="signature-halo">Signature Halo</button>
+            </div></fieldset>
+            <fieldset class="mt-5"><legend class="mb-2 text-sm font-semibold">Surface card style</legend><div class="flex gap-2"><button type="button" class="style-choice" data-card-style="solid">Crisp Solid</button><button type="button" class="style-choice" data-card-style="glass">Frosted Glass</button></div></fieldset>
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3"><label class="flex items-center gap-2 text-xs"><input type="checkbox" id="appearance-sync"> Sync appearance to my signed-in profile</label><button type="button" id="appearance-reset" class="text-xs font-semibold text-teal-700 underline dark:text-teal-300">Reset to Default</button></div>
+            <div class="mt-5 flex justify-end"><button type="button" class="portal-button rounded-md px-4 py-2 text-xs font-semibold" data-appearance-close>Done</button></div>
+        </section>
+    </div>
+    <div id="portal-toast" class="portal-toast hidden bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100" role="status" aria-live="polite"><span id="portal-toast-message"></span><button type="button" id="portal-toast-dismiss" aria-label="Dismiss notification">×</button></div>
+
+    <footer class="site-footer clinical-footer">
         <div class="clinical-footer-grid">
-            <section>
-                <p class="footer-summary"><strong>Sano Meditech Solutions</strong> &bull; Reg No: 9753717 &bull; NDPA 2023 Compliant &bull; &copy; 2026 Sano Meditech Solutions</p>
-            </section>
-            <nav aria-label="Footer links">
-                <h2>Explore &amp; Policies</h2>
-                <ul>
-                    <li><a href="index.html">Main Site</a></li>
-                    <li><a href="cpr.html">BLS Assessment</a></li>
-                    <li><a href="cpr-portal.html#certificateInput">Credential Verification</a></li>
-                    <li><a href="portal.html">My Profile</a></li>
-                    <li><a href="index.html#terms">Terms</a></li>
-                    <li><a href="index.html#privacy">Privacy</a></li>
-                    <li><a href="index.html#clinical-disclaimer">Clinical Disclaimer</a></li>
-                </ul>
-            </nav>
-            <section>
-                <h2>Contact</h2>
-                <ul>
-                    <li><strong>General &amp; Support:</strong> <a href="mailto:sanomeditechsolutions@gmail.com">sanomeditechsolutions@gmail.com</a></li>
-                    <li><strong>Direct / Founder &amp; Partnerships:</strong> <a href="mailto:anu@sanomeditechsolutions.com.ng">anu@sanomeditechsolutions.com.ng</a></li>
-                    <li><a href="tel:+2349157713591">+234 915 771 3591</a></li>
-                    <li><a href="https://x.com/AnuMeditech" target="_blank" rel="noopener noreferrer">X: @AnuMeditech</a></li>
-                </ul>
-            </section>
+            <section><p class="footer-summary"><strong>Sano Meditech Solutions</strong><br>Reg No: 9753717 &bull; NDPA 2023 Compliant<br>&copy; 2026 Sano Meditech Solutions</p></section>
+            <nav aria-label="Footer links"><h2>Explore &amp; Policies</h2><ul>
+                <li><a href="index.html">Main Site</a></li><li><a href="cpr.html">BLS Assessment</a></li><li><a href="cpr-portal.html#certificateInput">Credential Verification</a></li><li><a href="portal.html">My Profile</a></li><li><a href="index.html#terms">Terms</a></li><li><a href="index.html#privacy">Privacy</a></li><li><a href="index.html#clinical-disclaimer">Clinical Disclaimer</a></li>
+            </ul></nav>
+            <section><h2>Contact</h2><ul class="footer-contact-list">
+                <li class="footer-contact-item"><svg class="contact-icon contact-icon-mail" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><strong>General &amp; Support:</strong> <a href="mailto:sanomeditechsolutions@gmail.com">sanomeditechsolutions@gmail.com</a></span></li>
+                <li class="footer-contact-item"><svg class="contact-icon contact-icon-mail" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><strong>Direct / Partnerships:</strong> <a href="mailto:notify@sanomeditechsolutions.com.ng">notify@sanomeditechsolutions.com.ng</a></span></li>
+                <li class="footer-contact-item"><svg class="contact-icon contact-icon-phone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+2349157713591">+234 915 771 3591</a></li>
+                <li class="footer-contact-item"><svg class="contact-icon contact-icon-whatsapp" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg><a href="https://wa.me/2349157713591" target="_blank" rel="noopener noreferrer">WhatsApp: +234 915 771 3591</a></li>
+                <li class="footer-contact-item"><svg class="contact-icon contact-icon-social" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><a href="https://x.com/AnuMeditech" target="_blank" rel="noopener noreferrer">@AnuMeditech</a></li>
+            </ul></section>
         </div>
     </footer>
 
@@ -431,6 +672,22 @@
         let hasMoreVitals = false;
         let hasMoreJournal = false;
         let pendingGuestData = null;
+        let bannerTimer = null;
+        let activeModalResolver = null;
+        let modalPreviousFocus = null;
+        let activeModalElement = null;
+        let analyticsRange = 'all';
+        let analyticsMetric = 'weight';
+        let editingVitalsId = null;
+        const appearanceNames = {
+            'clinical-pure': 'Clinical Pure',
+            'micro-grid': 'Micro Grid',
+            'ocean-calm': 'Ocean Calm',
+            'warm-horizon': 'Warm Horizon',
+            'emerald-pulse': 'Emerald Pulse',
+            'midnight-aurora': 'Midnight Aurora',
+            'signature-halo': 'Signature Halo'
+        };
 
         auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(err => {
             showAuthFeedback("Could not configure sign-in persistence: " + err.message);
@@ -442,13 +699,171 @@
 
         function showBanner(msg, isError = false) {
             const b = document.getElementById('dash-banner');
-            b.textContent = msg;
+            document.getElementById('dash-banner-message').textContent = msg;
             b.className = isError
-                ? "px-6 py-2.5 text-xs font-semibold text-center border-b bg-red-50 text-red-700 border-red-200"
-                : "px-6 py-2.5 text-xs font-semibold text-center border-b bg-green-50 text-green-700 border-green-200";
+                ? "flex items-center justify-center gap-3 px-6 py-2.5 text-xs font-semibold text-center border-b bg-red-50 text-red-700 border-red-200 dark:bg-red-950 dark:text-red-100 dark:border-red-800"
+                : "flex items-center justify-center gap-3 px-6 py-2.5 text-xs font-semibold text-center border-b bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-100 dark:border-emerald-800";
             b.classList.remove('hidden');
-            setTimeout(() => b.classList.add('hidden'), 3500);
+            clearTimeout(bannerTimer);
+            bannerTimer = setTimeout(() => b.classList.add('hidden'), 5000);
         }
+
+        function closePortalModal(value = null) {
+            if (!activeModalElement) return;
+            activeModalElement.classList.add('hidden');
+            activeModalElement.removeAttribute('data-open');
+            const resolve = activeModalResolver;
+            activeModalResolver = null;
+            activeModalElement = null;
+            if (modalPreviousFocus && modalPreviousFocus.isConnected) modalPreviousFocus.focus();
+            modalPreviousFocus = null;
+            if (resolve) resolve(value);
+        }
+
+        function showPortalModal({ title, body, confirmText = 'Continue', cancelText = 'Cancel', input = false, danger = false }) {
+            if (activeModalResolver) closePortalModal(null);
+            const overlay = document.getElementById('portal-modal');
+            document.getElementById('portal-modal-title').textContent = title;
+            const content = document.getElementById('portal-modal-content');
+            const confirmClass = danger
+                ? 'rounded-md bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800'
+                : 'portal-button rounded-md px-4 py-2 text-sm font-semibold';
+            content.innerHTML = `${input ? `<form id="portal-modal-form" class="space-y-4">${body}<div class="flex justify-end gap-2"><button type="button" class="rounded-md border border-slate-300 px-4 py-2 text-sm dark:border-slate-600" data-modal-cancel>${escapeHTML(cancelText)}</button><button type="submit" class="${confirmClass}">${escapeHTML(confirmText)}</button></div></form>` : `<div>${body}<div class="mt-5 flex justify-end gap-2"><button type="button" class="rounded-md border border-slate-300 px-4 py-2 text-sm dark:border-slate-600" data-modal-cancel>${escapeHTML(cancelText)}</button><button type="button" class="${confirmClass}" data-modal-confirm>${escapeHTML(confirmText)}</button></div></div>`}`;
+            modalPreviousFocus = document.activeElement;
+            activeModalElement = overlay;
+            overlay.classList.remove('hidden');
+            overlay.dataset.open = 'true';
+            const dialog = overlay.querySelector('[role="dialog"]');
+            dialog.focus();
+            const focusTarget = content.querySelector('input, select, textarea, button');
+            if (focusTarget) focusTarget.focus();
+            return new Promise(resolve => { activeModalResolver = resolve; });
+        }
+
+        document.getElementById('portal-modal').addEventListener('click', event => {
+            if (event.target.closest('[data-modal-cancel]')) {
+                closePortalModal(null);
+            } else if (event.target.closest('[data-modal-confirm]')) {
+                closePortalModal(true);
+            }
+            const shareAction = event.target.closest('[data-share-action]');
+            if (shareAction) {
+                const form = document.getElementById('portal-modal-form');
+                const options = Object.fromEntries(new FormData(form).entries());
+                const message = buildShareSummary(options);
+                if (shareAction.dataset.shareAction === 'whatsapp') {
+                    const popup = window.open(`https://wa.me/2349157713591?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+                    if (!popup) showBanner('Allow popups to open WhatsApp, or choose Copy to Clipboard.', true);
+                } else if (!navigator.clipboard || !navigator.clipboard.writeText) {
+                    showBanner('Clipboard access is unavailable in this browser context.', true);
+                } else {
+                    navigator.clipboard.writeText(message).then(
+                        () => showBanner('Summary copied to clipboard.'),
+                        error => showBanner('Could not copy the summary: ' + error.message, true)
+                    );
+                }
+                closePortalModal({ shared: shareAction.dataset.shareAction });
+            }
+        });
+        document.getElementById('portal-modal').addEventListener('submit', event => {
+            if (event.target.id !== 'portal-modal-form') return;
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            closePortalModal(Object.fromEntries(formData.entries()));
+        });
+        document.getElementById('portal-modal').addEventListener('click', event => {
+            if (event.target.id === 'portal-modal') closePortalModal(null);
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && activeModalElement) {
+                event.preventDefault();
+                closePortalModal(null);
+                return;
+            }
+            if (event.key !== 'Tab' || !activeModalElement) return;
+            const dialog = activeModalElement.querySelector('[role="dialog"]');
+            const focusable = [...dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+            if (!focusable.length) { event.preventDefault(); dialog.focus(); return; }
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        });
+
+        function applyAppearance(background, cardStyle, persist = true) {
+            const themes = Object.keys(appearanceNames);
+            const safeBackground = themes.includes(background) ? background : 'clinical-pure';
+            const safeStyle = cardStyle === 'glass' ? 'glass' : 'solid';
+            document.documentElement.dataset.portalBg = safeBackground;
+            document.documentElement.dataset.portalCardStyle = safeStyle;
+            document.querySelectorAll('[data-bg-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.bgChoice === safeBackground)));
+            document.querySelectorAll('[data-card-style]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.cardStyle === safeStyle)));
+            if (persist) {
+                localStorage.setItem('portal-bg-theme', safeBackground);
+                localStorage.setItem('portal-card-style', safeStyle);
+                syncAppearanceIfEnabled().catch(error => showBanner('Could not sync appearance preferences: ' + error.message, true));
+            }
+        }
+
+        async function syncAppearanceIfEnabled() {
+            if (!document.getElementById('appearance-sync').checked || !currentUser || currentUser.isAnonymous) return;
+            await db.collection('users').doc(currentUser.uid).collection('profile').doc('main').set({
+                appearanceBackground: document.documentElement.dataset.portalBg,
+                appearanceCardStyle: document.documentElement.dataset.portalCardStyle,
+                appearanceSync: true
+            }, { merge: true });
+        }
+
+        function openAppearance() {
+            const overlay = document.getElementById('appearance-panel');
+            modalPreviousFocus = document.activeElement;
+            activeModalElement = overlay;
+            overlay.classList.remove('hidden');
+            overlay.dataset.open = 'true';
+            overlay.querySelector('[role="dialog"]').focus();
+            const sync = Boolean(currentProfile.appearanceSync && currentUser && !currentUser.isAnonymous);
+            document.getElementById('appearance-sync').checked = sync;
+            applyAppearance(document.documentElement.dataset.portalBg, document.documentElement.dataset.portalCardStyle, false);
+        }
+
+        document.querySelectorAll('.appearance-open').forEach(button => button.addEventListener('click', openAppearance));
+        document.getElementById('appearance-panel').addEventListener('click', event => {
+            const overlay = event.currentTarget;
+            if (event.target.id === 'appearance-panel' || event.target.closest('[data-appearance-close]')) {
+                overlay.classList.add('hidden');
+                overlay.removeAttribute('data-open');
+                activeModalElement = null;
+                if (modalPreviousFocus && modalPreviousFocus.isConnected) modalPreviousFocus.focus();
+                modalPreviousFocus = null;
+                return;
+            }
+            const backgroundChoice = event.target.closest('[data-bg-choice]');
+            const styleChoice = event.target.closest('[data-card-style]');
+            if (backgroundChoice) applyAppearance(backgroundChoice.dataset.bgChoice, document.documentElement.dataset.portalCardStyle);
+            if (styleChoice) applyAppearance(document.documentElement.dataset.portalBg, styleChoice.dataset.cardStyle);
+        });
+        document.getElementById('appearance-reset').addEventListener('click', () => applyAppearance('clinical-pure', 'solid'));
+        document.getElementById('appearance-sync').addEventListener('change', async event => {
+            if (!currentUser || currentUser.isAnonymous) {
+                event.target.checked = false;
+                showBanner('Sign in to sync appearance preferences.', true);
+                return;
+            }
+            try {
+                await db.collection('users').doc(currentUser.uid).collection('profile').doc('main').set({
+                    appearanceBackground: document.documentElement.dataset.portalBg,
+                    appearanceCardStyle: document.documentElement.dataset.portalCardStyle,
+                    appearanceSync: event.target.checked
+                }, { merge: true });
+                currentProfile.appearanceSync = event.target.checked;
+                showBanner(event.target.checked ? 'Appearance preferences synced to your profile.' : 'Appearance sync turned off.');
+            } catch (error) { showBanner('Could not update appearance sync: ' + error.message, true); }
+        });
+        document.getElementById('portal-toast-dismiss').addEventListener('click', () => document.getElementById('portal-toast').classList.add('hidden'));
+        document.getElementById('dash-banner-dismiss').addEventListener('click', () => {
+            clearTimeout(bannerTimer);
+            document.getElementById('dash-banner').classList.add('hidden');
+        });
 
         const portalMobileMenu = document.getElementById('portal-mobile-menu');
         const portalMobileMenuToggle = document.querySelector('.clinical-mobile-toggle');
@@ -467,6 +882,7 @@
                 const isDark = document.documentElement.classList.toggle('dark');
                 localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
                 renderTrendChart();
+                renderAnalytics();
             });
         });
 
@@ -488,11 +904,13 @@
                     updateVitalsSummary();
                 }
                 currentUser = user;
+                document.body.classList.remove('portal-auth-loading');
                 authBox.classList.add('hidden');
                 dashBox.classList.remove('hidden');
                 refreshGuestWarning(user);
                 document.getElementById('user-display-name').textContent = user.displayName || (user.isAnonymous ? "Guest Session" : "Client");
                 document.getElementById('user-display-email').textContent = user.email || "Temporary guest session";
+                switchDashTab('overview');
                 Promise.all([loadVitals(), loadJournal(), loadProfile()]).catch(err => {
                     showBanner("Could not load client data: " + err.message, true);
                 });
@@ -513,18 +931,33 @@
                     currentProfile = {};
                 }
                 refreshGuestWarning(null);
+                document.body.classList.remove('portal-auth-loading');
                 authBox.classList.remove('hidden');
                 dashBox.classList.add('hidden');
             }
+        }, error => {
+            document.body.classList.remove('portal-auth-loading');
+            document.getElementById('portal-loading').classList.add('hidden');
+            showAuthFeedback('Could not initialize secure sign-in: ' + error.message);
         });
 
         function switchAuthTab(type) {
             document.getElementById('auth-feedback').classList.add('hidden');
             document.getElementById('login-form').classList.toggle('hidden', type !== 'login');
             document.getElementById('signup-form').classList.toggle('hidden', type !== 'signup');
-            document.getElementById('tab-login').className = type === 'login' ? "flex-1 py-2.5 font-semibold text-brand border-b-2 border-brand" : "flex-1 py-2.5 font-semibold text-slate-400";
-            document.getElementById('tab-signup').className = type === 'signup' ? "flex-1 py-2.5 font-semibold text-brand border-b-2 border-brand" : "flex-1 py-2.5 font-semibold text-slate-400";
+            ['login', 'signup'].forEach(tab => {
+                const button = document.getElementById('tab-' + tab);
+                const selected = tab === type;
+                button.setAttribute('aria-selected', String(selected));
+                button.classList.toggle('text-brand', selected);
+                button.classList.toggle('border-b-2', selected);
+                button.classList.toggle('border-brand', selected);
+                button.classList.toggle('text-slate-400', !selected);
+            });
         }
+
+        document.getElementById('tab-login').addEventListener('click', () => switchAuthTab('login'));
+        document.getElementById('tab-signup').addEventListener('click', () => switchAuthTab('signup'));
 
         function showAuthFeedback(msg, ok = false) {
             const el = document.getElementById('auth-feedback');
@@ -705,11 +1138,26 @@
         function logoutUser() { auth.signOut(); }
 
         function switchDashTab(tab) {
-            ['vitals', 'journal', 'profile'].forEach(t => {
-                document.getElementById('sec-' + t).classList.toggle('hidden', t !== tab);
-                document.getElementById('dtab-' + t).className = t === tab ? "px-6 py-3.5 font-semibold text-brand border-b-2 border-brand" : "px-6 py-3.5 font-semibold text-slate-500 hover:text-slate-800";
+            ['overview', 'vitals', 'analytics', 'journal', 'profile'].forEach(t => {
+                const selected = t === tab;
+                document.getElementById('sec-' + t).classList.toggle('hidden', !selected);
+                const button = document.getElementById('dtab-' + t);
+                button.setAttribute('aria-selected', String(selected));
+                button.classList.toggle('text-brand', selected);
+                button.classList.toggle('border-b-2', selected);
+                button.classList.toggle('border-brand', selected);
+                button.classList.toggle('text-slate-500', !selected);
             });
         }
+        document.getElementById('dashboard-tabs').addEventListener('click', event => {
+            const tab = event.target.closest('[data-tab]');
+            if (tab) switchDashTab(tab.dataset.tab);
+        });
+        document.getElementById('dashboard-container').addEventListener('click', event => {
+            const action = event.target.closest('[data-action]')?.dataset.action;
+            if (action === 'quick-vitals' || action === 'quick-vitals-tab') switchDashTab('vitals');
+            if (action === 'quick-journal' || action === 'quick-journal-tab') switchDashTab('journal');
+        });
 
         function escapeAttribute(value) {
             return escapeHTML(value).replace(/'/g, '&#39;');
@@ -724,15 +1172,17 @@
             if (!match) return { label: 'No reading', className: 'risk-normal' };
             const systolic = Number(match[1]);
             const diastolic = Number(match[2]);
-            if (systolic >= 180 || diastolic >= 120) return { label: 'Crisis / Urgent', className: 'risk-crisis' };
+            if (systolic >= 180 || diastolic >= 120) return { label: 'Hypertensive Crisis', className: 'risk-crisis' };
+            if (systolic < 90 || diastolic < 60) return { label: 'Low / Hypotension — seek care if symptomatic', className: 'risk-low' };
             if (systolic >= 140 || diastolic >= 90) return { label: 'Stage 2', className: 'risk-stage2' };
             if (systolic >= 130 || diastolic >= 80) return { label: 'Stage 1', className: 'risk-stage1' };
             if (systolic >= 120 && diastolic < 80) return { label: 'Elevated', className: 'risk-elevated' };
-            if (systolic < 90 || diastolic < 60) return { label: 'Low / Hypotension', className: 'risk-crisis' };
+            if (systolic - diastolic >= 60) return { label: 'Wide pulse pressure', className: 'risk-elevated' };
             return { label: 'Normal', className: 'risk-normal' };
         }
 
         function glucoseRisk(value, type) {
+            if (value === null || value === undefined || String(value).trim() === '') return { label: 'No reading', className: 'risk-normal' };
             const glucose = Number(value);
             if (!Number.isFinite(glucose)) return { label: 'No reading', className: 'risk-normal' };
             if (glucose < 70) return { label: 'Urgent: low', className: 'risk-crisis' };
@@ -751,9 +1201,20 @@
             if (value === null || value === undefined || String(value).trim() === '') return null;
             const heartRate = Number(value);
             if (!Number.isFinite(heartRate)) return null;
-            if (heartRate < 60) return { label: 'Bradycardia', className: 'risk-elevated' };
-            if (heartRate > 100) return { label: 'Tachycardia', className: 'risk-stage1' };
+            if (heartRate < 45) return { label: 'Severe bradycardia — urgent evaluation', className: 'risk-crisis' };
+            if (heartRate > 130) return { label: 'Severe tachycardia — urgent evaluation', className: 'risk-crisis' };
+            if (heartRate < 60) return { label: 'Mild bradycardia', className: 'risk-elevated' };
+            if (heartRate > 100) return { label: 'Mild tachycardia', className: 'risk-stage1' };
             return { label: 'Normal', className: 'risk-normal' };
+        }
+
+        function oxygenRisk(value) {
+            if (value === null || value === undefined || String(value).trim() === '') return null;
+            const oxygen = Number(value);
+            if (!Number.isFinite(oxygen)) return null;
+            if (oxygen < 90) return { label: 'Low SpO₂ — urgent evaluation', className: 'risk-crisis' };
+            if (oxygen < 95) return { label: 'Below usual range', className: 'risk-elevated' };
+            return { label: 'Within expected range', className: 'risk-normal' };
         }
 
         function validWeight(value) {
@@ -770,14 +1231,44 @@
         }
 
         function timestampDate(timestamp) {
-            if (!timestamp) return null;
-            const date = typeof timestamp.toDate === 'function' ? timestamp.toDate() : new Date(timestamp);
+            if (timestamp === null || timestamp === undefined || timestamp === '') return null;
+            const date = timestamp instanceof Date
+                ? timestamp
+                : typeof timestamp.toDate === 'function'
+                    ? timestamp.toDate()
+                    : new Date(timestamp);
             return Number.isNaN(date.getTime()) ? null : date;
         }
 
         function displayDate(timestamp) {
             const date = timestampDate(timestamp);
             return date ? date.toLocaleString() : 'Just now';
+        }
+
+        function shortDate(timestamp) {
+            const date = timestampDate(timestamp);
+            return date ? date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'Date unavailable';
+        }
+
+        function sortedVitalsNewest(entries = currentVitals) {
+            return [...entries].sort((a, b) => (timestampDate(b.timestamp)?.getTime() || 0) - (timestampDate(a.timestamp)?.getTime() || 0));
+        }
+
+        function usableNumber(value) {
+            if (value === null || value === undefined || String(value).trim() === '') return null;
+            const number = Number(value);
+            return Number.isFinite(number) ? number : null;
+        }
+
+        function glucoseInMgDl(value, unit) {
+            const number = usableNumber(value);
+            return number === null ? null : unit === 'mmol/L' ? number * 18.0182 : number;
+        }
+
+        function glucoseForDisplay(value, unit) {
+            const mgDl = usableNumber(value);
+            if (mgDl === null) return null;
+            return unit === 'mmol/L' ? Number((mgDl / 18.0182).toFixed(1)) : mgDl;
         }
 
         function renderTrendChart() {
@@ -869,57 +1360,401 @@
             chart.innerHTML = `<svg role="img" aria-label="Weight and blood pressure trend chart with separate scales" viewBox="0 0 ${width} ${height}" class="w-full min-w-[640px]" xmlns="http://www.w3.org/2000/svg"><line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${height - pad.bottom}" stroke="${chartColors.grid}"/><line x1="${pad.left}" y1="${height - pad.bottom}" x2="${width - pad.right}" y2="${height - pad.bottom}" stroke="${chartColors.grid}"/>${axisLabels}${paths}${labels}</svg>`;
         }
 
+        function pulsePressureAndMap(bp) {
+            const values = String(bp || '').match(/^(\d{2,3})\/(\d{2,3})$/);
+            if (!values) return null;
+            const systolic = Number(values[1]);
+            const diastolic = Number(values[2]);
+            return { pulsePressure: systolic - diastolic, map: Math.round((systolic + 2 * diastolic) / 3) };
+        }
+
+        function latestMetric(key, validator) {
+            return sortedVitalsNewest().filter(entry => validator(entry[key], entry)).slice(0, 2);
+        }
+
+        function deltaText(current, previous, unit, decimals = 1) {
+            if (current === null || !previous) return 'No previous reading for comparison';
+            const prior = usableNumber(previous.value);
+            if (prior === null) return 'No previous reading for comparison';
+            const delta = current - prior;
+            return `Change: ${delta > 0 ? '+' : ''}${delta.toFixed(decimals)} ${unit} vs previous`;
+        }
+
+        function renderOverview() {
+            const sorted = sortedVitalsNewest();
+            const displayName = currentProfile.displayName || currentProfile.fullName || currentUser?.displayName || 'Client';
+            const firstName = displayName.trim().split(/\s+/)[0] || 'there';
+            const hour = new Date().getHours();
+            document.getElementById('overview-greeting').textContent = `${hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'}, ${firstName}`;
+            document.getElementById('overview-name').textContent = displayName;
+            document.getElementById('overview-avatar').textContent = displayName.split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join('').toUpperCase();
+            document.getElementById('overview-track').textContent = currentProfile.programTrack || 'General';
+            document.getElementById('overview-session').textContent = currentUser && !currentUser.isAnonymous ? 'Synced' : 'Guest Session';
+            document.getElementById('overview-count').textContent = String(sorted.length);
+            document.getElementById('vitals-count').textContent = String(sorted.length);
+            document.getElementById('journal-count').textContent = String(currentJournal.length);
+
+            const bpRows = latestMetric('bp', value => /^\d{2,3}\/\d{2,3}$/.test(String(value || '')));
+            const hrRows = latestMetric('hr', value => usableNumber(value) !== null);
+            const weightRows = latestMetric('weight', value => validWeight(value) !== null);
+            const glucoseRows = latestMetric('bg', value => usableNumber(value) !== null && value !== 'N/A');
+            const height = usableNumber(currentProfile.heightCm);
+            const unit = currentProfile.glucoseUnit === 'mmol/L' ? 'mmol/L' : 'mg/dL';
+            const currentBp = bpRows[0];
+            const bpMeta = currentBp ? pulsePressureAndMap(currentBp.bp) : null;
+            document.getElementById('ov-bp-value').textContent = currentBp ? `${currentBp.bp} mmHg` : '—';
+            document.getElementById('ov-bp-risk').innerHTML = currentBp ? badge(bloodPressureRisk(currentBp.bp)) : '';
+            document.getElementById('ov-bp-meta').textContent = currentBp && bpMeta ? `Pulse pressure ${bpMeta.pulsePressure} • MAP ${bpMeta.map} mmHg${bpMeta.pulsePressure >= 60 ? ' • wide pulse pressure' : ''} • ${shortDate(currentBp.timestamp)}` : '';
+            const oldBp = currentBp && bpRows[1] ? pulsePressureAndMap(bpRows[1].bp) : null;
+            document.getElementById('ov-bp-delta').textContent = currentBp && oldBp ? `Systolic change ${Number(currentBp.bp.split('/')[0]) - Number(bpRows[1].bp.split('/')[0]) > 0 ? '+' : ''}${Number(currentBp.bp.split('/')[0]) - Number(bpRows[1].bp.split('/')[0])} mmHg vs previous` : 'No previous reading for comparison';
+
+            const currentHr = hrRows[0];
+            document.getElementById('ov-hr-value').textContent = currentHr ? `${usableNumber(currentHr.hr)} bpm` : '—';
+            document.getElementById('ov-hr-risk').innerHTML = currentHr ? badge(heartRateRisk(currentHr.hr)) : '';
+            document.getElementById('ov-hr-meta').textContent = currentHr ? shortDate(currentHr.timestamp) : '';
+            document.getElementById('ov-hr-delta').textContent = deltaText(currentHr ? usableNumber(currentHr.hr) : null, hrRows[1] ? { value: hrRows[1].hr } : null, 'bpm', 0);
+
+            const currentWeight = weightRows[0];
+            const currentWeightValue = currentWeight ? validWeight(currentWeight.weight) : null;
+            const bmi = currentWeightValue && height ? currentWeightValue / Math.pow(height / 100, 2) : null;
+            document.getElementById('ov-weight-value').textContent = currentWeight ? `${currentWeightValue} kg${bmi ? ` • BMI ${bmi.toFixed(1)}` : ''}` : '—';
+            document.getElementById('ov-weight-risk').innerHTML = bmi ? badge({ label: bmiCategory(bmi), className: bmi < 18.5 || bmi >= 30 ? 'risk-elevated' : 'risk-normal' }) : '';
+            document.getElementById('ov-weight-meta').textContent = currentWeight ? `${shortDate(currentWeight.timestamp)}${height ? ` • Healthy range ${((18.5 * (height / 100) ** 2)).toFixed(1)}–${((24.9 * (height / 100) ** 2)).toFixed(1)} kg` : ''}` : '';
+            document.getElementById('ov-weight-delta').textContent = deltaText(currentWeightValue, weightRows[1] ? { value: weightRows[1].weight } : null, 'kg');
+
+            const currentGlucose = glucoseRows[0];
+            const glucoseValue = currentGlucose ? glucoseForDisplay(currentGlucose.bg, unit) : null;
+            document.getElementById('ov-glucose-value').textContent = currentGlucose && glucoseValue !== null ? `${glucoseValue} ${unit} • ${currentGlucose.bgType === 'fasting' ? 'Fasting' : 'Random'}` : '—';
+            document.getElementById('ov-glucose-risk').innerHTML = currentGlucose ? badge(glucoseRisk(currentGlucose.bg, currentGlucose.bgType)) : '';
+            document.getElementById('ov-glucose-meta').textContent = currentGlucose ? shortDate(currentGlucose.timestamp) : '';
+            const priorGlucose = glucoseRows[1] ? glucoseForDisplay(glucoseRows[1].bg, unit) : null;
+            document.getElementById('ov-glucose-delta').textContent = currentGlucose ? deltaText(glucoseValue, priorGlucose === null ? null : { value: priorGlucose }, unit, 1) : 'No reading';
+
+            const weightsOldest = [...weightRows, ...sorted.filter(entry => validWeight(entry.weight) !== null && !weightRows.includes(entry))].sort((a, b) => (timestampDate(a.timestamp)?.getTime() || 0) - (timestampDate(b.timestamp)?.getTime() || 0));
+            const baseline = weightsOldest[0] ? validWeight(weightsOldest[0].weight) : null;
+            const change = currentWeightValue !== null && baseline !== null ? currentWeightValue - baseline : null;
+            document.getElementById('ov-weight-change').textContent = change === null ? '—' : `${change > 0 ? '+' : ''}${change.toFixed(1)} kg`;
+            document.getElementById('ov-weight-baseline').textContent = weightsOldest.length ? `From ${baseline} kg on ${shortDate(weightsOldest[0].timestamp)}` : 'Log weight to track change from baseline.';
+
+            const now = new Date();
+            const cutoff = now.getTime() - 30 * 86400000;
+            const recentDates = new Set(sorted.map(entry => timestampDate(entry.timestamp)).filter(date => date && date.getTime() >= cutoff).map(date => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`));
+            let streak = 0;
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const newestDate = sorted[0] && timestampDate(sorted[0].timestamp);
+            if (newestDate && today.getTime() - new Date(newestDate.getFullYear(), newestDate.getMonth(), newestDate.getDate()).getTime() <= 86400000) {
+                for (let day = new Date(today); recentDates.has(`${day.getFullYear()}-${day.getMonth()}-${day.getDate()}`); day.setDate(day.getDate() - 1)) streak++;
+            }
+            document.getElementById('ov-streak-value').textContent = `${streak} ${streak === 1 ? 'day' : 'days'}`;
+            document.getElementById('ov-streak-meta').textContent = `${recentDates.size} entries on logged days in 30 days`;
+
+            const completion = [
+                ['Height', Boolean(currentProfile.heightCm), 'p-height'],
+                ['Blood Group', Boolean(currentProfile.bloodGroup && currentProfile.bloodGroup !== 'Unknown'), 'p-blood'],
+                ['Genotype', Boolean(currentProfile.genotype && currentProfile.genotype !== 'Unknown'), 'p-genotype'],
+                ['Allergies', Boolean(currentProfile.allergies), 'p-allergies'],
+                ['Emergency Contact', Boolean(currentProfile.emergencyPhone), 'p-emergency'],
+                ['Target Goals', Boolean(currentProfile.targetWeightKg || currentProfile.targetBp || currentProfile.targetFastingGlucose || currentProfile.weeklyLoggingGoal), 'p-target-weight']
+            ];
+            const percent = Math.round(completion.filter(item => item[1]).length / completion.length * 100);
+            document.getElementById('completion-value').textContent = `${percent}%`;
+            document.getElementById('completion-bar').style.width = `${percent}%`;
+            document.getElementById('completion-chips').innerHTML = completion.filter(item => !item[1]).map(item => `<button type="button" class="rounded-full border border-slate-300 px-2.5 py-1 text-[11px] dark:border-slate-600" data-profile-field="${escapeAttribute(item[2])}">Add ${escapeHTML(item[0])}</button>`).join('') || '<span class="text-xs text-emerald-700 dark:text-emerald-300">Essential profile details are complete.</span>';
+            document.getElementById('screening-insight-copy').textContent = sorted.length
+                ? `You have ${sorted.length} saved vitals record${sorted.length === 1 ? '' : 's'}; the latest was ${newestDate ? shortDate(newestDate) : 'recently'}. Trends and ranges are screening guidance only.`
+                : 'Add readings to see personalized educational cues. Screening guidance only — not a diagnosis.';
+
+            const targetWeight = usableNumber(currentProfile.targetWeightKg);
+            const targetBp = String(currentProfile.targetBp || '');
+            const weeklyGoal = usableNumber(currentProfile.weeklyLoggingGoal);
+            document.getElementById('goal-weight-copy').textContent = targetWeight === null ? 'Set a target in Clinical Profile.' : `Target ${targetWeight} kg • current ${currentWeightValue === null ? 'not logged' : `${currentWeightValue} kg`}`;
+            if (targetWeight !== null && baseline !== null && currentWeightValue !== null && baseline !== targetWeight) {
+                const progress = Math.max(0, Math.min(100, (baseline - currentWeightValue) / (baseline - targetWeight) * 100));
+                document.getElementById('goal-weight-bar').style.width = `${progress}%`;
+            } else document.getElementById('goal-weight-bar').style.width = targetWeight !== null && currentWeightValue === targetWeight ? '100%' : '0%';
+            const latestBpRisk = currentBp ? bloodPressureRisk(currentBp.bp) : null;
+            document.getElementById('goal-bp-copy').textContent = targetBp ? `Target ${targetBp} mmHg • ${currentBp ? latestBpRisk.label : 'No recent reading'}` : 'Set a target in Clinical Profile.';
+            const weekCutoff = now.getTime() - 7 * 86400000;
+            const weekLogs = new Set(sorted.map(entry => timestampDate(entry.timestamp)).filter(date => date && date.getTime() >= weekCutoff).map(date => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`)).size;
+            document.getElementById('goal-logging-copy').textContent = weeklyGoal ? `${weekLogs} of ${weeklyGoal} target days logged this week` : 'Set a weekly goal in Clinical Profile.';
+            document.getElementById('goal-logging-bar').style.width = weeklyGoal ? `${Math.min(100, weekLogs / weeklyGoal * 100)}%` : '0%';
+            document.getElementById('recent-vitals').innerHTML = sorted.slice(0, 3).map(entry => `<p class="rounded-lg bg-slate-50 p-2 text-xs dark:bg-slate-800">${escapeHTML(shortDate(entry.timestamp))} · ${escapeHTML(entry.bp || 'BP not recorded')} mmHg · ${validWeight(entry.weight) === null ? 'Weight not recorded' : `${validWeight(entry.weight)} kg`}</p>`).join('') || '<p class="text-sm text-slate-500">No readings yet. Start with a vitals log.</p>';
+            document.getElementById('recent-journal').innerHTML = currentJournal.slice(0, 2).map(entry => `<p class="rounded-lg bg-slate-50 p-2 text-xs dark:bg-slate-800"><strong>${escapeHTML(entry.category || 'General')}</strong> · ${escapeHTML(entry.title)} <span class="text-slate-500">${escapeHTML(shortDate(entry.timestamp))}</span></p>`).join('') || '<p class="text-sm text-slate-500">No journal entries yet.</p>';
+            document.getElementById('print-profile-copy').textContent = [
+                `Name: ${displayName}`,
+                `Age: ${currentProfile.age || 'Not provided'}`,
+                `Sex: ${currentProfile.biologicalSex || 'Not provided'}`,
+                `Blood group: ${currentProfile.bloodGroup || 'Not provided'}`,
+                `Genotype: ${currentProfile.genotype || 'Not provided'}`,
+                `Allergies: ${currentProfile.allergies || 'Not provided'}`,
+                `Medications: ${currentProfile.medications || 'Not provided'}`,
+                `Medical history: ${currentProfile.conditions || 'Not provided'}`,
+                `Emergency contact: ${currentProfile.emergencyName || 'Not provided'} ${currentProfile.emergencyPhone || ''}`
+            ].join(' • ');
+            document.getElementById('print-report-meta').textContent = `${displayName} • Generated ${new Date().toLocaleString()}`;
+        }
+
         function updateVitalsSummary() {
-            const latest = currentVitals[0];
-            const height = Number(currentProfile.heightCm);
-            const weightEntries = currentVitals.filter(item => validWeight(item.weight) !== null);
-            const latestWeight = weightEntries.length ? validWeight(weightEntries[0].weight) : null;
-            const baseline = weightEntries.length ? validWeight(weightEntries[weightEntries.length - 1].weight) : null;
-            document.getElementById('kpi-bp').textContent = latest && latest.bp ? `${latest.bp} mmHg` : '—';
-            document.getElementById('kpi-bp-risk').innerHTML = latest && latest.bp ? badge(bloodPressureRisk(latest.bp)) : '';
+            const bpRows = latestMetric('bp', value => /^\d{2,3}\/\d{2,3}$/.test(String(value || '')));
+            const hrRows = latestMetric('hr', value => usableNumber(value) !== null);
+            const weightRows = latestMetric('weight', value => validWeight(value) !== null);
+            const glucoseRows = latestMetric('bg', value => usableNumber(value) !== null && value !== 'N/A');
+            const height = usableNumber(currentProfile.heightCm);
+            const latestBp = bpRows[0];
+            document.getElementById('kpi-bp').textContent = latestBp ? `${latestBp.bp} mmHg` : '—';
+            document.getElementById('kpi-bp-risk').innerHTML = latestBp ? badge(bloodPressureRisk(latestBp.bp)) : '';
+            const latestWeight = weightRows[0] ? validWeight(weightRows[0].weight) : null;
             document.getElementById('kpi-weight').textContent = latestWeight === null ? '—' : `${latestWeight} kg`;
             const bmi = latestWeight !== null && height > 0 ? latestWeight / Math.pow(height / 100, 2) : null;
-            document.getElementById('kpi-bmi').textContent = bmi !== null
-                ? `Auto-BMI: ${bmi.toFixed(1)} (${bmiCategory(bmi)})`
-                : 'Set height in Clinical Profile for BMI';
-            const bg = latest && latest.bg !== undefined && latest.bg !== 'N/A' ? Number(latest.bg) : NaN;
-            const glucoseType = latest && latest.bgType === 'fasting' ? 'fasting' : 'random';
-            document.getElementById('kpi-glucose').textContent = Number.isFinite(bg)
-                ? `${bg} mg/dL (${glucoseType === 'fasting' ? 'Fasting' : 'Random/Post-Meal'})`
-                : '—';
-            document.getElementById('kpi-glucose-risk').innerHTML = Number.isFinite(bg) ? badge(glucoseRisk(bg, glucoseType)) : '';
-            const weightChange = latestWeight !== null && baseline !== null ? latestWeight - baseline : null;
-            document.getElementById('kpi-weight-change').textContent = weightEntries.length === 0
-                ? '—'
-                : weightEntries.length === 1
-                    ? 'Baseline'
-                    : `${weightChange > 0 ? '+' : ''}${weightChange.toFixed(1)} kg`;
-            document.getElementById('print-report-meta').textContent =
-                `${currentUser ? (currentUser.displayName || currentUser.email || 'Client') : 'Client'} • ${new Date().toLocaleDateString()}`;
+            document.getElementById('kpi-bmi').textContent = bmi !== null ? `Auto-BMI: ${bmi.toFixed(1)} (${bmiCategory(bmi)}) • ${shortDate(weightRows[0].timestamp)}` : 'Set height in Clinical Profile for BMI';
+            const unit = currentProfile.glucoseUnit === 'mmol/L' ? 'mmol/L' : 'mg/dL';
+            const latestGlucose = glucoseRows[0];
+            const bg = latestGlucose ? glucoseForDisplay(latestGlucose.bg, unit) : null;
+            document.getElementById('kpi-glucose').textContent = bg === null ? '—' : `${bg} ${unit} (${latestGlucose.bgType === 'fasting' ? 'Fasting' : 'Random/Post-Meal'}) • ${shortDate(latestGlucose.timestamp)}`;
+            document.getElementById('kpi-glucose-risk').innerHTML = latestGlucose ? badge(glucoseRisk(latestGlucose.bg, latestGlucose.bgType)) : '';
+            const baseline = weightRows.length ? validWeight(sortedVitalsNewest().filter(item => validWeight(item.weight) !== null).slice(-1)[0].weight) : null;
+            document.getElementById('kpi-weight-change').textContent = latestWeight === null ? '—' : baseline === null ? 'Baseline' : `${latestWeight - baseline > 0 ? '+' : ''}${(latestWeight - baseline).toFixed(1)} kg`;
+            renderOverview();
+            renderJournalSummary();
             renderTrendChart();
+            renderAnalytics();
+            updateHealthyWeightRange();
+        }
+
+        function analyticsMetricValue(entry, metric) {
+            const bp = String(entry.bp || '').match(/^(\d{2,3})\/(\d{2,3})$/);
+            const height = usableNumber(currentProfile.heightCm);
+            if (metric === 'weight') return validWeight(entry.weight);
+            if (metric === 'systolic') return bp ? Number(bp[1]) : null;
+            if (metric === 'diastolic') return bp ? Number(bp[2]) : null;
+            if (metric === 'hr') return usableNumber(entry.hr);
+            if (metric === 'glucose') return glucoseForDisplay(entry.bg, currentProfile.glucoseUnit === 'mmol/L' ? 'mmol/L' : 'mg/dL');
+            if (metric === 'bmi') {
+                const weight = validWeight(entry.weight);
+                return weight !== null && height ? weight / Math.pow(height / 100, 2) : null;
+            }
+            return null;
+        }
+
+        function analyticsMetricInfo(metric) {
+            return {
+                weight: { label: 'Weight', unit: 'kg', color: '#0d9488' },
+                systolic: { label: 'Systolic BP', unit: 'mmHg', color: '#b91c1c' },
+                diastolic: { label: 'Diastolic BP', unit: 'mmHg', color: '#2563eb' },
+                hr: { label: 'Heart Rate', unit: 'bpm', color: '#7c3aed' },
+                glucose: { label: 'Glucose', unit: currentProfile.glucoseUnit === 'mmol/L' ? 'mmol/L' : 'mg/dL', color: '#15803d' },
+                bmi: { label: 'BMI', unit: 'kg/m²', color: '#c2410c' }
+            }[metric];
+        }
+
+        function analyticsRisk(entry, metric, value) {
+            if (metric === 'systolic' || metric === 'diastolic') return bloodPressureRisk(entry.bp);
+            if (metric === 'hr') return heartRateRisk(value) || { label: 'No reading', className: 'risk-normal' };
+            if (metric === 'glucose') return glucoseRisk(entry.bg, entry.bgType);
+            if (metric === 'bmi') return { label: bmiCategory(value), className: value < 18.5 || value >= 30 ? 'risk-elevated' : 'risk-normal' };
+            return { label: 'Recorded', className: 'risk-normal' };
+        }
+
+        function analyticsEntries() {
+            let entries = sortedVitalsNewest().map(entry => ({ entry, date: timestampDate(entry.timestamp) })).filter(item => item.date);
+            if (analyticsRange !== 'all') {
+                const cutoff = Date.now() - Number(analyticsRange) * 86400000;
+                entries = entries.filter(item => item.date.getTime() >= cutoff);
+            }
+            return entries.sort((a, b) => a.date.getTime() - b.date.getTime());
+        }
+
+        function renderAnalytics() {
+            const entries = analyticsEntries();
+            const available = entries.filter(item => analyticsMetricValue(item.entry, analyticsMetric) !== null);
+            if (!available.length) {
+                const chart = document.getElementById('analytics-chart');
+                if (chart) chart.innerHTML = `<p class="py-8 text-center text-sm text-slate-500">${currentVitals.length ? 'No readings for this metric in the selected window.' : 'Log a reading to start your analytics.'} <button type="button" class="font-semibold text-teal-700 underline dark:text-teal-300" data-action="quick-vitals">Log your first reading</button></p>`;
+                document.getElementById('analytics-tooltip').classList.add('hidden');
+            } else {
+                const info = analyticsMetricInfo(analyticsMetric);
+                const points = available.map(item => ({ ...item, value: analyticsMetricValue(item.entry, analyticsMetric) }));
+                let min = Math.min(...points.map(point => point.value));
+                let max = Math.max(...points.map(point => point.value));
+                if (min === max) { min -= Math.max(1, Math.abs(min) * .05); max += Math.max(1, Math.abs(max) * .05); }
+                const step = Math.pow(10, Math.floor(Math.log10((max - min) / 4 || 1)));
+                min = Math.floor(min / step) * step;
+                max = Math.ceil(max / step) * step;
+                const width = Math.max(600, points.length * 64);
+                const height = 280;
+                const pad = { top: 24, right: 24, bottom: 42, left: 64 };
+                const innerHeight = height - pad.top - pad.bottom;
+                const innerWidth = width - pad.left - pad.right;
+                const x = index => pad.left + index * innerWidth / Math.max(points.length - 1, 1);
+                const y = value => pad.top + (max - value) * innerHeight / (max - min);
+                let band = '';
+                let target = null;
+                if (analyticsMetric === 'systolic') target = [90, 120];
+                if (analyticsMetric === 'diastolic') target = [60, 80];
+                if (analyticsMetric === 'glucose' && info.unit === 'mg/dL') target = [70, 99];
+                if (analyticsMetric === 'hr') target = [60, 100];
+                if (target) {
+                    const top = y(Math.min(max, target[1]));
+                    const bottom = y(Math.max(min, target[0]));
+                    band = `<rect x="${pad.left}" y="${top}" width="${innerWidth}" height="${Math.max(0, bottom - top)}" fill="#14b8a6" opacity=".10"/>`;
+                }
+                const grid = Array.from({ length: 5 }, (_, index) => {
+                    const value = min + (max - min) * index / 4;
+                    const yy = y(value);
+                    return `<line x1="${pad.left}" y1="${yy}" x2="${width - pad.right}" y2="${yy}" stroke="var(--portal-border, #cbd5e1)" stroke-dasharray="3 4"/><text x="${pad.left - 10}" y="${yy + 4}" text-anchor="end" fill="var(--portal-ink, #0f172a)" font-size="11">${Number(value.toFixed(2))}</text>`;
+                }).join('');
+                const path = points.map((point, index) => `${index ? 'L' : 'M'}${x(index).toFixed(1)},${y(point.value).toFixed(1)}`).join(' ');
+                const circles = points.map((point, index) => `<circle class="analytics-point" cx="${x(index).toFixed(1)}" cy="${y(point.value).toFixed(1)}" r="5" tabindex="0" role="button" data-point-index="${index}" aria-label="${escapeAttribute(`${info.label}: ${point.value} ${info.unit}, ${point.date.toLocaleString()}`)}" fill="${info.color}" stroke="var(--portal-surface, #fff)" stroke-width="2"/>`).join('');
+                const labels = points.map((point, index) => index % Math.max(1, Math.ceil(points.length / 7)) === 0 || index === points.length - 1
+                    ? `<text x="${x(index).toFixed(1)}" y="${height - 12}" text-anchor="middle" fill="var(--portal-ink, #0f172a)" font-size="10">${escapeHTML(shortDate(point.date))}</text>` : '').join('');
+                const svg = `<svg role="img" aria-label="${escapeAttribute(`${info.label} trend`)}" viewBox="0 0 ${width} ${height}" class="w-full min-w-[600px]" xmlns="http://www.w3.org/2000/svg">${band}${grid}<path d="${path}" fill="none" stroke="${info.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${circles}${labels}</svg>`;
+                document.getElementById('analytics-chart').innerHTML = svg;
+            }
+            document.querySelectorAll('.range-pill').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.range === analyticsRange)));
+            document.querySelectorAll('.metric-pill').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.metric === analyticsMetric)));
+            renderBpDistribution(entries);
+            renderAnalyticsStatistics(entries);
+            renderAnalyticsContext(entries);
+            renderAnalyticsCalendar();
+        }
+
+        function renderAnalyticsPoint(pointIndex) {
+            const point = analyticsEntries().filter(item => analyticsMetricValue(item.entry, analyticsMetric) !== null)[pointIndex];
+            if (!point) return;
+            const value = analyticsMetricValue(point.entry, analyticsMetric);
+            const info = analyticsMetricInfo(analyticsMetric);
+            const risk = analyticsRisk(point.entry, analyticsMetric, value);
+            const tooltip = document.getElementById('analytics-tooltip');
+            tooltip.innerHTML = `<strong>${escapeHTML(info.label)}: ${escapeHTML(value)} ${escapeHTML(info.unit)}</strong><p class="mt-1 text-xs">${escapeHTML(point.date.toLocaleString())} · ${escapeHTML(point.entry.context || 'Context not recorded')}</p><div class="mt-2">${badge(risk)}</div>`;
+            tooltip.classList.remove('hidden');
+        }
+
+        document.getElementById('analytics-ranges').addEventListener('click', event => {
+            const button = event.target.closest('[data-range]');
+            if (!button) return;
+            analyticsRange = button.dataset.range;
+            renderAnalytics();
+        });
+        document.getElementById('analytics-metrics').addEventListener('click', event => {
+            const button = event.target.closest('[data-metric]');
+            if (!button) return;
+            analyticsMetric = button.dataset.metric;
+            renderAnalytics();
+        });
+        document.getElementById('analytics-chart').addEventListener('pointerover', event => {
+            const point = event.target.closest('[data-point-index]');
+            if (point) renderAnalyticsPoint(Number(point.dataset.pointIndex));
+        });
+        document.getElementById('analytics-chart').addEventListener('click', event => {
+            const point = event.target.closest('[data-point-index]');
+            if (point) renderAnalyticsPoint(Number(point.dataset.pointIndex));
+        });
+        document.getElementById('analytics-chart').addEventListener('focusin', event => {
+            const point = event.target.closest('[data-point-index]');
+            if (point) renderAnalyticsPoint(Number(point.dataset.pointIndex));
+        });
+
+        function renderBpDistribution(entries) {
+            const counts = { Normal: 0, Elevated: 0, 'Stage 1': 0, 'Stage 2': 0, 'Low/Crisis': 0 };
+            entries.forEach(item => {
+                const risk = bloodPressureRisk(item.entry.bp);
+                const key = risk.className === 'risk-normal' ? 'Normal'
+                    : risk.className === 'risk-elevated' ? 'Elevated'
+                        : risk.className === 'risk-stage1' ? 'Stage 1'
+                            : risk.className === 'risk-stage2' ? 'Stage 2' : 'Low/Crisis';
+                if (risk.label !== 'No reading') counts[key]++;
+            });
+            const total = Object.values(counts).reduce((sum, value) => sum + value, 0);
+            const colors = { Normal: '#15803d', Elevated: '#d97706', 'Stage 1': '#c2410c', 'Stage 2': '#b91c1c', 'Low/Crisis': '#2563eb' };
+            document.getElementById('bp-distribution').innerHTML = total
+                ? `<div class="flex h-4 overflow-hidden rounded-full">${Object.entries(counts).filter(([, count]) => count).map(([name, count]) => `<span title="${escapeAttribute(name)} ${Math.round(count / total * 100)}%" style="width:${count / total * 100}%;background:${colors[name]}"></span>`).join('')}</div><div class="mt-3 flex flex-wrap gap-3 text-xs">${Object.entries(counts).map(([name, count]) => `<span><i class="mr-1 inline-block h-2 w-2 rounded-full" style="background:${colors[name]}"></i>${escapeHTML(name)} ${Math.round(count / total * 100)}% (${count})</span>`).join('')}</div>`
+                : '<p class="text-sm text-slate-500">Log a blood pressure reading to see its distribution.</p>';
+        }
+
+        function renderAnalyticsStatistics(entries) {
+            const definitions = [
+                ['Systolic BP', item => analyticsMetricValue(item.entry, 'systolic'), 'mmHg'],
+                ['Diastolic BP', item => analyticsMetricValue(item.entry, 'diastolic'), 'mmHg'],
+                ['Pulse Pressure', item => { const result = pulsePressureAndMap(item.entry.bp); return result ? result.pulsePressure : null; }, 'mmHg'],
+                ['MAP', item => { const result = pulsePressureAndMap(item.entry.bp); return result ? result.map : null; }, 'mmHg'],
+                ['Heart Rate', item => analyticsMetricValue(item.entry, 'hr'), 'bpm'],
+                ['Glucose', item => analyticsMetricValue(item.entry, 'glucose'), currentProfile.glucoseUnit === 'mmol/L' ? 'mmol/L' : 'mg/dL'],
+                ['Weight', item => analyticsMetricValue(item.entry, 'weight'), 'kg']
+            ];
+            document.getElementById('analytics-statistics').innerHTML = definitions.map(([label, getter, unit]) => {
+                const values = entries.map(getter).filter(value => value !== null);
+                const first = values[0];
+                const last = values[values.length - 1];
+                const delta = values.length > 1 ? last - first : null;
+                const trend = delta === null ? '—' : delta > 0 ? '↑' : delta < 0 ? '↓' : '→';
+                return `<tr><th class="p-2">${escapeHTML(label)}</th><td class="p-2">${values.length ? `${(values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(1)} ${escapeHTML(unit)}` : '—'}</td><td class="p-2">${values.length ? Math.min(...values).toFixed(1) : '—'}</td><td class="p-2">${values.length ? Math.max(...values).toFixed(1) : '—'}</td><td class="p-2">${delta === null ? '—' : `${delta > 0 ? '+' : ''}${delta.toFixed(1)} ${escapeHTML(unit)}`}</td><td class="p-2">${trend}</td></tr>`;
+            }).join('');
+        }
+
+        function renderAnalyticsContext(entries) {
+            const grouped = {};
+            entries.forEach(item => {
+                const bp = String(item.entry.bp || '').match(/^(\d{2,3})\/(\d{2,3})$/);
+                const label = item.entry.context || (item.date.getHours() < 12 ? 'Morning / Resting' : 'Evening');
+                if (bp) (grouped[label] ||= { systolic: [], diastolic: [] }).systolic.push(Number(bp[1]));
+                if (bp) grouped[label].diastolic.push(Number(bp[2]));
+            });
+            const contextLines = Object.entries(grouped).map(([label, values]) => {
+                const avg = list => list.length ? Math.round(list.reduce((sum, value) => sum + value, 0) / list.length) : null;
+                return `<p class="mb-2"><strong>${escapeHTML(label)}:</strong> ${avg(values.systolic) === null ? 'No BP readings' : `${avg(values.systolic)}/${avg(values.diastolic)} mmHg average`}</p>`;
+            });
+            const glucoseByType = ['fasting', 'random'].map(type => {
+                const values = entries.filter(item => item.entry.bgType === type).map(item => usableNumber(item.entry.bg)).filter(value => value !== null);
+                return `<p class="mb-2"><strong>${type === 'fasting' ? 'Fasting' : 'Random'} glucose:</strong> ${values.length ? `${(values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(1)} mg/dL average (${values.length})` : 'No readings'}</p>`;
+            });
+            document.getElementById('analytics-context').innerHTML = [...contextLines, ...glucoseByType].join('') || '<p class="text-slate-500">No context data yet.</p>';
+        }
+
+        function renderAnalyticsCalendar() {
+            const counts = new Map();
+            sortedVitalsNewest().forEach(entry => {
+                const date = timestampDate(entry.timestamp);
+                if (!date) return;
+                const key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+                counts.set(key, (counts.get(key) || 0) + 1);
+            });
+            const today = new Date();
+            const cells = Array.from({ length: 30 }, (_, index) => {
+                const date = new Date(today);
+                date.setDate(today.getDate() - (29 - index));
+                const count = counts.get(`${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`) || 0;
+                const opacity = count ? Math.min(.95, .25 + count * .2) : .08;
+                return `<span role="listitem" tabindex="0" title="${escapeAttribute(`${date.toLocaleDateString()}: ${count} log${count === 1 ? '' : 's'}`)}" aria-label="${escapeAttribute(`${date.toLocaleDateString()}: ${count} logs`)}" class="aspect-square rounded-sm bg-teal-600" style="opacity:${opacity}"></span>`;
+            }).join('');
+            document.getElementById('analytics-calendar').innerHTML = cells;
         }
 
         function renderVitalsRows() {
             const list = document.getElementById('vitals-list');
             if (!currentVitals.length) {
-                list.innerHTML = '<tr><td colspan="6" class="p-5 text-center text-slate-500 text-xs">No records logged yet.</td></tr>';
+                list.innerHTML = '<tr><td colspan="9" class="p-5 text-center text-slate-500 text-xs">No records logged yet.</td></tr>';
                 return;
             }
             const height = Number(currentProfile.heightCm);
-            list.innerHTML = currentVitals.map(entry => {
+            list.innerHTML = sortedVitalsNewest().map(entry => {
                 const bpRisk = bloodPressureRisk(entry.bp);
                 const hrRisk = heartRateRisk(entry.hr);
                 const glucoseType = entry.bgType === 'fasting' ? 'fasting' : 'random';
-                const hasGlucose = entry.bg !== undefined && entry.bg !== 'N/A' && Number.isFinite(Number(entry.bg));
+                const hasGlucose = usableNumber(entry.bg) !== null && entry.bg !== 'N/A';
+                const unit = currentProfile.glucoseUnit === 'mmol/L' ? 'mmol/L' : 'mg/dL';
+                const glucoseDisplay = hasGlucose ? glucoseForDisplay(entry.bg, unit) : null;
                 const glucose = hasGlucose
-                    ? `${escapeHTML(entry.bg)} mg/dL (${glucoseType === 'fasting' ? 'Fasting' : 'Random/Post-Meal'})<br>${badge(glucoseRisk(entry.bg, glucoseType))}`
+                    ? `${escapeHTML(glucoseDisplay)} ${escapeHTML(unit)} (${glucoseType === 'fasting' ? 'Fasting' : 'Random/Post-Meal'})<br>${badge(glucoseRisk(entry.bg, glucoseType))}`
                     : '—';
                 const weight = validWeight(entry.weight);
                 const bmi = weight !== null && height > 0
                     ? `<span class="block text-xs text-slate-500">BMI ${(weight / Math.pow(height / 100, 2)).toFixed(1)}</span>`
                     : '';
                 const heartRate = hrRisk ? `${escapeHTML(entry.hr)} bpm<br>${badge(hrRisk)}` : '—';
-                return `<tr><td class="p-3.5 text-xs text-slate-500">${escapeHTML(displayDate(entry.timestamp))}</td><td class="p-3.5"><span class="font-semibold">${escapeHTML(entry.bp)} mmHg</span><br>${badge(bpRisk)}</td><td class="p-3.5">${heartRate}</td><td class="p-3.5">${glucose}</td><td class="p-3.5">${weight === null ? '—' : `${weight} kg`}${bmi}</td><td class="p-3.5 no-print"><button type="button" class="vitals-delete text-xs font-semibold text-red-600 hover:underline" data-id="${escapeAttribute(entry.id)}">Delete</button></td></tr>`;
+                const spo2 = usableNumber(entry.spo2);
+                const spRisk = oxygenRisk(spo2);
+                const contextNote = [entry.context, entry.notes].filter(Boolean).map(escapeHTML).join('<br>');
+                return `<tr><td class="p-3.5 text-xs text-slate-500">${escapeHTML(displayDate(entry.timestamp))}</td><td class="p-3.5"><span class="font-semibold">${escapeHTML(entry.bp)} mmHg</span><br>${badge(bpRisk)}</td><td class="p-3.5">${heartRate}</td><td class="p-3.5">${glucose}</td><td class="p-3.5">${weight === null ? '—' : `${weight} kg`}${bmi}</td><td class="p-3.5">${entry.tempC === undefined ? '—' : `${escapeHTML(entry.tempC)} °C`}</td><td class="p-3.5">${spRisk ? `${escapeHTML(spo2)}%<br>${badge(spRisk)}` : '—'}</td><td class="p-3.5 whitespace-normal">${contextNote || '—'}</td><td class="p-3.5 no-print"><div class="flex gap-2"><button type="button" class="vitals-edit text-xs font-semibold text-teal-700 hover:underline dark:text-teal-300" data-id="${escapeAttribute(entry.id)}">Edit</button><button type="button" class="vitals-delete text-xs font-semibold text-red-600 hover:underline" data-id="${escapeAttribute(entry.id)}">Delete</button></div></td></tr>`;
             }).join('');
         }
 
@@ -929,10 +1764,68 @@
             document.getElementById('v-hr-risk').innerHTML = risk ? badge(risk) : '';
         }
 
+        function updateGlucoseInputBadge() {
+            const value = glucoseInMgDl(document.getElementById('v-bg').value, document.getElementById('v-bg-unit').value);
+            document.getElementById('v-bg-risk').innerHTML = value === null ? '' : badge(glucoseRisk(value, document.getElementById('v-bg-type').value));
+        }
+
+        function updateOxygenInputBadge() {
+            const risk = oxygenRisk(document.getElementById('v-spo2').value);
+            document.getElementById('v-spo2-risk').innerHTML = risk ? badge(risk) : '';
+        }
+
+        function setGlucoseUnit(unit, convert = false) {
+            const input = document.getElementById('v-bg');
+            const select = document.getElementById('v-bg-unit');
+            const oldUnit = select.value;
+            const mgDl = convert ? glucoseInMgDl(input.value, oldUnit) : null;
+            select.value = unit === 'mmol/L' ? 'mmol/L' : 'mg/dL';
+            input.min = select.value === 'mmol/L' ? '1' : '20';
+            input.max = select.value === 'mmol/L' ? '45' : '800';
+            document.getElementById('v-bg-label').textContent = `Blood Glucose (${select.value})`;
+            if (convert && mgDl !== null) input.value = select.value === 'mmol/L' ? (mgDl / 18.0182).toFixed(1) : Math.round(mgDl);
+            updateGlucoseInputBadge();
+        }
+
+        function setVitalsDateNow() {
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            document.getElementById('v-date').value = now.toISOString().slice(0, 16);
+        }
+
+        function showUrgentReading(record) {
+            const bpRisk = bloodPressureRisk(record.bp);
+            const hrRisk = heartRateRisk(record.hr);
+            const bgRisk = glucoseRisk(record.bg, record.bgType);
+            const spo2Risk = oxygenRisk(record.spo2);
+            const urgent = [
+                bpRisk.label === 'Hypertensive Crisis' ? `Blood pressure ${record.bp} mmHg` : '',
+                hrRisk?.className === 'risk-crisis' ? `Heart rate ${record.hr} bpm` : '',
+                bgRisk.className === 'risk-crisis' ? `Blood glucose ${record.bg} mg/dL` : '',
+                spo2Risk?.className === 'risk-crisis' ? `SpO₂ ${record.spo2}%` : ''
+            ].filter(Boolean);
+            const callout = document.getElementById('emergency-callout');
+            if (!urgent.length) {
+                callout.classList.add('hidden');
+                return;
+            }
+            callout.textContent = `Urgent screening range: ${urgent.join('; ')}. This is not a diagnosis. If you have severe symptoms, seek emergency care now; otherwise contact a qualified clinician promptly.`;
+            callout.classList.remove('hidden');
+            callout.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
         document.getElementById('v-hr').addEventListener('input', updateHeartRateInputBadge);
+        document.getElementById('v-bg').addEventListener('input', updateGlucoseInputBadge);
+        document.getElementById('v-bg-type').addEventListener('change', updateGlucoseInputBadge);
+        document.getElementById('v-spo2').addEventListener('input', updateOxygenInputBadge);
+        document.getElementById('v-bg-unit').addEventListener('change', event => setGlucoseUnit(event.target.value, true));
+        document.getElementById('vitals-form').addEventListener('input', event => {
+            if (event.target.id === 'v-bp') document.getElementById('vitals-validation-error').classList.add('hidden');
+        });
         document.getElementById('v-bp').addEventListener('input', () => {
             document.getElementById('vitals-validation-error').classList.add('hidden');
         });
+        setVitalsDateNow();
 
         document.getElementById('vitals-form').addEventListener('submit', async e => {
             e.preventDefault();
@@ -965,14 +1858,23 @@
             const btn = document.getElementById('vitals-submit-btn');
             btn.disabled = true; btn.textContent = "Saving...";
             try {
+                const glucose = glucoseInMgDl(document.getElementById('v-bg').value, document.getElementById('v-bg-unit').value);
+                const pickedDate = document.getElementById('v-date').value ? new Date(document.getElementById('v-date').value) : new Date();
+                if (Number.isNaN(pickedDate.getTime())) throw new Error('Choose a valid date and time for this reading.');
                 const record = {
                     bp: bpInput.value.trim(),
                     hr: parseInt(document.getElementById('v-hr').value, 10),
-                    bg: document.getElementById('v-bg').value ? parseInt(document.getElementById('v-bg').value, 10) : 'N/A',
+                    bg: glucose === null ? 'N/A' : Number(glucose.toFixed(1)),
                     bgType: document.getElementById('v-bg-type').value,
                     weight: parseFloat(document.getElementById('v-weight').value),
-                    timestamp: currentUser.isAnonymous ? new Date() : firebase.firestore.FieldValue.serverTimestamp()
+                    context: document.getElementById('v-context').value,
+                    notes: document.getElementById('v-notes').value.trim(),
+                    timestamp: currentUser.isAnonymous ? pickedDate : document.getElementById('v-date').value ? pickedDate : firebase.firestore.FieldValue.serverTimestamp()
                 };
+                const temperature = usableNumber(document.getElementById('v-temp').value);
+                const oxygen = usableNumber(document.getElementById('v-spo2').value);
+                if (temperature !== null) record.tempC = temperature;
+                if (oxygen !== null) record.spo2 = oxygen;
                 if (currentUser.isAnonymous) {
                     record.id = `guest-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
                     currentVitals.unshift(record);
@@ -985,7 +1887,12 @@
                     await loadVitals();
                 }
                 form.reset();
+                setGlucoseUnit(currentProfile.glucoseUnit);
+                setVitalsDateNow();
                 updateHeartRateInputBadge();
+                updateGlucoseInputBadge();
+                updateOxygenInputBadge();
+                showUrgentReading(record);
             } catch (err) { showBanner("Save failed: " + err.message, true); }
             finally { btn.disabled = false; btn.textContent = "Save Record"; }
         });
@@ -1026,9 +1933,92 @@
             }
         });
 
+        function datetimeInputValue(timestamp) {
+            const date = timestampDate(timestamp);
+            if (!date) return '';
+            const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+            return local.toISOString().slice(0, 16);
+        }
+
+        async function editVitalsRecord(id) {
+            const entry = currentVitals.find(record => record.id === id);
+            if (!entry) return;
+            editingVitalsId = id;
+            const originalDate = datetimeInputValue(entry.timestamp);
+            const categories = ['Resting / Morning', 'Evening', 'Post-Meal', 'Post-Exercise', 'Clinic Visit', 'Other'];
+            const options = categories.map(category => `<option value="${escapeAttribute(category)}" ${entry.context === category ? 'selected' : ''}>${escapeHTML(category)}</option>`).join('');
+            const result = await showPortalModal({
+                title: 'Edit vitals reading',
+                input: true,
+                confirmText: 'Save changes',
+                body: `<div class="grid gap-3 sm:grid-cols-2">
+                    <label class="text-xs font-semibold">Blood Pressure (mmHg)<input name="bp" required pattern="\\d{2,3}/\\d{2,3}" value="${escapeAttribute(entry.bp || '')}" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></label>
+                    <label class="text-xs font-semibold">Heart Rate (bpm)<input name="hr" type="number" min="30" max="250" required value="${escapeAttribute(entry.hr ?? '')}" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></label>
+                    <label class="text-xs font-semibold">Weight (kg)<input name="weight" type="number" min="1" max="400" step="0.1" required value="${escapeAttribute(entry.weight ?? '')}" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></label>
+                    <label class="text-xs font-semibold">Glucose (mg/dL)<input name="bg" type="number" min="20" max="800" value="${escapeAttribute(entry.bg === 'N/A' ? '' : entry.bg ?? '')}" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></label>
+                    <label class="text-xs font-semibold">Glucose type<select name="bgType" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"><option value="random" ${entry.bgType !== 'fasting' ? 'selected' : ''}>Random / Post-Meal</option><option value="fasting" ${entry.bgType === 'fasting' ? 'selected' : ''}>Fasting</option></select></label>
+                    <label class="text-xs font-semibold">Temperature (°C)<input name="tempC" type="number" min="34" max="43" step=".1" value="${escapeAttribute(entry.tempC ?? '')}" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></label>
+                    <label class="text-xs font-semibold">SpO₂ %<input name="spo2" type="number" min="50" max="100" value="${escapeAttribute(entry.spo2 ?? '')}" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></label>
+                    <label class="text-xs font-semibold">Context<select name="context" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800">${options}</select></label>
+                    <label class="text-xs font-semibold sm:col-span-2">Date &amp; Time<input name="timestamp" type="datetime-local" value="${escapeAttribute(originalDate)}" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></label>
+                    <label class="text-xs font-semibold sm:col-span-2">Reading note<input name="notes" maxlength="300" value="${escapeAttribute(entry.notes || '')}" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></label>
+                </div>`
+            });
+            editingVitalsId = null;
+            if (!result || typeof result !== 'object') return;
+            const bpMatch = String(result.bp).match(/^(\d{2,3})\/(\d{2,3})$/);
+            if (!bpMatch || Number(bpMatch[1]) <= Number(bpMatch[2])) {
+                showBanner('Enter a valid systolic/diastolic blood pressure.', true);
+                return;
+            }
+            const patch = {
+                bp: result.bp,
+                hr: Number(result.hr),
+                weight: Number(result.weight),
+                bg: result.bg.trim() ? Number(result.bg) : 'N/A',
+                bgType: result.bgType,
+                notes: result.notes.trim(),
+                context: result.context
+            };
+            const temp = usableNumber(result.tempC);
+            const oxygen = usableNumber(result.spo2);
+            if (temp !== null) patch.tempC = temp;
+            else if (!currentUser.isAnonymous) patch.tempC = firebase.firestore.FieldValue.delete();
+            if (oxygen !== null) patch.spo2 = oxygen;
+            else if (!currentUser.isAnonymous) patch.spo2 = firebase.firestore.FieldValue.delete();
+            if (result.timestamp && result.timestamp !== originalDate) patch.timestamp = new Date(result.timestamp);
+            try {
+                if (currentUser.isAnonymous) {
+                    currentVitals = currentVitals.map(record => {
+                        if (record.id !== id) return record;
+                        const updated = { ...record, ...patch };
+                        if (temp === null) delete updated.tempC;
+                        if (oxygen === null) delete updated.spo2;
+                        if (patch.timestamp) updated.timestamp = patch.timestamp;
+                        return updated;
+                    });
+                    renderVitalsRows();
+                    updateVitalsSummary();
+                } else {
+                    await db.collection('users').doc(currentUser.uid).collection('vitals').doc(id).update(patch);
+                    await loadVitals();
+                }
+                showBanner('Vitals record updated.');
+            } catch (error) { showBanner('Could not update vitals: ' + error.message, true); }
+        }
+
         document.getElementById('vitals-list').addEventListener('click', async event => {
+            const editButton = event.target.closest('.vitals-edit');
+            if (editButton && currentUser) { await editVitalsRecord(editButton.dataset.id); return; }
             const button = event.target.closest('.vitals-delete');
-            if (!button || !currentUser || !confirm('Delete this vitals record?')) return;
+            if (!button || !currentUser) return;
+            const confirmed = await showPortalModal({
+                title: 'Delete vitals record?',
+                body: '<p class="text-sm text-slate-600 dark:text-slate-300">This removes the selected reading from your portal. This action cannot be undone.</p>',
+                confirmText: 'Delete record',
+                danger: true
+            });
+            if (!confirmed) return;
             button.disabled = true;
             try {
                 if (currentUser.isAnonymous) {
@@ -1055,6 +2045,9 @@
                 const entry = {
                     title: document.getElementById('j-title').value.trim(),
                     content: document.getElementById('j-content').value.trim(),
+                    category: document.getElementById('j-category').value,
+                    mood: document.getElementById('j-mood').value,
+                    severity: document.getElementById('j-category').value === 'Symptom' ? document.getElementById('j-severity').value : '',
                     timestamp: currentUser.isAnonymous ? new Date() : firebase.firestore.FieldValue.serverTimestamp()
                 };
                 if (currentUser.isAnonymous) {
@@ -1068,6 +2061,8 @@
                     await loadJournal();
                 }
                 document.getElementById('journal-form').reset();
+                document.getElementById('journal-severity-wrap').classList.add('hidden');
+                renderJournalSummary();
             } catch (err) { showBanner("Save failed: " + err.message, true); }
             finally { btn.disabled = false; btn.textContent = "Add Entry"; }
         });
@@ -1076,12 +2071,39 @@
             const box = document.getElementById('journal-entries');
             if (!currentJournal.length) {
                 box.innerHTML = '<p class="text-center text-slate-500 text-xs py-4">No journal entries yet.</p>';
+                renderJournalSummary();
                 return;
             }
-            box.innerHTML = currentJournal.map(entry =>
-                `<article class="p-4 rounded-md border border-slate-200 dark:border-slate-800"><div class="flex justify-between gap-3 mb-1"><span class="font-bold text-sm">${escapeHTML(entry.title)}</span><div class="flex items-center gap-3"><span class="text-xs text-slate-500">${escapeHTML(displayDate(entry.timestamp))}</span><button type="button" class="journal-delete no-print text-xs font-semibold text-red-600 hover:underline" data-id="${escapeAttribute(entry.id)}">Delete</button></div></div><p class="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line">${escapeHTML(entry.content)}</p></article>`
-            ).join('');
+            const search = document.getElementById('journal-search').value.trim().toLowerCase();
+            const category = document.getElementById('journal-category-filter').value;
+            const filtered = currentJournal.filter(entry => {
+                const matchesSearch = !search || `${entry.title} ${entry.content}`.toLowerCase().includes(search);
+                return matchesSearch && (!category || (entry.category || 'General') === category);
+            });
+            box.innerHTML = filtered.length ? filtered.map(entry =>
+                `<article class="portal-card rounded-xl border border-slate-200 p-4 dark:border-slate-800"><div class="mb-1 flex flex-wrap items-start justify-between gap-3"><div><span class="font-bold text-sm">${escapeHTML(entry.title)}</span><p class="mt-1 text-[11px] text-slate-500">${escapeHTML(entry.category || 'General')}${entry.severity ? ` · ${escapeHTML(entry.severity)}` : ''}${entry.mood ? ` · Mood ${escapeHTML(entry.mood)}/5` : ''}</p></div><div class="flex items-center gap-3"><span class="text-xs text-slate-500">${escapeHTML(displayDate(entry.timestamp))}</span><button type="button" class="journal-edit no-print text-xs font-semibold text-teal-700 hover:underline dark:text-teal-300" data-id="${escapeAttribute(entry.id)}">Edit</button><button type="button" class="journal-delete no-print text-xs font-semibold text-red-600 hover:underline" data-id="${escapeAttribute(entry.id)}">Delete</button></div></div><p class="whitespace-pre-line text-sm text-slate-600 dark:text-slate-300">${escapeHTML(entry.content)}</p></article>`
+            ).join('') : '<p class="py-4 text-center text-xs text-slate-500">No matching journal entries.</p>';
+            renderJournalSummary();
         }
+
+        function renderJournalSummary() {
+            const categories = {};
+            const moods = [];
+            currentJournal.forEach(entry => {
+                const category = entry.category || 'General';
+                categories[category] = (categories[category] || 0) + 1;
+                const mood = usableNumber(entry.mood);
+                if (mood !== null && mood >= 1 && mood <= 5) moods.push(mood);
+            });
+            const common = Object.entries(categories).sort((a, b) => b[1] - a[1])[0];
+            document.getElementById('journal-total').textContent = String(currentJournal.length);
+            document.getElementById('journal-category-summary').textContent = common ? `${common[0]} (${common[1]})` : '—';
+            document.getElementById('journal-mood-summary').textContent = moods.length ? `${(moods.reduce((sum, mood) => sum + mood, 0) / moods.length).toFixed(1)} / 5` : '—';
+        }
+
+        document.getElementById('journal-category-filter').addEventListener('change', renderJournalEntries);
+        document.getElementById('journal-search').addEventListener('input', renderJournalEntries);
+        document.getElementById('j-category').addEventListener('change', event => document.getElementById('journal-severity-wrap').classList.toggle('hidden', event.target.value !== 'Symptom'));
 
         async function loadJournal(loadOlder = false) {
             if (!currentUser) return;
@@ -1117,18 +2139,53 @@
             }
         });
 
+        async function editJournalEntry(id) {
+            const entry = currentJournal.find(item => item.id === id);
+            if (!entry) return;
+            const categories = ['General', 'Symptom', 'Medication', 'Nutrition', 'Exercise', 'Sleep', 'Mood', 'Clinic Visit'];
+            const categoryOptions = categories.map(category => `<option ${category === (entry.category || 'General') ? 'selected' : ''}>${escapeHTML(category)}</option>`).join('');
+            const severityOptions = ['', 'Mild', 'Moderate', 'Severe'].map(severity => `<option ${severity === (entry.severity || '') ? 'selected' : ''}>${escapeHTML(severity || 'Not specified')}</option>`).join('');
+            const result = await showPortalModal({
+                title: 'Edit journal entry',
+                input: true,
+                confirmText: 'Save changes',
+                body: `<label class="block text-xs font-semibold">Title<input name="title" required maxlength="120" value="${escapeAttribute(entry.title)}" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></label>
+                    <label class="mt-3 block text-xs font-semibold">Observations<textarea name="content" required maxlength="5000" rows="4" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800">${escapeHTML(entry.content)}</textarea></label>
+                    <div class="mt-3 grid gap-3 sm:grid-cols-3"><label class="text-xs font-semibold">Category<select name="category" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800">${categoryOptions}</select></label><label class="text-xs font-semibold">Mood (1–5)<input name="mood" type="number" min="1" max="5" value="${escapeAttribute(entry.mood || '')}" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></label><label class="text-xs font-semibold">Severity<select name="severity" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800">${severityOptions}</select></label></div>`
+            });
+            if (!result || typeof result !== 'object') return;
+            const patch = {
+                title: result.title.trim(),
+                content: result.content.trim(),
+                category: result.category,
+                mood: result.mood,
+                severity: result.category === 'Symptom' ? result.severity === 'Not specified' ? '' : result.severity : ''
+            };
+            try {
+                if (currentUser.isAnonymous) currentJournal = currentJournal.map(item => item.id === id ? { ...item, ...patch } : item);
+                else await db.collection('users').doc(currentUser.uid).collection('journal').doc(id).update(patch);
+                renderJournalEntries();
+                showBanner('Journal entry updated.');
+            } catch (error) { showBanner('Could not update journal entry: ' + error.message, true); }
+        }
+
         document.getElementById('journal-entries').addEventListener('click', async event => {
+            const editButton = event.target.closest('.journal-edit');
+            if (editButton && currentUser) { await editJournalEntry(editButton.dataset.id); return; }
             const button = event.target.closest('.journal-delete');
-            if (!button || !currentUser || !confirm('Delete this journal entry?')) return;
+            if (!button || !currentUser) return;
+            const confirmed = await showPortalModal({
+                title: 'Delete journal entry?',
+                body: '<p class="text-sm text-slate-600 dark:text-slate-300">This journal entry will be permanently removed from your portal.</p>',
+                confirmText: 'Delete entry',
+                danger: true
+            });
+            if (!confirmed) return;
             button.disabled = true;
             try {
-                if (currentUser.isAnonymous) {
-                    currentJournal = currentJournal.filter(entry => entry.id !== button.dataset.id);
-                    renderJournalEntries();
-                } else {
-                    await db.collection('users').doc(currentUser.uid).collection('journal').doc(button.dataset.id).delete();
-                    await loadJournal();
-                }
+                if (currentUser.isAnonymous) currentJournal = currentJournal.filter(entry => entry.id !== button.dataset.id);
+                else await db.collection('users').doc(currentUser.uid).collection('journal').doc(button.dataset.id).delete();
+                renderJournalEntries();
                 showBanner('Journal entry deleted.');
             } catch (err) {
                 showBanner('Delete failed: ' + err.message, true);
@@ -1142,7 +2199,10 @@
             const btn = document.getElementById('profile-submit-btn');
             btn.disabled = true; btn.textContent = "Saving...";
             try {
+                const displayName = document.getElementById('p-display-name').value.trim();
                 const profile = {
+                    displayName,
+                    fullName: displayName || currentProfile.fullName || currentUser.displayName || '',
                     heightCm: document.getElementById('p-height').value ? parseFloat(document.getElementById('p-height').value) : '',
                     age: document.getElementById('p-age').value ? parseInt(document.getElementById('p-age').value, 10) : '',
                     biologicalSex: document.getElementById('p-sex').value,
@@ -1152,14 +2212,24 @@
                     allergies: document.getElementById('p-allergies').value.trim(),
                     medications: document.getElementById('p-medications').value.trim(),
                     emergencyPhone: document.getElementById('p-emergency').value.trim(),
+                    emergencyName: document.getElementById('p-emergency-name').value.trim(),
+                    emergencyRelationship: document.getElementById('p-emergency-relation').value.trim(),
+                    targetWeightKg: document.getElementById('p-target-weight').value ? parseFloat(document.getElementById('p-target-weight').value) : '',
+                    targetBp: document.getElementById('p-target-bp').value.trim(),
+                    targetFastingGlucose: document.getElementById('p-target-glucose').value ? parseFloat(document.getElementById('p-target-glucose').value) : '',
+                    weeklyLoggingGoal: document.getElementById('p-weekly-goal').value ? parseInt(document.getElementById('p-weekly-goal').value, 10) : '',
+                    glucoseUnit: document.getElementById('p-glucose-unit').value,
                     conditions: document.getElementById('p-conditions').value.trim()
                 };
                 if (currentUser.isAnonymous) {
                     currentProfile = { ...currentProfile, ...profile };
                 } else {
+                    if (displayName && displayName !== currentUser.displayName) await currentUser.updateProfile({ displayName });
                     await db.collection('users').doc(currentUser.uid).collection('profile').doc('main').set(profile, { merge: true });
                     currentProfile = { ...currentProfile, ...profile };
                 }
+                document.getElementById('user-display-name').textContent = displayName || currentUser.displayName || 'Client';
+                setGlucoseUnit(profile.glucoseUnit);
                 updateVitalsSummary();
                 renderVitalsRows();
                 showBanner(currentUser.isAnonymous
@@ -1177,6 +2247,7 @@
                 currentProfile = doc.exists ? doc.data() : {};
             }
             const d = currentProfile;
+            if (d.displayName || d.fullName) document.getElementById('p-display-name').value = d.displayName || d.fullName;
             if (d.heightCm !== undefined && d.heightCm !== '') document.getElementById('p-height').value = d.heightCm;
             if (d.age !== undefined && d.age !== '') document.getElementById('p-age').value = d.age;
             if (d.biologicalSex) document.getElementById('p-sex').value = d.biologicalSex;
@@ -1186,10 +2257,52 @@
             if (d.allergies) document.getElementById('p-allergies').value = d.allergies;
             if (d.medications) document.getElementById('p-medications').value = d.medications;
             if (d.emergencyPhone) document.getElementById('p-emergency').value = d.emergencyPhone;
+            if (d.emergencyName) document.getElementById('p-emergency-name').value = d.emergencyName;
+            if (d.emergencyRelationship) document.getElementById('p-emergency-relation').value = d.emergencyRelationship;
+            if (d.targetWeightKg !== undefined && d.targetWeightKg !== '') document.getElementById('p-target-weight').value = d.targetWeightKg;
+            if (d.targetBp) document.getElementById('p-target-bp').value = d.targetBp;
+            if (d.targetFastingGlucose !== undefined && d.targetFastingGlucose !== '') document.getElementById('p-target-glucose').value = d.targetFastingGlucose;
+            if (d.weeklyLoggingGoal !== undefined && d.weeklyLoggingGoal !== '') document.getElementById('p-weekly-goal').value = d.weeklyLoggingGoal;
+            if (d.glucoseUnit) document.getElementById('p-glucose-unit').value = d.glucoseUnit;
             if (d.conditions) document.getElementById('p-conditions').value = d.conditions;
+            document.getElementById('appearance-sync').checked = Boolean(d.appearanceSync);
+            if (d.appearanceSync && d.appearanceBackground && d.appearanceCardStyle) {
+                applyAppearance(d.appearanceBackground, d.appearanceCardStyle, false);
+                localStorage.setItem('portal-bg-theme', d.appearanceBackground);
+                localStorage.setItem('portal-card-style', d.appearanceCardStyle);
+            }
+            document.getElementById('user-display-name').textContent = d.displayName || d.fullName || currentUser.displayName || 'Client';
+            setGlucoseUnit(d.glucoseUnit || 'mg/dL');
             updateVitalsSummary();
             renderVitalsRows();
         }
+
+        function updateHealthyWeightRange() {
+            const height = usableNumber(document.getElementById('p-height').value);
+            document.getElementById('healthy-weight-range').textContent = height && height > 0
+                ? `Healthy weight reference: ${(18.5 * (height / 100) ** 2).toFixed(1)}–${(24.9 * (height / 100) ** 2).toFixed(1)} kg (BMI 18.5–24.9).`
+                : 'Enter height to calculate a healthy-weight reference range.';
+        }
+
+        document.getElementById('p-height').addEventListener('input', updateHealthyWeightRange);
+        document.getElementById('p-height-ft').addEventListener('input', () => {
+            const feet = usableNumber(document.getElementById('p-height-ft').value) || 0;
+            const inches = usableNumber(document.getElementById('p-height-in').value) || 0;
+            if (feet || inches) document.getElementById('p-height').value = ((feet * 12 + inches) * 2.54).toFixed(1);
+            updateHealthyWeightRange();
+        });
+        document.getElementById('p-height-in').addEventListener('input', () => {
+            const feet = usableNumber(document.getElementById('p-height-ft').value) || 0;
+            const inches = usableNumber(document.getElementById('p-height-in').value) || 0;
+            if (feet || inches) document.getElementById('p-height').value = ((feet * 12 + inches) * 2.54).toFixed(1);
+            updateHealthyWeightRange();
+        });
+        document.getElementById('completion-chips').addEventListener('click', event => {
+            const chip = event.target.closest('[data-profile-field]');
+            if (!chip) return;
+            switchDashTab('profile');
+            document.getElementById(chip.dataset.profileField)?.focus();
+        });
 
         async function deleteCollectionDocuments(collection) {
             while (true) {
@@ -1202,49 +2315,63 @@
             }
         }
 
+        async function reauthenticateBeforeDeletion(user) {
+            const providers = (user.providerData || []).map(provider => provider.providerId);
+            if (providers.includes('password')) {
+                const result = await showPortalModal({
+                    title: 'Verify your identity',
+                    input: true,
+                    confirmText: 'Re-authenticate',
+                    body: `<p class="mb-3 text-sm text-slate-600 dark:text-slate-300">Confirm your password for ${escapeHTML(user.email || 'this account')} before any health data is deleted.</p><label class="block text-xs font-semibold">Current password<input name="password" type="password" required autocomplete="current-password" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></label>`
+                });
+                if (!result || typeof result.password !== 'string') return false;
+                const credential = firebase.auth.EmailAuthProvider.credential(user.email, result.password);
+                await user.reauthenticateWithCredential(credential);
+                return true;
+            }
+            if (providers.includes('google.com')) {
+                await user.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+                return true;
+            }
+            showBanner('This sign-in method cannot be re-verified here. Sign out and sign in again before requesting account deletion.', true);
+            return false;
+        }
+
         document.getElementById('delete-account-btn').addEventListener('click', async event => {
             const user = auth.currentUser;
             if (!user) {
                 showBanner('Sign in before deleting your account.', true);
                 return;
             }
-            if (!window.confirm('Permanently delete your account and all vitals, journal entries, and profile data? This cannot be undone.')) return;
-
+            if (user.isAnonymous) {
+                showBanner('Guest session data is temporary and no guest account data will be deleted from Firestore. Link an account before using account deletion.', true);
+                return;
+            }
             const button = event.currentTarget;
             button.disabled = true;
             let healthDataDeleted = false;
+            let deletionStarted = false;
             try {
+                const confirmed = await showPortalModal({
+                    title: 'Delete account and health data?',
+                    body: '<p class="text-sm text-slate-600 dark:text-slate-300">This permanently deletes your account data in vitals, journal, profile, and settings. Export your personal data first if you need a copy.</p>',
+                    confirmText: 'Continue to identity check',
+                    danger: true
+                });
+                if (!confirmed) return;
+                const reauthenticated = await reauthenticateBeforeDeletion(user);
+                if (!reauthenticated) return;
                 const userRef = db.collection('users').doc(user.uid);
-                const profileBatch = db.batch();
-                profileBatch.delete(userRef.collection('profile').doc('main'));
+                deletionStarted = true;
                 await Promise.all([
                     deleteCollectionDocuments(userRef.collection('vitals')),
                     deleteCollectionDocuments(userRef.collection('journal')),
-                    profileBatch.commit()
+                    deleteCollectionDocuments(userRef.collection('settings')),
+                    userRef.collection('profile').doc('main').delete()
                 ]);
+                await userRef.delete();
                 healthDataDeleted = true;
-                try {
-                    await auth.currentUser.delete();
-                } catch (err) {
-                    if (err.code !== 'auth/requires-recent-login') throw err;
-                    if (!user.email || !user.providerData.some(provider => provider.providerId === 'password')) {
-                        showBanner('Health data was deleted. Account deletion requires you to sign out and sign in again before retrying.', true);
-                        return;
-                    }
-                    const password = window.prompt(`Re-enter the password for ${user.email} to finish account deletion:`);
-                    if (password === null) {
-                        showBanner('Health data was deleted. Account deletion is still pending; sign in again and retry.', true);
-                        return;
-                    }
-                    try {
-                        const credential = firebase.auth.EmailAuthProvider.credential(user.email, password);
-                        await user.reauthenticateWithCredential(credential);
-                        await auth.currentUser.delete();
-                    } catch (reauthError) {
-                        showBanner('Health data was deleted, but account deletion could not be completed: ' + reauthError.message, true);
-                        return;
-                    }
-                }
+                await user.delete();
                 await auth.signOut();
                 currentUser = null;
                 currentVitals = [];
@@ -1254,8 +2381,10 @@
             } catch (err) {
                 showBanner(
                     healthDataDeleted
-                        ? 'Health data was deleted, but account deletion failed: ' + err.message
-                        : 'Account/data deletion could not be completed; some records may already have been deleted: ' + err.message,
+                        ? 'Health data was deleted, but account deletion could not be completed: ' + err.message
+                        : deletionStarted
+                            ? 'Deletion could not be completed; some records may already have been deleted: ' + err.message
+                            : 'Account deletion could not be completed before data removal: ' + err.message,
                     true
                 );
             } finally {
@@ -1263,9 +2392,49 @@
             }
         });
 
+        function downloadBlob(filename, blob) {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function exportRecord(record) {
+            const date = timestampDate(record.timestamp);
+            return { ...record, timestamp: date ? date.toISOString() : null };
+        }
+
+        function downloadPersonalData() {
+            if (!currentUser) {
+                showBanner('Sign in before exporting personal data.', true);
+                return;
+            }
+            const data = {
+                exportedAt: new Date().toISOString(),
+                account: {
+                    email: currentUser.email || null,
+                    displayName: currentUser.displayName || null,
+                    guestSession: Boolean(currentUser.isAnonymous)
+                },
+                profile: currentProfile,
+                vitals: sortedVitalsNewest().map(exportRecord),
+                journal: [...currentJournal].sort((a, b) => (timestampDate(b.timestamp)?.getTime() || 0) - (timestampDate(a.timestamp)?.getTime() || 0)).map(exportRecord),
+                pagination: {
+                    vitalsMayHaveOlderRecords: Boolean(hasMoreVitals),
+                    journalMayHaveOlderRecords: Boolean(hasMoreJournal),
+                    note: 'Only records currently loaded in this session are included. Load older records before exporting if older records are available.'
+                }
+            };
+            downloadBlob('sano-meditech-personal-data.json', new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' }));
+        }
+
         function csvCell(value) {
             let text = String(value ?? '');
-            if (/^[=+\-@]/.test(text) && !Number.isFinite(Number(text))) text = "'" + text;
+            if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
             return `"${text.replace(/"/g, '""')}"`;
         }
 
@@ -1274,58 +2443,79 @@
                 showBanner('No vitals records available to download.', true);
                 return;
             }
-            const rows = [['Date & Time', 'Blood Pressure (mmHg)', 'BP Risk', 'Heart Rate (bpm)', 'Glucose (mg/dL)', 'Glucose Type', 'Glucose Risk', 'Weight (kg)', 'BMI']];
+            const unit = currentProfile.glucoseUnit === 'mmol/L' ? 'mmol/L' : 'mg/dL';
+            const rows = [['Date & Time', 'Blood Pressure (mmHg)', 'BP Risk', 'Pulse Pressure (mmHg)', 'MAP (mmHg)', 'Heart Rate (bpm)', 'Heart Rate Risk', `Glucose (${unit})`, 'Glucose Type', 'Glucose Risk', 'Weight (kg)', 'BMI', 'Temperature (C)', 'SpO2 (%)', 'Context', 'Notes']];
             const height = Number(currentProfile.heightCm);
-            currentVitals.forEach(entry => {
-                const hasGlucose = entry.bg !== undefined && entry.bg !== 'N/A' && Number.isFinite(Number(entry.bg));
+            sortedVitalsNewest().forEach(entry => {
+                const hasGlucose = usableNumber(entry.bg) !== null && entry.bg !== 'N/A';
                 const weight = Number(entry.weight);
+                const pressure = pulsePressureAndMap(entry.bp);
                 rows.push([
                     displayDate(entry.timestamp),
                     entry.bp || '',
                     bloodPressureRisk(entry.bp).label,
+                    pressure?.pulsePressure ?? '',
+                    pressure?.map ?? '',
                     entry.hr || '',
-                    hasGlucose ? entry.bg : '',
+                    heartRateRisk(entry.hr)?.label || '',
+                    hasGlucose ? glucoseForDisplay(entry.bg, unit) : '',
                     hasGlucose ? (entry.bgType === 'fasting' ? 'Fasting' : 'Random/Post-Meal') : '',
                     hasGlucose ? glucoseRisk(entry.bg, entry.bgType).label : '',
                     entry.weight ?? '',
-                    Number.isFinite(weight) && height > 0 ? (weight / Math.pow(height / 100, 2)).toFixed(1) : ''
+                    Number.isFinite(weight) && height > 0 ? (weight / Math.pow(height / 100, 2)).toFixed(1) : '',
+                    entry.tempC ?? '',
+                    entry.spo2 ?? '',
+                    entry.context || '',
+                    entry.notes || ''
                 ]);
             });
             const csv = '\uFEFF' + rows.map(row => row.map(csvCell).join(',')).join('\r\n');
-            const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = 'sano-meditech-vitals.csv';
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            downloadBlob('sano-meditech-vitals.csv', new Blob([csv], { type: 'text/csv;charset=utf-8' }));
         }
 
-        function shareSummary() {
-            const latest = currentVitals[0];
-            if (!currentUser || !latest) {
-                showBanner('Add a vitals record before sharing a summary.', true);
-                return;
-            }
-            const glucoseType = latest.bgType === 'fasting' ? 'Fasting' : 'Random/Post-Meal';
-            const glucose = latest.bg !== undefined && latest.bg !== 'N/A' ? `${latest.bg} mg/dL (${glucoseType})` : 'Not recorded';
+        function buildShareSummary(options) {
+            const bp = latestMetric('bp', value => /^\d{2,3}\/\d{2,3}$/.test(String(value || '')))[0];
+            const hr = latestMetric('hr', value => usableNumber(value) !== null)[0];
+            const glucoseRecord = latestMetric('bg', value => usableNumber(value) !== null && value !== 'N/A')[0];
+            const weightRecord = latestMetric('weight', value => validWeight(value) !== null)[0];
+            const unit = currentProfile.glucoseUnit === 'mmol/L' ? 'mmol/L' : 'mg/dL';
+            const glucoseValue = glucoseRecord ? glucoseForDisplay(glucoseRecord.bg, unit) : null;
             const height = Number(currentProfile.heightCm);
-            const weight = Number(latest.weight);
+            const weight = weightRecord ? Number(weightRecord.weight) : null;
             const bmi = Number.isFinite(weight) && height > 0
                 ? (weight / Math.pow(height / 100, 2)).toFixed(1)
                 : 'Not available';
-            const message = [
+            const latestTimestamp = [bp, hr, glucoseRecord, weightRecord]
+                .filter(Boolean)
+                .map(record => record.timestamp)
+                .sort((a, b) => (timestampDate(b)?.getTime() || 0) - (timestampDate(a)?.getTime() || 0))[0];
+            const recentJournal = [...currentJournal].sort((a, b) => (timestampDate(b.timestamp)?.getTime() || 0) - (timestampDate(a.timestamp)?.getTime() || 0))[0];
+            return [
                 'Sano Meditech Clinical Vitals Summary',
-                `Name: ${currentUser.displayName || currentUser.email || 'Client'}`,
-                `Date: ${displayDate(latest.timestamp)}`,
-                `Blood Pressure: ${latest.bp} mmHg (${bloodPressureRisk(latest.bp).label})`,
-                `Heart Rate: ${latest.hr} bpm`,
-                `Glucose: ${glucose}`,
-                `Weight: ${latest.weight} kg • BMI: ${bmi}`,
+                `Name: ${currentProfile.displayName || currentProfile.fullName || currentUser.displayName || 'Client'}`,
+                `Blood Pressure: ${bp ? `${bp.bp} mmHg (${bloodPressureRisk(bp.bp).label})` : 'Not recorded'}`,
+                `Heart Rate: ${hr ? `${hr.hr} bpm (${heartRateRisk(hr.hr).label})` : 'Not recorded'}`,
+                `Glucose: ${glucoseRecord ? `${glucoseValue} ${unit} (${glucoseRecord.bgType === 'fasting' ? 'Fasting' : 'Random/Post-Meal'}) • ${glucoseRisk(glucoseRecord.bg, glucoseRecord.bgType).label}` : 'Not recorded'}`,
+                `Weight: ${weightRecord ? `${weightRecord.weight} kg • BMI: ${bmi}` : 'Not recorded'}`,
+                latestTimestamp ? `Latest record date: ${displayDate(latestTimestamp)}` : '',
+                options.includeAllergies === 'yes' && currentProfile.allergies ? `Allergies: ${currentProfile.allergies}` : '',
+                options.includeMedications === 'yes' && currentProfile.medications ? `Medications: ${currentProfile.medications}` : '',
+                options.includeJournal === 'yes' && recentJournal ? `Recent journal: ${recentJournal.title} — ${recentJournal.content}` : '',
                 'Screening summary only; not a diagnosis.'
-            ].join('\n');
-            window.open(`https://wa.me/2349157713591?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+            ].filter(Boolean).join('\n');
+        }
+
+        async function shareSummary() {
+            if (!currentUser || !currentVitals.length) {
+                showBanner('Add a vitals record before sharing a summary.', true);
+                return;
+            }
+            const options = await showPortalModal({
+                title: 'Share clinical summary',
+                input: true,
+                confirmText: 'Close',
+                body: '<div id="share-summary-form" class="space-y-4"><p class="text-sm text-slate-600 dark:text-slate-300">Choose optional details, then select where to send the summary.</p><fieldset class="space-y-2 text-sm"><legend class="mb-1 font-semibold">Include optional details</legend><label class="flex items-center gap-2"><input type="checkbox" name="includeAllergies" value="yes"> Allergies</label><label class="flex items-center gap-2"><input type="checkbox" name="includeMedications" value="yes"> Medications</label><label class="flex items-center gap-2"><input type="checkbox" name="includeJournal" value="yes"> Most recent journal entry</label></fieldset><div class="flex flex-wrap gap-2"><button type="button" data-share-action="whatsapp" class="portal-button rounded-md px-4 py-2 text-sm font-semibold">Open WhatsApp</button><button type="button" data-share-action="copy" class="rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold dark:border-slate-600">Copy to Clipboard</button></div></div>'
+            });
         }
 
         document.querySelectorAll('[data-password-toggle]').forEach(button => {
