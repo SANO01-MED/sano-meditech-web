@@ -2302,7 +2302,7 @@ button {
   gap: 0.4rem;
 }
 
-/* Clinical Light Footer (overrides #0a0a0a, red borders, #bfdbfe & #fecaca) */
+/* Clinical footer brand accents and contrast overrides */
 .site-footer.clinical-footer,
 .clinical-theme .site-footer.clinical-footer {
   width: 100%;
@@ -2310,10 +2310,12 @@ button {
   box-sizing: border-box;
   background-color: var(--surface);
   color: var(--text);
-  border-top: 1px solid var(--border);
-  border-bottom: 0;
+  border-top: 2px solid var(--brand-red);
+  border-bottom: 2px solid var(--brand-red);
   text-align: left;
-  padding: 2.25rem 0;
+  padding: 1.15rem 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .site-footer.clinical-footer .clinical-footer-grid {
@@ -2322,17 +2324,18 @@ button {
   max-width: 1120px;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 1.4fr);
   align-items: start;
-  gap: 2.5rem;
+  gap: 1.25rem 2rem;
   margin: 0 auto;
   padding: 0 1.5rem;
   box-sizing: border-box;
-  line-height: 1.65;
+  line-height: 1.4;
   text-align: left;
 }
 
 .site-footer.clinical-footer nav ul {
   display: grid;
-  gap: 0.45rem;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 0.25rem 1.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -2340,10 +2343,13 @@ button {
 
 .site-footer.clinical-footer h2,
 .clinical-theme .site-footer.clinical-footer h2 {
+  display: inline-block;
+  padding-bottom: 0.15rem;
+  border-bottom: 2px solid var(--brand-red);
   color: var(--text);
-  font-size: 1rem !important;
+  font-size: 0.92rem !important;
   font-weight: 700;
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.5rem;
 }
 
 .site-footer.clinical-footer p,
@@ -2351,8 +2357,8 @@ button {
 .clinical-theme .site-footer.clinical-footer p,
 .clinical-theme .site-footer.clinical-footer li {
   color: var(--text-secondary);
-  font-size: 0.92rem;
-  line-height: 1.6;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .site-footer.clinical-footer a,
@@ -2360,7 +2366,8 @@ button {
 .clinical-theme .site-footer.clinical-footer a,
 .clinical-theme .site-footer.clinical-footer button {
   color: var(--text);
-  font-size: 0.92rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
   text-decoration: none;
   text-underline-offset: 0.18em;
 }
@@ -2373,14 +2380,14 @@ button {
 .clinical-theme .site-footer.clinical-footer a:focus-visible,
 .clinical-theme .site-footer.clinical-footer button:hover,
 .clinical-theme .site-footer.clinical-footer button:focus-visible {
-  color: var(--accent);
+  color: var(--brand-red);
   text-decoration: underline;
 }
 
 .site-footer.clinical-footer .footer-contact-list,
 .clinical-theme .site-footer.clinical-footer .footer-contact-list {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.3rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2394,7 +2401,11 @@ button {
 
 .footer-contact-item .contact-icon {
   margin-top: 0.25rem;
-  color: var(--accent);
+  color: var(--brand-red);
+}
+
+.footer-contact-item .contact-icon-whatsapp {
+  color: #15803d;
 }
 
 .footer-contact-item a {
@@ -2407,8 +2418,8 @@ html.dark .site-footer.clinical-footer,
 html.dark .clinical-theme .site-footer.clinical-footer {
   background-color: #0f172a;
   color: #e2e8f0;
-  border-top-color: #334155;
-  border-bottom: 0;
+  border-top-color: var(--brand-red);
+  border-bottom-color: var(--brand-red);
 }
 
 html.dark .site-footer.clinical-footer h2,
@@ -2438,9 +2449,30 @@ html.dark .clinical-theme .site-footer.clinical-footer a:hover,
 html.dark .clinical-theme .site-footer.clinical-footer a:focus-visible,
 html.dark .clinical-theme .site-footer.clinical-footer button:hover,
 html.dark .clinical-theme .site-footer.clinical-footer button:focus-visible {
-  color: #2dd4bf;
+  color: var(--brand-red-hover);
 }
 
 html.dark .footer-contact-item .contact-icon {
-  color: #2dd4bf;
+  color: #ef4444;
+}
+
+html.dark .footer-contact-item .contact-icon-whatsapp {
+  color: #22c55e;
+}
+
+@media (max-width: 760px) {
+  .site-footer.clinical-footer .clinical-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .site-footer.clinical-footer nav ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .site-footer.clinical-footer nav ul {
+    grid-template-columns: 1fr;
+  }
 }
