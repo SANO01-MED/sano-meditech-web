@@ -2305,12 +2305,37 @@ button {
 /* Clinical Light Footer (overrides #0a0a0a, red borders, #bfdbfe & #fecaca) */
 .site-footer.clinical-footer,
 .clinical-theme .site-footer.clinical-footer {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
   background-color: var(--surface);
   color: var(--text);
   border-top: 1px solid var(--border);
   border-bottom: 0;
   text-align: left;
   padding: 2.25rem 0;
+}
+
+.site-footer.clinical-footer .clinical-footer-grid {
+  display: grid;
+  width: 100%;
+  max-width: 1120px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: 2.5rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.site-footer.clinical-footer nav ul {
+  display: grid;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .site-footer.clinical-footer h2,
@@ -2373,7 +2398,8 @@ button {
 }
 
 .footer-contact-item a {
-  word-break: break-word;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 /* Dark mode footer contrast override */
