@@ -34,9 +34,9 @@
 - Contact & social icons: use lightweight inline `<svg>` icons only (`width="16" height="16"`, `viewBox="0 0 24 24"`, `aria-hidden="true"`, inheriting `currentColor`) for Mail, Phone, WhatsApp, and X. Never pull external icon CDNs or image URLs.
 
 ## Component & Footer Lock
-- Footer (`.site-footer.clinical-footer`): light clinical surface (`var(--surface)` / `#f8fafc`), `1px solid var(--border)` (`#e2e8f0`) top border, primary text `var(--text)` (`#0f172a`), links `var(--text)` with `var(--accent)` (`#0d9488`) hover. NO black backgrounds, NO `#ffffff` links on light surfaces, NO red borders, NO `#fecaca` hovers, and NO legacy `#0ea5e9` blue.
+- Footer (`.site-footer.clinical-footer`): light `#f8fafc` / dark `#0f172a` surfaces, readable contrast, `2px solid var(--brand-red)` top and bottom borders, subtle `var(--brand-red)` heading underlines, and red link hover/focus states (`var(--brand-red)` light, `var(--brand-red-hover)` dark). Do not use black backgrounds, `#ffffff` links on light surfaces, `#fecaca`, `#bfdbfe`, or legacy `#0ea5e9`.
 - Buttons: preserve existing classes (`.btn`, `.btn-primary`, `.btn-secondary`, `.btn-teal`, `.btn-whatsapp`). Style `.btn-whatsapp` with `background-color: var(--success-text)` (`#15803d`), hover `#166534`, and `#ffffff` text for clear recognition and readable contrast.
-- Dark mode (`html.dark`): keep matching contrast overrides for footer text, links, and borders without reintroducing `#fecaca` or `--brand-red`.
+- Dark mode (`html.dark`): maintain readable footer text and link contrast while retaining the approved `--brand-red` borders, heading underlines, and hover accents; do not use `#fecaca`, `#bfdbfe`, or `#0ea5e9`.
 
 ## Workflow Rule for Edits
 - Read source files directly (`index.html`, `styles.css`, `.github/copilot-instructions.md`); do not guess code state from the browser preview tab.
