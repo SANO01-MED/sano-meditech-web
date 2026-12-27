@@ -24,3 +24,20 @@
 - Do NOT invent external image URLs (e.g., Unsplash/Pexels links or placeholder services).
 - Use `logo.png` for branding.
 - For hero and section visuals, build clean HTML/CSS UI preview cards, subtle CSS backgrounds/gradients, and lightweight inline SVGs using `#FFFFFF`, `#F8FAFC`, `#0F172A`, and `#0D9488`.
+
+## Contact Info, Icons & Legal Copy (Approved)
+- Brand & compliance line: `Sano Meditech Solutions • Reg No: 9753717 • NDPA 2023 Compliant • © 2026 Sano Meditech Solutions`
+- General & Support email: `sanomeditechsolutions@gmail.com`
+- Company / Partnerships / Direct email: `notify@sanomeditechsolutions.com.ng` (do NOT use `anu@sanomeditechsolutions.com.ng`)
+- Phone / WhatsApp: `+234 915 771 3591` (`tel:+2349157713591`, `https://wa.me/2349157713591`)
+- X (Twitter): `@AnuMeditech` (`https://x.com/AnuMeditech`)
+- Contact & social icons: use lightweight inline `<svg>` icons only (`width="16" height="16"`, `viewBox="0 0 24 24"`, `aria-hidden="true"`, inheriting `currentColor`) for Mail, Phone, WhatsApp, and X. Never pull external icon CDNs or image URLs.
+
+## Component & Footer Lock
+- Footer (`.site-footer.clinical-footer`): light clinical surface (`var(--surface)` / `#f8fafc`), `1px solid var(--border)` (`#e2e8f0`) top border, primary text `var(--text)` (`#0f172a`), links `var(--text)` with `var(--accent)` (`#0d9488`) hover. NO black backgrounds, NO `#ffffff` links on light surfaces, NO red borders, NO `#fecaca` hovers, and NO legacy `#0ea5e9` blue.
+- Buttons: preserve existing classes (`.btn`, `.btn-primary`, `.btn-secondary`, `.btn-teal`, `.btn-whatsapp`). Style `.btn-whatsapp` with `background-color: var(--success-text)` (`#15803d`), hover `#166534`, and `#ffffff` text for clear recognition and readable contrast.
+- Dark mode (`html.dark`): keep matching contrast overrides for footer text, links, and borders without reintroducing `#fecaca` or `--brand-red`.
+
+## Workflow Rule for Edits
+- Read source files directly (`index.html`, `styles.css`, `.github/copilot-instructions.md`); do not guess code state from the browser preview tab.
+- Leave the `cpr` route/directory completely untouched.
